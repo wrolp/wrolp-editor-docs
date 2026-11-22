@@ -46,8 +46,8 @@
         "file": "pages/preview",
         "title": { "zh": "PDF 与图片", "en": "PDFs & pictures" },
         "description": {
-          "zh": "PDF 阅读器的纸张、书签与自动滚动，以及目录级图片画廊的四种视图。",
-          "en": "PDF paper, bookmarks and auto-scroll, plus the four views of the folder gallery."
+          "zh": "PDF 阅读器的纸张、书签与自动滚动，目录级图片画廊的四种视图，以及图片文字识别。",
+          "en": "PDF paper, bookmarks and auto-scroll, plus the four views of the folder gallery and text recognition on a picture."
         }
       },
       {
