@@ -13,6 +13,12 @@ npm run tauri dev
 
 debug 构建加载的是 Vite 在 `localhost:1520` 提供的页面。若右键菜单那条注册表指向 `target/debug/wrolp-editor.exe`，只有在 dev server 运行时右键才能打开文件，否则窗口会显示「拒绝连接」页面。日常使用请把菜单指向安装版（设置页会显示当前注册的实际命令）。
 
+## 格式化与换行
+
+TypeScript / JavaScript 交给 Prettier 统一格式（`.prettierrc.json`）：非必要不加分号、单引号、无尾逗号。`.editorconfig` 管住缩进、编码与换行，Markdown 的尾随空格例外——两个空格在 Markdown 里是换行，不能当噪音删掉。
+
+EditorConfig 能请编辑器补上缺失的末尾换行，却删不掉多余的空行，所以由 `npm run check:eof` 检查 `git ls-files` 里的每个文本文件：正好一个末尾换行才算通过，少一个或多几个都会列出来并以非零码退出。
+
 ## 打安装包
 
 ```bash
@@ -44,6 +50,7 @@ npm run upload    # 发布 v<version>：同样再查一遍，还要求版本号�
 | --- | --- |
 | `npm run dev` | 在 1520 端口起 Vite dev server（供 `tauri dev` 使用） |
 | `npm run build` | 先做类型检查，再产出 `dist/` 生产包 |
+| `npm run check:eof` | 检查每个被 git 跟踪的文本文件是否恰好以一个换行结尾，不合格即失败 |
 | `npm run tauri` | Tauri CLI 透传（`dev`、`build`、`icon` 等） |
 | `npm run release` | 过闸门（三处版本号一致、工作树干净、`v<version>` 在 HEAD 上），签名构建并写出 `latest.json` |
 | `npm run upload` | 再过一遍闸门并核对线上版本，然后把安装包与 `latest.json` 传到该提交对应的 release |

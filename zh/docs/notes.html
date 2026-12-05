@@ -1,0 +1,201 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>便签与贴板 · WROLP Editor</title>
+<meta name="description" content="一个文件夹里的普通 Markdown 便签：置顶、标签、到期日，以及独立、无边框、置顶的便签板窗口。">
+<meta name="color-scheme" content="dark light">
+<meta name="theme-color" content="#0d0e13">
+<link rel="icon" href="../../assets/icons/favicon.ico" sizes="any">
+<link rel="icon" type="image/png" href="../../assets/icons/favicon-32.png" sizes="32x32">
+<link rel="apple-touch-icon" href="../../assets/icons/icon-256.png">
+<link rel="stylesheet" href="../../assets/site.css">
+<script>
+(function(){try{var s=localStorage.getItem('wrolp-theme');var t=s||(window.matchMedia('(prefers-color-scheme: light)').matches?'light':'dark');document.documentElement.dataset.theme=t;}catch(e){}})();
+</script>
+</head>
+<body class="is-docs">
+<a class="skip-link" href="#main">跳到正文</a>
+
+<svg class="sprite" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg">
+  <symbol id="i-branch" viewBox="0 0 24 24"><circle cx="6" cy="5" r="2.4"/><circle cx="6" cy="19" r="2.4"/><circle cx="18" cy="9" r="2.4"/><path d="M6 7.4v9.2M18 11.4c0 3.2-3.6 3.4-6 4.2-1.6.5-3.4 1-3.4 2.4"/></symbol>
+  <symbol id="i-lock" viewBox="0 0 24 24"><rect x="4.5" y="10.5" width="15" height="10" rx="2.2"/><path d="M8 10.5V7.8a4 4 0 0 1 8 0v2.7M12 14.6v2.2"/></symbol>
+  <symbol id="i-history" viewBox="0 0 24 24"><path d="M3.6 12a8.4 8.4 0 1 0 2.6-6.1M3.4 4.6v4.2h4.2"/><path d="M12 7.8V12l3 1.9"/></symbol>
+  <symbol id="i-markdown" viewBox="0 0 24 24"><rect x="2.6" y="5.4" width="18.8" height="13.2" rx="2.2"/><path d="M6 15.4V8.6l3 3.6 3-3.6v6.8M16.4 8.6v6.8M16.4 15.4l2-2.2M16.4 15.4l-2-2.2"/></symbol>
+  <symbol id="i-pdf" viewBox="0 0 24 24"><path d="M13.4 2.8H7a2 2 0 0 0-2 2v14.4a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8.4z"/><path d="M13.2 2.9v5.3h5.5M8.4 13h1.2a1.5 1.5 0 0 1 0 3H8.4v-3zM8.4 16v2.4M13.4 13v5.4h1.2a1.6 1.6 0 0 0 1.6-1.6v-2.2a1.6 1.6 0 0 0-1.6-1.6z"/></symbol>
+  <symbol id="i-save" viewBox="0 0 24 24"><path d="M4.6 5.4A1.8 1.8 0 0 1 6.4 3.6h9.4L20.4 8v10.6a1.8 1.8 0 0 1-1.8 1.8H6.4a1.8 1.8 0 0 1-1.8-1.8z"/><path d="M8 3.8v5h7v-5M8 20.2v-6h8v6"/></symbol>
+  <symbol id="i-sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4.2"/><path d="M12 2.6v2.2M12 19.2v2.2M2.6 12h2.2M19.2 12h2.2M5.4 5.4l1.6 1.6M17 17l1.6 1.6M18.6 5.4L17 7M7 17l-1.6 1.6"/></symbol>
+  <symbol id="i-moon" viewBox="0 0 24 24"><path d="M20 14.2A8.4 8.4 0 0 1 9.8 4a8.4 8.4 0 1 0 10.2 10.2z"/></symbol>
+  <symbol id="i-menu" viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h16"/></symbol>
+  <symbol id="i-close" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></symbol>
+  <symbol id="i-chevron" viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></symbol>
+  <symbol id="i-arrow" viewBox="0 0 24 24"><path d="M4 12h15M13 6l6 6-6 6"/></symbol>
+  <symbol id="i-download" viewBox="0 0 24 24"><path d="M12 3.6v11M7.6 10.2L12 14.6l4.4-4.4M4.4 18.4v1.2a.8.8 0 0 0 .8.8h13.6a.8.8 0 0 0 .8-.8v-1.2"/></symbol>
+  <symbol id="i-github" viewBox="0 0 24 24" fill="currentColor" stroke="none"><path d="M12 2.2a9.8 9.8 0 0 0-3.1 19.1c.5.1.7-.2.7-.5v-1.7c-2.7.6-3.3-1.3-3.3-1.3-.4-1.1-1.1-1.4-1.1-1.4-.9-.6.1-.6.1-.6 1 .1 1.5 1 1.5 1 .9 1.5 2.3 1.1 2.9.8.1-.6.3-1.1.6-1.3-2.2-.3-4.5-1.1-4.5-4.9 0-1.1.4-2 1-2.7-.1-.3-.4-1.3.1-2.6 0 0 .8-.3 2.7 1a9.4 9.4 0 0 1 5 0c1.9-1.3 2.7-1 2.7-1 .5 1.3.2 2.3.1 2.6.6.7 1 1.6 1 2.7 0 3.8-2.3 4.6-4.5 4.9.4.3.7.9.7 1.9v2.8c0 .3.2.6.7.5A9.8 9.8 0 0 0 12 2.2z"/></symbol>
+  <symbol id="i-book" viewBox="0 0 24 24"><path d="M4 4.6h6a3 3 0 0 1 3 3v11.8a2.4 2.4 0 0 0-2.4-2.4H4z"/><path d="M20 4.6h-6a3 3 0 0 0-3 3v11.8a2.4 2.4 0 0 1 2.4-2.4H20z"/></symbol>
+  <symbol id="i-list" viewBox="0 0 24 24"><path d="M8.4 6.4h11M8.4 12h11M8.4 17.6h11M4.4 6.4h.01M4.4 12h.01M4.4 17.6h.01"/></symbol>
+  <symbol id="i-sparkle" viewBox="0 0 24 24"><path d="M11 3.6l1.8 5 5 1.8-5 1.8-1.8 5-1.8-5-5-1.8 5-1.8z"/><path d="M18.4 15.2l.8 2.1 2.1.8-2.1.8-.8 2.1-.8-2.1-2.1-.8 2.1-.8z"/></symbol>
+  <symbol id="i-note" viewBox="0 0 24 24"><path d="M5 4.6h14v10.2L14.6 19.4H5z"/><path d="M14.6 19.4v-4.6H19"/><path d="M8.2 8.4h7.6M8.2 11.8h5.2"/></symbol>
+</svg>
+
+<header class="site-header" data-header>
+  <div class="shell header-inner">
+    <a class="brand" href="../index.html" aria-label="WROLP Editor">
+      <img class="brand-mark" src="../../assets/img/logo.svg" alt="" width="32" height="32">
+      <span class="brand-name">WROLP<span class="brand-name-light"> Editor</span></span>
+    </a>
+
+    <nav class="site-nav" id="site-nav" aria-label="主导航">
+      <a class="nav-link" href="../index.html#features">功能特性</a>
+      <a class="nav-link" aria-current=&quot;page&quot; href="index.html">文档</a>
+      <a class="nav-link" href="changelog.html">更新日志</a>
+      <a class="nav-link nav-link-icon" href="https://github.com/wrolp/wrolp-editor" rel="noopener noreferrer" target="_blank">
+        <svg class="icon" aria-hidden="true"><use href="#i-github"/></svg><span>GitHub</span>
+      </a>
+      <a class="nav-link" href="https://gitee.com/wrolp/wrolp-editor" rel="noopener noreferrer" target="_blank">Gitee</a>
+    </nav>
+
+    <div class="header-actions">
+      <a class="lang-switch" href="../../docs/notes.html" hreflang="en" lang="en">English</a>
+      <button class="icon-btn" type="button" data-theme-toggle data-label-dark="切换到深色主题" data-label-light="切换到浅色主题" aria-label="切换到浅色主题" title="切换到浅色主题">
+        <svg class="icon icon-sun" aria-hidden="true"><use href="#i-sun"/></svg>
+        <svg class="icon icon-moon" aria-hidden="true"><use href="#i-moon"/></svg>
+      </button>
+      <a class="btn btn-primary btn-sm header-download" href="https://github.com/wrolp/wrolp-editor/releases/latest" rel="noopener noreferrer" target="_blank">
+        <svg class="icon" aria-hidden="true"><use href="#i-download"/></svg><span>下载</span>
+      </a>
+      <button class="icon-btn nav-toggle" type="button" data-nav-toggle aria-expanded="false" aria-controls="site-nav" aria-label="打开导航">
+        <svg class="icon icon-menu" aria-hidden="true"><use href="#i-menu"/></svg>
+        <svg class="icon icon-close" aria-hidden="true"><use href="#i-close"/></svg>
+      </button>
+    </div>
+  </div>
+</header>
+
+<main id="main">
+<div class="docs-layout">
+  <button class="docs-nav-toggle" type="button" data-docs-toggle aria-expanded="false" aria-controls="docs-sidebar">
+    <svg class="icon" aria-hidden="true"><use href="#i-list"/></svg>文档目录
+    <svg class="icon icon-inline" aria-hidden="true"><use href="#i-chevron"/></svg>
+  </button>
+
+  <aside class="docs-sidebar" id="docs-sidebar" data-docs-sidebar>
+    <nav class="docs-nav" aria-label="文档目录">
+      <div class="docs-nav-group"><p class="docs-nav-heading">使用指南</p><ul class="docs-nav-list"><li><a href="index.html">概览</a></li><li><a href="editor.html">编辑器与窗口</a></li><li><a href="ai.html">AI 助手</a></li><li><a href="preview.html">PDF 与图片</a></li><li><a href="archives.html">压缩包</a></li><li><a href="office.html">Office 文档</a></li><li><a href="files.html">文件操作</a></li><li><a href="notes.html" aria-current="page">便签与贴板</a></li><li><a href="history.html">版本记录</a></li><li><a href="git.html">源码管理</a></li><li><a href="encryption.html">加密文件</a></li></ul></div><div class="docs-nav-group"><p class="docs-nav-heading">参考</p><ul class="docs-nav-list"><li><a href="data.html">数据存放位置</a></li><li><a href="development.html">开发指南</a></li><li><a href="changelog.html">发行说明</a></li><li><a href="license.html">许可证</a></li></ul></div>
+    </nav>
+  </aside>
+  <div class="docs-backdrop" data-docs-backdrop hidden></div>
+
+  <div class="docs-main">
+    <div class="docs-toolbar">
+      <nav class="breadcrumb" aria-label="面包屑">
+        <a href="../index.html">首页</a>
+        <svg class="icon icon-inline" aria-hidden="true"><use href="#i-chevron"/></svg>
+        <a href="index.html">文档</a>
+        <svg class="icon icon-inline" aria-hidden="true"><use href="#i-chevron"/></svg>
+        <span aria-current="page">便签与贴板</span>
+      </nav>
+      <a class="source-link" href="https://github.com/wrolp/wrolp-editor.github.io/blob/main/content/pages/notes.zh.md" rel="noopener noreferrer" target="_blank">
+        <svg class="icon" aria-hidden="true"><use href="#i-github"/></svg>在 GitHub 上查看源文件
+      </a>
+    </div>
+
+    <article class="doc-article">
+      <header class="doc-header">
+        <h1>便签与贴板</h1>
+        <p class="doc-description">一个文件夹里的普通 Markdown 便签：置顶、标签、到期日，以及独立、无边框、置顶的便签板窗口。</p>
+      </header>
+      
+      <div class="prose"><h2 id="一个文件夹普通-markdown">一个文件夹，普通 Markdown<a class="anchor-link" href="#%E4%B8%80%E4%B8%AA%E6%96%87%E4%BB%B6%E5%A4%B9%E6%99%AE%E9%80%9A-markdown">#</a></h2>
+<p>便签不是一种新文档，就是某个文件夹里的普通 <code>.md</code> 文件。侧栏的「便签」视图只读这个文件夹的顶层，列出每条便签的标题、置顶、标签、到期日与修改时间；点开一条就是打开一个普通文件标签，编辑、保存、草稿、版本记录与加密都和别的文件一样。</p>
+<p>文件夹默认是应用数据目录下的 <code>wrolp/notes</code>，可以在 设置 → 便签 里改到别处——包括同步盘。换目录只改指针，不会搬文件：旧目录里的便签原样留着，想带走自己复制。侧栏底部的「目录」条目可以打开当前目录，也可以直接从那里换文件夹。</p>
+<p><strong>新建。</strong> 在视图顶部输入标题按 <code>Enter</code>。文件名由标题生成并加上时间戳（<code>&lt;标题&gt;-&lt;年月日-时分秒&gt;.md</code>），正文先写入 <code># 标题</code>，之后就是普通编辑。标题不能为空。侧栏里还有「把 N 个未命名标签存为便签」：每个有内容的未命名标签都会按第一行（去掉 <code>#</code>）命名、存进便签目录，然后关闭该标签；没有一级标题的会自动补一行 <code># 标题</code>。</p>
+<p><strong>标题从哪来。</strong> 应用只读文件开头 4 KB：第一行形如 <code># 标题</code> 的一级标题就是列表里的标题；没有就用文件名。所以正文里的标题改了，列表会跟着变，而不用维护一份索引。</p>
+<h2 id="前置头置顶标签到期日">前置头：置顶、标签、到期日<a class="anchor-link" href="#%E5%89%8D%E7%BD%AE%E5%A4%B4%E7%BD%AE%E9%A1%B6%E6%A0%87%E7%AD%BE%E5%88%B0%E6%9C%9F%E6%97%A5">#</a></h2>
+<p>便签可以在最前面带一小段前置头，只有开头和结尾都是单独一行 <code>---</code> 时才生效；没有闭合的前置头会被当成正文。解析很浅，一个键写坏了只丢这个键，不影响便签本身，未知的键在改写前置头时会原样保留。</p>
+<pre data-lang="markdown"><code class="language-markdown">---
+pinned: true
+tags: 工作, 本周
+due: 2026-12-12
+---
+
+# 发布检查清单
+
+- [ ] 更新发行说明
+</code></pre>
+<ul>
+<li><code>pinned: true</code> 把便签置顶，列表里带书签图标。</li>
+<li><code>tags</code> 用英文或中文逗号分隔。筛选框同时匹配标题与标签；标签里出现 <code>done</code>（不分大小写）就算已完成，默认从列表里收起，点顶部的「已完成」才显示。</li>
+<li><code>due</code> 只认 <code>yyyy-MM-dd</code>。今天的标「今天到期」，将来的标「N 天后到期」，过去的标「已逾期 N 天」。置顶的始终最前；之后是未到期与没有到期日的便签（有日期的按日期排，其余按最近修改）；已逾期的随后，已完成的沉到最后。</li>
+</ul>
+<p>行菜单里可以直接置顶、标记完成、编辑、在资源管理器中显示、复制路径或删除。删除会真的删掉磁盘上的文件，并连同它的草稿一起清掉；对话框会写明这一点。便签正文有未保存修改时，列表行上会标出来。</p>
+<h2 id="便签板">便签板<a class="anchor-link" href="#%E4%BE%BF%E7%AD%BE%E6%9D%BF">#</a></h2>
+<p>一张便签可以从行菜单选「在便签板中打开」；选「在便签板中打开多个…」可以勾选几张一起打开。便签板是一个独立的系统窗口：无边框、背景透明、默认置顶，一张便签时窄，两三张时自动排成两列或三列。窗口内按纸张拖动即可移动，从边缘和四角可以调整大小；标题栏上的图钉切换是否置顶。</p>
+<ul>
+<li><strong>收起为胶囊。</strong> 整块板可以收成一枚胶囊，留在桌面上不占地方；鼠标悬停会浮出内容预览，点胶囊展开。</li>
+<li><strong>直接编辑。</strong> 点便签上的文字就进入编辑，点别处或按 <code>Esc</code> 保存回原文件；内容没有变化就不写盘。如果同一文件在别处被改过，保存会被拒绝并提示，而不是覆盖别人的修改。主窗口里开着这个文件时，会跟着刷新干净的标签。</li>
+<li><strong>淡出。</strong> 在 设置 → 便签 里设「非悬停透明度」与「鼠标离开后延迟淡出」：指针离开若干秒后纸面淡到指定不透明度，移回来立刻恢复 100%。「文字保持不透明」打开时，纸面可以淡到几乎只剩文字。「0 秒」表示立即淡出，「100%」表示不淡出。</li>
+<li><strong>颜色。</strong> 每条便签按路径固定取调色板里的一色，所以同一张便签在哪块板上都是同一个颜色。调色板在 设置 → 便签 里增删或恢复默认；同一块板上的几张便签会一起呈现这组配色。</li>
+<li><strong>从板上移除。</strong> 每张便签的菜单里有「从便签板移除」，只把它移出这个窗口，不动文件；关闭窗口则整块板关掉。</li>
+</ul>
+<p>便签板写的是同一份 Markdown，所以同步盘上的文件夹照样能用；板上没有额外的元数据，颜色、淡出与窗口本身都只是视图。</p>
+</div>
+    </article>
+
+    <nav class="doc-pager" aria-label="文档翻页"><a class="pager-link is-prev" href="files.html">
+      <span class="pager-dir"><svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg>上一页</span>
+      <span class="pager-name">文件操作</span>
+    </a><a class="pager-link is-next" href="history.html">
+      <span class="pager-dir"><svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg>下一页</span>
+      <span class="pager-name">版本记录</span>
+    </a></nav>
+  </div>
+
+  <aside class="docs-toc" aria-label="本页目录">
+    <div class="toc-inner">
+      <p class="toc-title">本页目录</p>
+      <ul class="toc-list"><li class="toc-h2"><a href="#%E4%B8%80%E4%B8%AA%E6%96%87%E4%BB%B6%E5%A4%B9%E6%99%AE%E9%80%9A-markdown">一个文件夹，普通 Markdown</a></li><li class="toc-h2"><a href="#%E5%89%8D%E7%BD%AE%E5%A4%B4%E7%BD%AE%E9%A1%B6%E6%A0%87%E7%AD%BE%E5%88%B0%E6%9C%9F%E6%97%A5">前置头：置顶、标签、到期日</a></li><li class="toc-h2"><a href="#%E4%BE%BF%E7%AD%BE%E6%9D%BF">便签板</a></li></ul>
+      <a class="toc-top" href="#main">回到顶部</a>
+    </div>
+  </aside>
+</div>
+</main>
+
+<footer class="site-footer">
+  <div class="shell footer-inner">
+    <div class="footer-brand">
+      <a class="brand" href="../index.html" aria-label="WROLP Editor">
+        <img class="brand-mark" src="../../assets/img/logo.svg" alt="" width="28" height="28">
+        <span class="brand-name">WROLP<span class="brand-name-light"> Editor</span></span>
+      </a>
+      <p class="footer-tagline">一款 Windows 本地文本编辑器。</p>
+      <p class="footer-copy">MIT © 2026 wrolp</p>
+    </div>
+    <div class="footer-cols">
+      <div class="footer-col">
+        <h2 class="footer-heading">产品</h2>
+        <a href="../index.html#features">功能特性</a>
+        <a href="../index.html#download">下载</a>
+        <a href="changelog.html">更新日志</a>
+      </div>
+      <div class="footer-col">
+        <h2 class="footer-heading">资源</h2>
+        <a href="index.html">文档</a>
+        <a href="license.html">MIT 许可证</a>
+        <a href="https://github.com/wrolp/wrolp-editor/issues" rel="noopener noreferrer" target="_blank">问题反馈</a>
+      </div>
+      <div class="footer-col">
+        <h2 class="footer-heading">源码</h2>
+        <a href="https://github.com/wrolp/wrolp-editor" rel="noopener noreferrer" target="_blank">GitHub</a>
+        <a href="https://gitee.com/wrolp/wrolp-editor" rel="noopener noreferrer" target="_blank">Gitee</a>
+        <a href="https://github.com/wrolp/wrolp-editor/releases" rel="noopener noreferrer" target="_blank">Releases</a>
+        <a href="https://github.com/wrolp/wrolp-editor.github.io" rel="noopener noreferrer" target="_blank">本站源码</a>
+      </div>
+    </div>
+  </div>
+</footer>
+
+<script src="../../assets/site.js" defer></script>
+</body>
+</html>

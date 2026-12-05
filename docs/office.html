@@ -35,6 +35,8 @@
   <symbol id="i-github" viewBox="0 0 24 24" fill="currentColor" stroke="none"><path d="M12 2.2a9.8 9.8 0 0 0-3.1 19.1c.5.1.7-.2.7-.5v-1.7c-2.7.6-3.3-1.3-3.3-1.3-.4-1.1-1.1-1.4-1.1-1.4-.9-.6.1-.6.1-.6 1 .1 1.5 1 1.5 1 .9 1.5 2.3 1.1 2.9.8.1-.6.3-1.1.6-1.3-2.2-.3-4.5-1.1-4.5-4.9 0-1.1.4-2 1-2.7-.1-.3-.4-1.3.1-2.6 0 0 .8-.3 2.7 1a9.4 9.4 0 0 1 5 0c1.9-1.3 2.7-1 2.7-1 .5 1.3.2 2.3.1 2.6.6.7 1 1.6 1 2.7 0 3.8-2.3 4.6-4.5 4.9.4.3.7.9.7 1.9v2.8c0 .3.2.6.7.5A9.8 9.8 0 0 0 12 2.2z"/></symbol>
   <symbol id="i-book" viewBox="0 0 24 24"><path d="M4 4.6h6a3 3 0 0 1 3 3v11.8a2.4 2.4 0 0 0-2.4-2.4H4z"/><path d="M20 4.6h-6a3 3 0 0 0-3 3v11.8a2.4 2.4 0 0 1 2.4-2.4H20z"/></symbol>
   <symbol id="i-list" viewBox="0 0 24 24"><path d="M8.4 6.4h11M8.4 12h11M8.4 17.6h11M4.4 6.4h.01M4.4 12h.01M4.4 17.6h.01"/></symbol>
+  <symbol id="i-sparkle" viewBox="0 0 24 24"><path d="M11 3.6l1.8 5 5 1.8-5 1.8-1.8 5-1.8-5-5-1.8 5-1.8z"/><path d="M18.4 15.2l.8 2.1 2.1.8-2.1.8-.8 2.1-.8-2.1-2.1-.8 2.1-.8z"/></symbol>
+  <symbol id="i-note" viewBox="0 0 24 24"><path d="M5 4.6h14v10.2L14.6 19.4H5z"/><path d="M14.6 19.4v-4.6H19"/><path d="M8.2 8.4h7.6M8.2 11.8h5.2"/></symbol>
 </svg>
 
 <header class="site-header" data-header>
@@ -80,7 +82,7 @@
 
   <aside class="docs-sidebar" id="docs-sidebar" data-docs-sidebar>
     <nav class="docs-nav" aria-label="Documentation pages">
-      <div class="docs-nav-group"><p class="docs-nav-heading">Guides</p><ul class="docs-nav-list"><li><a href="index.html">Overview</a></li><li><a href="editor.html">Editor &amp; window</a></li><li><a href="preview.html">PDFs &amp; pictures</a></li><li><a href="archives.html">Archives</a></li><li><a href="office.html" aria-current="page">Office documents</a></li><li><a href="files.html">Working with files</a></li><li><a href="history.html">Version history</a></li><li><a href="git.html">Source control</a></li><li><a href="encryption.html">Encrypted files</a></li></ul></div><div class="docs-nav-group"><p class="docs-nav-heading">Reference</p><ul class="docs-nav-list"><li><a href="data.html">Where data lives</a></li><li><a href="development.html">Development</a></li><li><a href="changelog.html">Release notes</a></li><li><a href="license.html">License</a></li></ul></div>
+      <div class="docs-nav-group"><p class="docs-nav-heading">Guides</p><ul class="docs-nav-list"><li><a href="index.html">Overview</a></li><li><a href="editor.html">Editor &amp; window</a></li><li><a href="ai.html">AI assistant</a></li><li><a href="preview.html">PDFs &amp; pictures</a></li><li><a href="archives.html">Archives</a></li><li><a href="office.html" aria-current="page">Office documents</a></li><li><a href="files.html">Working with files</a></li><li><a href="notes.html">Notes and sticky boards</a></li><li><a href="history.html">Version history</a></li><li><a href="git.html">Source control</a></li><li><a href="encryption.html">Encrypted files</a></li></ul></div><div class="docs-nav-group"><p class="docs-nav-heading">Reference</p><ul class="docs-nav-list"><li><a href="data.html">Where data lives</a></li><li><a href="development.html">Development</a></li><li><a href="changelog.html">Release notes</a></li><li><a href="license.html">License</a></li></ul></div>
     </nav>
   </aside>
   <div class="docs-backdrop" data-docs-backdrop hidden></div>
@@ -119,6 +121,14 @@
 <li><strong>Paper</strong> — white, cream, eye-care green, or a colour from the system picker. The choice is remembered and applies to every Word document.</li>
 </ul>
 <p>The options close when you click the button again, click anywhere else, or press <code>Esc</code>, and each document opens with its own zoom and paper.</p>
+<h2 id="a-sheets-records-view">A sheet&#39;s records view<a class="anchor-link" href="#a-sheets-records-view">#</a></h2>
+<p>An <code>.xlsx</code> sheet can be read as <em>Table</em> or <em>Records</em>. Records treats every non-empty row as one record and walks them one at a time: previous and next wrap around, a record number can be typed to jump, and the counter below says which record of how many is on screen.</p>
+<ul>
+<li><strong>Title rows become label columns.</strong> The first row is the title by default; the title may start on a chosen row and span up to four rows. Each level becomes a label column of its own, merged headings span the fields they cover, and <em>Show titles</em> turns the labels off.</li>
+<li><strong>Label columns drag.</strong> The right edge of every level can be dragged to its own width — a group heading and the field names under it are measured separately — and the data side always keeps a readable slice.</li>
+<li><strong>Dates print readably.</strong> Whatever format the workbook stored (<code>9/8/26</code>, <code>2026-09-08</code> or <code>08-Sep-26</code>), a date prints as <code>yyyy-mm-dd</code>, with <code>hh:mm:ss</code> when the value carries a time, so two dates compare at a glance.</li>
+<li><strong>Pictures stay.</strong> An in-cell picture is shown with its record, and a row whose only content is a picture is still a record.</li>
+</ul>
 <h2 id="what-the-preview-does-not-do">What the preview does not do<a class="anchor-link" href="#what-the-preview-does-not-do">#</a></h2>
 <p>The layout is the renderer&#39;s, not Word&#39;s: fonts the document asks for but the system does not have are substituted, and a table taller than a page is kept whole rather than split across two. Page numbers can therefore differ from Word&#39;s by a page here and there, and a document that relies on precise pagination is better read in Word itself.</p>
 </div>
@@ -136,7 +146,7 @@
   <aside class="docs-toc" aria-label="On this page">
     <div class="toc-inner">
       <p class="toc-title">On this page</p>
-      <ul class="toc-list"><li class="toc-h2"><a href="#opening-an-office-document">Opening an Office document</a></li><li class="toc-h2"><a href="#reading-a-word-document">Reading a Word document</a></li><li class="toc-h2"><a href="#the-view-controls">The view controls</a></li><li class="toc-h2"><a href="#what-the-preview-does-not-do">What the preview does not do</a></li></ul>
+      <ul class="toc-list"><li class="toc-h2"><a href="#opening-an-office-document">Opening an Office document</a></li><li class="toc-h2"><a href="#reading-a-word-document">Reading a Word document</a></li><li class="toc-h2"><a href="#the-view-controls">The view controls</a></li><li class="toc-h2"><a href="#a-sheets-records-view">A sheet&#39;s records view</a></li><li class="toc-h2"><a href="#what-the-preview-does-not-do">What the preview does not do</a></li></ul>
       <a class="toc-top" href="#main">Back to top</a>
     </div>
   </aside>

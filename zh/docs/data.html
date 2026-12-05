@@ -35,6 +35,8 @@
   <symbol id="i-github" viewBox="0 0 24 24" fill="currentColor" stroke="none"><path d="M12 2.2a9.8 9.8 0 0 0-3.1 19.1c.5.1.7-.2.7-.5v-1.7c-2.7.6-3.3-1.3-3.3-1.3-.4-1.1-1.1-1.4-1.1-1.4-.9-.6.1-.6.1-.6 1 .1 1.5 1 1.5 1 .9 1.5 2.3 1.1 2.9.8.1-.6.3-1.1.6-1.3-2.2-.3-4.5-1.1-4.5-4.9 0-1.1.4-2 1-2.7-.1-.3-.4-1.3.1-2.6 0 0 .8-.3 2.7 1a9.4 9.4 0 0 1 5 0c1.9-1.3 2.7-1 2.7-1 .5 1.3.2 2.3.1 2.6.6.7 1 1.6 1 2.7 0 3.8-2.3 4.6-4.5 4.9.4.3.7.9.7 1.9v2.8c0 .3.2.6.7.5A9.8 9.8 0 0 0 12 2.2z"/></symbol>
   <symbol id="i-book" viewBox="0 0 24 24"><path d="M4 4.6h6a3 3 0 0 1 3 3v11.8a2.4 2.4 0 0 0-2.4-2.4H4z"/><path d="M20 4.6h-6a3 3 0 0 0-3 3v11.8a2.4 2.4 0 0 1 2.4-2.4H20z"/></symbol>
   <symbol id="i-list" viewBox="0 0 24 24"><path d="M8.4 6.4h11M8.4 12h11M8.4 17.6h11M4.4 6.4h.01M4.4 12h.01M4.4 17.6h.01"/></symbol>
+  <symbol id="i-sparkle" viewBox="0 0 24 24"><path d="M11 3.6l1.8 5 5 1.8-5 1.8-1.8 5-1.8-5-5-1.8 5-1.8z"/><path d="M18.4 15.2l.8 2.1 2.1.8-2.1.8-.8 2.1-.8-2.1-2.1-.8 2.1-.8z"/></symbol>
+  <symbol id="i-note" viewBox="0 0 24 24"><path d="M5 4.6h14v10.2L14.6 19.4H5z"/><path d="M14.6 19.4v-4.6H19"/><path d="M8.2 8.4h7.6M8.2 11.8h5.2"/></symbol>
 </svg>
 
 <header class="site-header" data-header>
@@ -80,7 +82,7 @@
 
   <aside class="docs-sidebar" id="docs-sidebar" data-docs-sidebar>
     <nav class="docs-nav" aria-label="文档目录">
-      <div class="docs-nav-group"><p class="docs-nav-heading">使用指南</p><ul class="docs-nav-list"><li><a href="index.html">概览</a></li><li><a href="editor.html">编辑器与窗口</a></li><li><a href="preview.html">PDF 与图片</a></li><li><a href="archives.html">压缩包</a></li><li><a href="office.html">Office 文档</a></li><li><a href="files.html">文件操作</a></li><li><a href="history.html">版本记录</a></li><li><a href="git.html">源码管理</a></li><li><a href="encryption.html">加密文件</a></li></ul></div><div class="docs-nav-group"><p class="docs-nav-heading">参考</p><ul class="docs-nav-list"><li><a href="data.html" aria-current="page">数据存放位置</a></li><li><a href="development.html">开发指南</a></li><li><a href="changelog.html">发行说明</a></li><li><a href="license.html">许可证</a></li></ul></div>
+      <div class="docs-nav-group"><p class="docs-nav-heading">使用指南</p><ul class="docs-nav-list"><li><a href="index.html">概览</a></li><li><a href="editor.html">编辑器与窗口</a></li><li><a href="ai.html">AI 助手</a></li><li><a href="preview.html">PDF 与图片</a></li><li><a href="archives.html">压缩包</a></li><li><a href="office.html">Office 文档</a></li><li><a href="files.html">文件操作</a></li><li><a href="notes.html">便签与贴板</a></li><li><a href="history.html">版本记录</a></li><li><a href="git.html">源码管理</a></li><li><a href="encryption.html">加密文件</a></li></ul></div><div class="docs-nav-group"><p class="docs-nav-heading">参考</p><ul class="docs-nav-list"><li><a href="data.html" aria-current="page">数据存放位置</a></li><li><a href="development.html">开发指南</a></li><li><a href="changelog.html">发行说明</a></li><li><a href="license.html">许可证</a></li></ul></div>
     </nav>
   </aside>
   <div class="docs-backdrop" data-docs-backdrop hidden></div>
@@ -105,21 +107,26 @@
         <p class="doc-description">配置目录下的各个文件，以及前端可调用的 Tauri 命令。</p>
       </header>
       
-      <div class="prose"><p>全部在应用配置目录下 —— Windows 上是 <code>%APPDATA%\com.wrolp.editor</code>；设置 → 关于 会列出这些目录的完整路径，并能直接在资源管理器里打开；备份目录在「设置 → 备份」里同样可以打开：</p>
+      <div class="prose"><p>应用自己的数据在配置目录下 —— Windows 上是 <code>%APPDATA%\com.wrolp.editor</code>；设置 → 关于 会列出这些目录的完整路径，并能直接在资源管理器里打开；备份目录在「设置 → 备份」里同样可以打开。便签默认也在其中，但 设置 → 便签 可以把它指到任意文件夹（包括同步盘）：</p>
 <pre><code>wrolp/
 ├── backups/wrolp-backup-&lt;时间&gt;-&lt;类型&gt;.json   设置、分组、最近文件与文件夹历史
 ├── drafts/&lt;文件名&gt;-&lt;sha256&gt;.draft  每个文件一份草稿，用所属文件的名字命名
 ├── kept/&lt;原名&gt;               被删文件的救援副本（明文，见「加密文件」）
+├── notes/&lt;标题&gt;-&lt;时间&gt;.md     便签：普通 Markdown；默认目录，可在设置里指到别处
 ├── shadow/&lt;文件名&gt;-&lt;sha256&gt;.git/   每个被跟踪文件一份版本记录，开启版本后才会出现
 └── state/
     ├── history.json          最近打开，新的在前，最多 50 条
-    ├── settings.json         fontSize、minimap、sidebarVisible、sidebarView、sidebarWidth、sidebarFont、
+    ├── ai-sessions.json      AI 对话：最多 20 个会话、每个 100 条消息
+    ├── settings.json         fontSize、minimap、sidebarVisible、sidebarWidth、sidebarFont、
     │                         language、restoreSession、draftRestore、lineEnding、
     │                         trimTrailingWhitespace、insertFinalNewline、autoSave、autoSaveInterval、
     │                         versioningEnabled、versioningShowLimit、versioningMaxFileSize、autoSaveVersions、
-    │                         askNoteOnSave、backupDir、backupRetain、
-    │                         encryptIdleMinutes
-    ├── file-settings.json    每文件覆盖：编码、换行符、视图设置、版本记录
+    │                         askNoteOnSave、backupDir、backupRetain、encryptIdleMinutes、
+    │                         typescriptChecks、dotTheme、ocrAuto、
+    │                         aiEnabled、aiOpen、aiFilesEnabled、aiWidth、aiEndpoints、aiActive、
+    │                         aiCompletionEndpoint、aiCompletionLength、aiTimeoutMs、aiContextScope、
+    │                         notesDir、stickyIdleOpacity、stickyTextOpaque、stickyFadeDelay、stickyColors
+    ├── file-settings.json    每文件覆盖：编码、换行符、视图设置、版本记录、行内补全、语言
     ├── groups.json           标签分组：名字、标签、光标位置与资源管理器的目录
     ├── git.json              git 凭据、提交身份回退、已信任的 SSH 主机密钥
     │                         （明文；刻意不进入配置备份）
@@ -135,28 +142,41 @@
 </code></pre>
 <p><code>cursor</code> 存的是 Monaco 的 model 偏移量，所以恢复时光标会落回原处。加密文件的草稿不是这个形状，而是用同一把
 文件密钥密封过的信封（见「加密文件」）。记住的口令<strong>不在这里</strong>：它们在 Windows 凭据管理器里。</p>
+<p><code>aiEndpoints</code> 里每个端点的 <code>key</code> 也不是明文，而是 Windows DPAPI 密文：只有当前 Windows 账户能解回，所以设置页
+可以重新显示它。配置备份会连这份密文一起复制，但换一台机器或换一个账户都解不开。便签目录由 <code>notesDir</code> 指定，
+空字符串表示默认的 <code>wrolp/notes</code>；换目录只改指针，不搬文件。</p>
 <h2 id="tauri-命令">Tauri 命令<a class="anchor-link" href="#tauri-%E5%91%BD%E4%BB%A4">#</a></h2>
 <p>白名单就是 <code>src-tauri/src/lib.rs</code> 里 <code>invoke_handler</code> 那一份，前端只能调它列出来的命令。按用途大致是：
-打开/保存/草稿（<code>open_file</code>、<code>save_file</code>、<code>stat_file</code>、<code>get_draft</code>、<code>save_draft</code>、<code>clear_draft</code>），
-目录树与文件操作（<code>list_dir</code>、<code>create_file</code>、<code>create_dir</code>、<code>rename_path</code>、<code>copy_entry</code>、<code>remove_entry</code>、
-<code>keep_file</code>），分组与会话（<code>get_groups</code>、<code>save_groups</code>、<code>transfer_tabs</code>、<code>get_window_state</code>、
-<code>save_window_state</code>、<code>plan_window_placement</code>），设置、备份与右键菜单（<code>get_settings</code>、<code>save_settings</code>、
-<code>get_store_dirs</code>、<code>create_config_backup</code>、<code>list_config_backups</code>、<code>restore_config_backup</code>、
-<code>maybe_auto_backup</code>、<code>context_menu_target</code>、<code>install_context_menu</code>、<code>uninstall_context_menu</code>），PDF 阅读
-（<code>read_file_range</code>、<code>get_pdf_position</code>、<code>save_pdf_position</code>），版本记录
-（<code>versioning_state</code>、<code>set_version_override</code>、<code>add_version</code>、<code>get_versions</code>、<code>get_version_content</code>、
-<code>list_versions</code>、<code>clear_versions</code>），以及加密（<code>unlock_file</code>、
-<code>lock_file</code>、<code>lock_all</code>、<code>save_file_as_encrypted</code>、<code>create_encrypted</code>、<code>change_password</code>、
-<code>remove_encryption</code>、<code>remember_password</code>、<code>forget_password</code>、<code>recall_password</code>、
-<code>remembered_password_count</code>、<code>clear_remembered_passwords</code>），以及 git（<code>git_status</code>、<code>git_repo_info</code>、
-<code>git_init</code>、<code>git_diff</code>、<code>git_stage</code>、<code>git_unstage</code>、<code>git_discard</code>、<code>git_commit</code>、<code>git_log</code>、
-<code>git_commit_files</code>、<code>git_branches</code>、<code>git_create_branch</code>、<code>git_switch_branch</code>、<code>git_delete_branch</code>、
-<code>git_remotes</code>、<code>git_remote_save</code>、<code>git_remote_remove</code>、<code>git_fetch</code>、<code>git_pull</code>、<code>git_push</code>、<code>git_cancel</code>、<code>git_conflict_sides</code>、
-<code>git_resolve_conflict</code>、<code>git_write_resolution</code>、<code>git_delete_resolution</code>、<code>git_merge_abort</code>，
-以及凭据与主机密钥存储用的 <code>git_auth_*</code>）。</p>
+打开/保存/草稿（<code>open_file</code>、<code>save_file</code>、<code>stat_file</code>、<code>stat_files</code>、<code>get_draft</code>、<code>save_draft</code>、
+<code>clear_draft</code>），目录树与文件操作（<code>list_dir</code>、<code>dir_stamps</code>、<code>create_file</code>、<code>create_dir</code>、
+<code>rename_path</code>、<code>rename_entries</code>、<code>copy_entry</code>、<code>move_entry</code>、<code>remove_entry</code>、<code>keep_file</code>、
+<code>file_properties</code>），剪贴板（<code>paste_clipboard_files</code>、<code>paste_clipboard_image</code>、<code>save_pasted_image</code>、
+<code>pasted_image_name</code>、<code>clipboard_paste_kind</code>、<code>copy_dropped_files</code>），分组与会话（<code>get_groups</code>、
+<code>save_groups</code>、<code>transfer_tabs</code>、<code>get_window_state</code>、<code>save_window_state</code>、<code>plan_window_placement</code>），
+设置、备份与右键菜单（<code>get_settings</code>、<code>save_settings</code>、<code>get_store_dirs</code>、<code>create_config_backup</code>、
+<code>list_config_backups</code>、<code>open_backup_folder</code>、<code>restore_config_backup</code>、<code>maybe_auto_backup</code>、
+<code>context_menu_target</code>、<code>install_context_menu</code>、<code>uninstall_context_menu</code>），预览与办公文档
+（<code>read_file_range</code>、<code>get_pdf_position</code>、<code>save_pdf_position</code>、<code>get_office_state</code>、<code>save_office_state</code>、
+<code>render_diagram</code>、<code>list_images</code>），压缩包（<code>archive_*</code>）、OCR（<code>ocr_languages</code>、<code>ocr_image</code>），
+版本记录（<code>versioning_state</code>、<code>set_version_override</code>、<code>add_version</code>、<code>get_versions</code>、
+<code>get_version_content</code>、<code>list_versions</code>、<code>clear_versions</code>），加密（<code>unlock_file</code>、<code>lock_file</code>、
+<code>lock_all</code>、<code>save_file_as_encrypted</code>、<code>create_encrypted</code>、<code>change_password</code>、<code>remove_encryption</code>、
+<code>remember_password</code>、<code>forget_password</code>、<code>recall_password</code>、<code>remembered_password_count</code>、
+<code>clear_remembered_passwords</code>），Git（<code>git_status</code>、<code>git_repo_info</code>、<code>git_repo_summary</code>、<code>git_init</code>、
+<code>git_scan_repos</code>、<code>git_diff</code>、<code>git_stage</code>、<code>git_unstage</code>、<code>git_discard</code>、<code>git_commit</code>、<code>git_log</code>、
+<code>git_log_page</code>、<code>git_commit_files</code>、<code>git_commit_stats</code>、<code>git_head_commit</code>、<code>git_branches</code>、
+<code>git_create_branch</code>、<code>git_switch_branch</code>、<code>git_delete_branch</code>、<code>git_hooks</code>、<code>git_reset</code>、
+<code>git_checkout_commit</code>、<code>git_create_tag</code>、<code>git_delete_tag</code>、<code>git_remotes</code>、<code>git_remote_save</code>、
+<code>git_remote_remove</code>、<code>git_fetch</code>、<code>git_pull</code>、<code>git_push</code>、<code>git_cancel</code>、<code>git_conflict_sides</code>、
+<code>git_resolve_conflict</code>、<code>git_write_resolution</code>、<code>git_delete_resolution</code>、<code>git_merge_abort</code>，以及
+<code>git_auth_*</code>、<code>git_local_*</code> 等凭据、主机密钥与本机状态命令），AI（<code>ai_key</code>、<code>ai_set_key</code>、
+<code>ai_clear_key</code>、<code>ai_models</code>、<code>ai_cancel</code>、<code>ai_commit_message</code>、<code>ai_chat</code>、<code>ai_complete</code>、<code>ai_edit</code>、
+<code>ai_files_turn</code>、<code>ai_sessions</code>、<code>ai_save_sessions</code>），以及便签（<code>notes_dir</code>、<code>list_notes</code>、
+<code>create_note</code>、<code>set_note_meta</code>、<code>delete_note</code>）。</p>
 <p>文件读写<strong>故意不用</strong> <code>fs</code> 插件：WebView 只能调用上面这些固定命令，不把大范围磁盘 scope 暴露给前端。
-口令同理<strong>从不跨 IPC 回到前端</strong>：<code>recall_password</code> 只回答「这个路径记没记住口令」这一个布尔值，
-口令本身留在 Rust 侧，因为进了 JavaScript 堆的值就等于进了 devtools 控制台。</p>
+文件口令<strong>从不跨 IPC 回到前端</strong>：<code>recall_password</code> 只回答「这个路径记没记住口令」这一个布尔值，口令本身
+留在 Rust 侧。AI 密钥是唯一的例外：设置页需要能重新显示它，所以 <code>ai_key</code> 会把解出的明文交回前端；它存放时
+是 DPAPI 密文，别的账户解不开。</p>
 </div>
     </article>
 

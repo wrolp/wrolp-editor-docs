@@ -8,6 +8,10 @@ A `.pdf` tab is drawn by pdf.js in place of the editor. The pages form one conti
 
 **Paper.** White, warm, green, night, or any colour the system picker gives you. Night inverts the sheet and the text but cuts the pictures out of the inversion, so a photograph on the page stays the photograph it was. The choice is remembered.
 
+**Background and watermark.** *Remove background & watermark* in the toolbar leaves the file alone and only skips two shapes while drawing: a backdrop that covers the sheet before any text, and a watermark that still spans a large slice of the page after the last word. A page with no text is left untouched — a scan is one big picture, and "background" must not erase it.
+
+**Fonts.** pdf.js cmaps, standard fonts and wasm are served with the app rather than fetched, so a CJK page renders its text.
+
 **Bookmarks.** A document with an outline can show it as a column on the edge set in Settings → Preview; it opens with the document only when the same page says so, and otherwise waits behind the corner tab. Branches fold from their `−`/`+` box one at a time, or all at once from the column's header, and the dotted guide under each level keeps a deep outline readable. A title jumps to the page it names; a bookmark pointing outside the document leaves the reader where they are.
 
 **Automatic scroll.** The tool sets the pages moving and the slower / faster buttons change the pace (10–240 px/s). A wheel or a double click stops it — a single click only folds the tools away, so tapping the page to read does not lose the place.

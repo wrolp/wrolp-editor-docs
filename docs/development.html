@@ -35,6 +35,8 @@
   <symbol id="i-github" viewBox="0 0 24 24" fill="currentColor" stroke="none"><path d="M12 2.2a9.8 9.8 0 0 0-3.1 19.1c.5.1.7-.2.7-.5v-1.7c-2.7.6-3.3-1.3-3.3-1.3-.4-1.1-1.1-1.4-1.1-1.4-.9-.6.1-.6.1-.6 1 .1 1.5 1 1.5 1 .9 1.5 2.3 1.1 2.9.8.1-.6.3-1.1.6-1.3-2.2-.3-4.5-1.1-4.5-4.9 0-1.1.4-2 1-2.7-.1-.3-.4-1.3.1-2.6 0 0 .8-.3 2.7 1a9.4 9.4 0 0 1 5 0c1.9-1.3 2.7-1 2.7-1 .5 1.3.2 2.3.1 2.6.6.7 1 1.6 1 2.7 0 3.8-2.3 4.6-4.5 4.9.4.3.7.9.7 1.9v2.8c0 .3.2.6.7.5A9.8 9.8 0 0 0 12 2.2z"/></symbol>
   <symbol id="i-book" viewBox="0 0 24 24"><path d="M4 4.6h6a3 3 0 0 1 3 3v11.8a2.4 2.4 0 0 0-2.4-2.4H4z"/><path d="M20 4.6h-6a3 3 0 0 0-3 3v11.8a2.4 2.4 0 0 1 2.4-2.4H20z"/></symbol>
   <symbol id="i-list" viewBox="0 0 24 24"><path d="M8.4 6.4h11M8.4 12h11M8.4 17.6h11M4.4 6.4h.01M4.4 12h.01M4.4 17.6h.01"/></symbol>
+  <symbol id="i-sparkle" viewBox="0 0 24 24"><path d="M11 3.6l1.8 5 5 1.8-5 1.8-1.8 5-1.8-5-5-1.8 5-1.8z"/><path d="M18.4 15.2l.8 2.1 2.1.8-2.1.8-.8 2.1-.8-2.1-2.1-.8 2.1-.8z"/></symbol>
+  <symbol id="i-note" viewBox="0 0 24 24"><path d="M5 4.6h14v10.2L14.6 19.4H5z"/><path d="M14.6 19.4v-4.6H19"/><path d="M8.2 8.4h7.6M8.2 11.8h5.2"/></symbol>
 </svg>
 
 <header class="site-header" data-header>
@@ -80,7 +82,7 @@
 
   <aside class="docs-sidebar" id="docs-sidebar" data-docs-sidebar>
     <nav class="docs-nav" aria-label="Documentation pages">
-      <div class="docs-nav-group"><p class="docs-nav-heading">Guides</p><ul class="docs-nav-list"><li><a href="index.html">Overview</a></li><li><a href="editor.html">Editor &amp; window</a></li><li><a href="preview.html">PDFs &amp; pictures</a></li><li><a href="archives.html">Archives</a></li><li><a href="office.html">Office documents</a></li><li><a href="files.html">Working with files</a></li><li><a href="history.html">Version history</a></li><li><a href="git.html">Source control</a></li><li><a href="encryption.html">Encrypted files</a></li></ul></div><div class="docs-nav-group"><p class="docs-nav-heading">Reference</p><ul class="docs-nav-list"><li><a href="data.html">Where data lives</a></li><li><a href="development.html" aria-current="page">Development</a></li><li><a href="changelog.html">Release notes</a></li><li><a href="license.html">License</a></li></ul></div>
+      <div class="docs-nav-group"><p class="docs-nav-heading">Guides</p><ul class="docs-nav-list"><li><a href="index.html">Overview</a></li><li><a href="editor.html">Editor &amp; window</a></li><li><a href="ai.html">AI assistant</a></li><li><a href="preview.html">PDFs &amp; pictures</a></li><li><a href="archives.html">Archives</a></li><li><a href="office.html">Office documents</a></li><li><a href="files.html">Working with files</a></li><li><a href="notes.html">Notes and sticky boards</a></li><li><a href="history.html">Version history</a></li><li><a href="git.html">Source control</a></li><li><a href="encryption.html">Encrypted files</a></li></ul></div><div class="docs-nav-group"><p class="docs-nav-heading">Reference</p><ul class="docs-nav-list"><li><a href="data.html">Where data lives</a></li><li><a href="development.html" aria-current="page">Development</a></li><li><a href="changelog.html">Release notes</a></li><li><a href="license.html">License</a></li></ul></div>
     </nav>
   </aside>
   <div class="docs-backdrop" data-docs-backdrop hidden></div>
@@ -119,6 +121,14 @@ npm run tauri dev
 points at <code>target/debug/wrolp-editor.exe</code>, right-clicking a file only works while that dev
 server is running — otherwise the window shows a connection-refused page. Point the entry at
 the installed build for normal use (Settings → context menu shows which path is registered).</p>
+<h2 id="formatting-and-line-endings">Formatting and line endings<a class="anchor-link" href="#formatting-and-line-endings">#</a></h2>
+<p>TypeScript and JavaScript are formatted with Prettier (<code>.prettierrc.json</code>): no semicolons unless
+ASI needs one, single quotes, and no trailing commas. <code>.editorconfig</code> holds the indentation,
+encoding and line endings, with an exception for trailing spaces in Markdown — two of them are a
+line break, not noise.</p>
+<p>EditorConfig can ask an editor to add a missing final newline but cannot remove extra blank
+lines, so <code>npm run check:eof</code> checks every text file <code>git ls-files</code> reports: exactly one final
+newline passes, and a missing or extra one is listed and fails the command.</p>
 <h2 id="build-an-installer">Build an installer<a class="anchor-link" href="#build-an-installer">#</a></h2>
 <pre data-lang="bash"><code class="language-bash">npm run tauri build
 # -&gt; src-tauri/target/release/bundle/nsis/WROLP Editor_&lt;version&gt;_x64-setup.exe
@@ -170,6 +180,10 @@ about a single build.</p>
 <td><code>tsc --noEmit</code>-style type check plus production bundle into <code>dist/</code></td>
 </tr>
 <tr>
+<td><code>npm run check:eof</code></td>
+<td>Fail unless every tracked text file ends with exactly one newline</td>
+</tr>
+<tr>
 <td><code>npm run tauri</code></td>
 <td>Tauri CLI passthrough (<code>dev</code>, <code>build</code>, <code>icon</code>, …)</td>
 </tr>
@@ -201,7 +215,7 @@ about a single build.</p>
   <aside class="docs-toc" aria-label="On this page">
     <div class="toc-inner">
       <p class="toc-title">On this page</p>
-      <ul class="toc-list"><li class="toc-h2"><a href="#requirements">Requirements</a></li><li class="toc-h2"><a href="#develop">Develop</a></li><li class="toc-h2"><a href="#build-an-installer">Build an installer</a></li><li class="toc-h2"><a href="#publish-a-release">Publish a release</a></li><li class="toc-h2"><a href="#scripts">Scripts</a></li></ul>
+      <ul class="toc-list"><li class="toc-h2"><a href="#requirements">Requirements</a></li><li class="toc-h2"><a href="#develop">Develop</a></li><li class="toc-h2"><a href="#formatting-and-line-endings">Formatting and line endings</a></li><li class="toc-h2"><a href="#build-an-installer">Build an installer</a></li><li class="toc-h2"><a href="#publish-a-release">Publish a release</a></li><li class="toc-h2"><a href="#scripts">Scripts</a></li></ul>
       <a class="toc-top" href="#main">Back to top</a>
     </div>
   </aside>

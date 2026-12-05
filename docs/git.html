@@ -35,6 +35,8 @@
   <symbol id="i-github" viewBox="0 0 24 24" fill="currentColor" stroke="none"><path d="M12 2.2a9.8 9.8 0 0 0-3.1 19.1c.5.1.7-.2.7-.5v-1.7c-2.7.6-3.3-1.3-3.3-1.3-.4-1.1-1.1-1.4-1.1-1.4-.9-.6.1-.6.1-.6 1 .1 1.5 1 1.5 1 .9 1.5 2.3 1.1 2.9.8.1-.6.3-1.1.6-1.3-2.2-.3-4.5-1.1-4.5-4.9 0-1.1.4-2 1-2.7-.1-.3-.4-1.3.1-2.6 0 0 .8-.3 2.7 1a9.4 9.4 0 0 1 5 0c1.9-1.3 2.7-1 2.7-1 .5 1.3.2 2.3.1 2.6.6.7 1 1.6 1 2.7 0 3.8-2.3 4.6-4.5 4.9.4.3.7.9.7 1.9v2.8c0 .3.2.6.7.5A9.8 9.8 0 0 0 12 2.2z"/></symbol>
   <symbol id="i-book" viewBox="0 0 24 24"><path d="M4 4.6h6a3 3 0 0 1 3 3v11.8a2.4 2.4 0 0 0-2.4-2.4H4z"/><path d="M20 4.6h-6a3 3 0 0 0-3 3v11.8a2.4 2.4 0 0 1 2.4-2.4H20z"/></symbol>
   <symbol id="i-list" viewBox="0 0 24 24"><path d="M8.4 6.4h11M8.4 12h11M8.4 17.6h11M4.4 6.4h.01M4.4 12h.01M4.4 17.6h.01"/></symbol>
+  <symbol id="i-sparkle" viewBox="0 0 24 24"><path d="M11 3.6l1.8 5 5 1.8-5 1.8-1.8 5-1.8-5-5-1.8 5-1.8z"/><path d="M18.4 15.2l.8 2.1 2.1.8-2.1.8-.8 2.1-.8-2.1-2.1-.8 2.1-.8z"/></symbol>
+  <symbol id="i-note" viewBox="0 0 24 24"><path d="M5 4.6h14v10.2L14.6 19.4H5z"/><path d="M14.6 19.4v-4.6H19"/><path d="M8.2 8.4h7.6M8.2 11.8h5.2"/></symbol>
 </svg>
 
 <header class="site-header" data-header>
@@ -80,7 +82,7 @@
 
   <aside class="docs-sidebar" id="docs-sidebar" data-docs-sidebar>
     <nav class="docs-nav" aria-label="Documentation pages">
-      <div class="docs-nav-group"><p class="docs-nav-heading">Guides</p><ul class="docs-nav-list"><li><a href="index.html">Overview</a></li><li><a href="editor.html">Editor &amp; window</a></li><li><a href="preview.html">PDFs &amp; pictures</a></li><li><a href="archives.html">Archives</a></li><li><a href="office.html">Office documents</a></li><li><a href="files.html">Working with files</a></li><li><a href="history.html">Version history</a></li><li><a href="git.html" aria-current="page">Source control</a></li><li><a href="encryption.html">Encrypted files</a></li></ul></div><div class="docs-nav-group"><p class="docs-nav-heading">Reference</p><ul class="docs-nav-list"><li><a href="data.html">Where data lives</a></li><li><a href="development.html">Development</a></li><li><a href="changelog.html">Release notes</a></li><li><a href="license.html">License</a></li></ul></div>
+      <div class="docs-nav-group"><p class="docs-nav-heading">Guides</p><ul class="docs-nav-list"><li><a href="index.html">Overview</a></li><li><a href="editor.html">Editor &amp; window</a></li><li><a href="ai.html">AI assistant</a></li><li><a href="preview.html">PDFs &amp; pictures</a></li><li><a href="archives.html">Archives</a></li><li><a href="office.html">Office documents</a></li><li><a href="files.html">Working with files</a></li><li><a href="notes.html">Notes and sticky boards</a></li><li><a href="history.html">Version history</a></li><li><a href="git.html" aria-current="page">Source control</a></li><li><a href="encryption.html">Encrypted files</a></li></ul></div><div class="docs-nav-group"><p class="docs-nav-heading">Reference</p><ul class="docs-nav-list"><li><a href="data.html">Where data lives</a></li><li><a href="development.html">Development</a></li><li><a href="changelog.html">Release notes</a></li><li><a href="license.html">License</a></li></ul></div>
     </nav>
   </aside>
   <div class="docs-backdrop" data-docs-backdrop hidden></div>
@@ -111,6 +113,7 @@ the folder sits in (possibly above it), the ones found in its subdirectories, an
 hand. A compact list at the top switches between them; the panel below is the single-repository
 panel described here. This is the opposite of <a href="history.html">Version history</a>, which is a
 private store per file and never touches the folders you edit.</p>
+<h2 id="the-source-control-panel">The Source Control panel<a class="anchor-link" href="#the-source-control-panel">#</a></h2>
 <p><img src="../assets/img/shots/source-diff.png" alt="The working tree of a changed file diffed against its index"></p>
 <ul>
 <li><strong>Repositories.</strong> Settings → Git → <em>Subdirectory depth</em> bounds the scan (0–5, default 2). The
@@ -133,8 +136,9 @@ the count. A conflicted path is never discarded here — it is resolved through 
 the repository&#39;s own <code>user.name</code>/<code>user.email</code>; when those are missing, Settings → Git can supply a
 fallback, and with neither the commit is refused rather than signed by an invented person. The
 History section lists commits and the paths each one changed, and a changed path opens the same
-comparison against its first parent. A merge in progress takes no extra staging and commits with
-two parents.</li>
+comparison against its first parent. <em>Write commit message</em> beside the commit box hands the
+staged diff to the AI for a Conventional Commit, and is absent when no AI is configured. A merge
+in progress takes no extra staging and commits with two parents.</li>
 <li><strong>Local-only state.</strong> An untracked path can be <em>ignored locally</em>, which appends an anchored
 pattern to <code>.git/info/exclude</code>; a tracked one can be <em>assumed unchanged</em>, which sets the index&#39;s
 assume-unchanged bit so working-tree edits stop being reported. Both are reachable from the
@@ -154,7 +158,8 @@ makes the local branch of the same name and sets it to track that remote one. Sw
 the working tree has changes: a branch switch that half-succeeds is worse than one that asks you
 to commit or discard first.</li>
 <li><strong>Remotes.</strong> Fetch, pull and push use libgit2 over the system&#39;s WinHTTP stack for HTTPS and
-libssh2 for SSH. Progress is shown while it runs and can be cancelled. The panel&#39;s <em>Remote
+libssh2 for SSH; when a <code>pre-push</code> hook exists, the push is handed to the system <code>git</code> so the
+hook is not skipped. Progress is shown while it runs and can be cancelled. The panel&#39;s <em>Remote
 addresses</em> dialog adds, edits and removes remotes — it writes the git config and nothing else;
 an address&#39;s user name and token are never shown. Pull fast-forwards when it
 can; otherwise it merges, and a conflict opens a <code>Conflicts</code> list where each path can be taken as
@@ -177,15 +182,50 @@ repository under the folder; when a path is reported by two of them, the nearest
 owns it. Above 12 repositories only the selected one and the folder&#39;s own repository are
 decorated, and the list says so. The status bar follows the selected repository, with its
 folder name in front when more than one is listed.</li>
-<li><strong>What it deliberately does not do.</strong> No stash, tags, rebase, cherry-pick, blame or clone wizard;
-no diff3 auto-merge, character-level or binary merge — the editor works on line-level two-way
-markers, and a repository configured for diff3 markers is refused with the three quick actions
-as the fallback; nested repositories and
-submodules are shown as single paths rather than aggregated; libgit2 does not run hooks, so
-<code>pre-commit</code>/<code>post-checkout</code> scripts and git-lfs are not applied. Status stops at 5,000 paths and
-a diff side over 2 MB is reported rather than rendered. The panel refreshes every five seconds
-while it is visible, after a save, and when the window regains focus.</li>
+<li><strong>What it deliberately does not do.</strong> No stash, rebase, cherry-pick or blame; no diff3
+auto-merge, character-level or binary merge — the editor works on line-level two-way markers,
+and a repository configured for diff3 markers is refused with the three quick actions as the
+fallback; nested repositories and submodules are shown as single paths rather than aggregated.
+libgit2 does not run hooks itself: when a repository has them, the app leaves commits and pushes
+to the system <code>git</code>, and runs <code>post-checkout</code> / <code>post-merge</code> after a branch switch or a pull;
+every other hook is listed but not triggered. Status stops at 5,000 paths and a diff side over
+2 MB is reported rather than rendered. The panel refreshes every five seconds while it is
+visible, after a save, and when the window regains focus.</li>
 </ul>
+<h2 id="the-git-page">The Git page<a class="anchor-link" href="#the-git-page">#</a></h2>
+<p><em>Open in the Git page</em> in a repository&#39;s menu opens the same repository in a full-width tab. The
+left column switches between History and Branches and also lists the repository&#39;s hooks and
+<em>Local Git Settings</em>; the list width, the column widths and the scroll position are remembered per
+repository.</p>
+<p><strong>History.</strong> Every column is one fact: the commit graph, the SHA-1, the change counts (added,
+modified, deleted and renamed files, with added and deleted lines per file and for the whole
+commit once a row is open), the message, the author, the date and the email. Scope narrows the
+walk to all refs, HEAD, a local branch or a remote branch; the search box filters by message,
+author or hash. A page holds 50, 100 or 200 commits, with <em>load more</em> and <em>load all</em>, and the page
+stops at 5,000 rows; a filtered walk has a scan ceiling too and says when it stopped early. A
+single click opens the commit&#39;s file list; a double click or <em>Open commit</em> opens the read-only
+commit diff tab, and each file can open its own diff. A commit&#39;s context menu copies its full
+hash, creates a branch or tag there, or resets the current branch to it — soft, mixed or hard,
+with hard asking again. A branch or tag badge&#39;s context menu switches to it, checks it out (a tag
+brings a detached HEAD) or deletes it.</p>
+<p><strong>Branches and tags.</strong> The branch view lists local and remote-tracking branches: create one from
+the current commit with an option to check it out at once, switch, delete (a branch with unmerged
+commits is asked about a second time), and check a remote branch out as a local one of the same
+name. A tag is created from <em>New tag</em> or from a commit&#39;s menu, optionally as an annotated tag
+with a message; checking one out is a detached HEAD, and deleting one asks for confirmation.
+Branch names and hashes can be copied.</p>
+<p><strong>Hooks.</strong> The scripts that actually exist in the repository are listed on the left —
+<code>pre-commit</code>, <code>commit-msg</code>, <code>pre-push</code>, <code>post-checkout</code>, <code>post-merge</code> and so on — and clicking a
+name opens it in the editor. The ones this app runs are marked apart from the ones it only lists:
+commits and pushes go through the system <code>git</code> when the relevant hooks exist, a branch switch and
+a pull stay on libgit2 and run the post hooks afterwards, and every other hook is not triggered
+here.</p>
+<p><strong>Partial clones.</strong> A clone made with <code>--filter=blob:none</code> carries commits and trees only; the
+first look at a missing object hands the download to the system <code>git</code> on demand, and every later
+read is local again.</p>
+<p>This page owns history, branches, tags, resets and hook visibility; staging, commits, merges and
+remote operations stay in the Source Control panel. It does no stash, rebase, cherry-pick or
+blame.</p>
 </div>
     </article>
 
@@ -200,8 +240,8 @@ while it is visible, after a save, and when the window regains focus.</li>
 
   <aside class="docs-toc" aria-label="On this page">
     <div class="toc-inner">
-      
-      
+      <p class="toc-title">On this page</p>
+      <ul class="toc-list"><li class="toc-h2"><a href="#the-source-control-panel">The Source Control panel</a></li><li class="toc-h2"><a href="#the-git-page">The Git page</a></li></ul>
       <a class="toc-top" href="#main">Back to top</a>
     </div>
   </aside>

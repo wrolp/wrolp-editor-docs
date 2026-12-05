@@ -35,6 +35,8 @@
   <symbol id="i-github" viewBox="0 0 24 24" fill="currentColor" stroke="none"><path d="M12 2.2a9.8 9.8 0 0 0-3.1 19.1c.5.1.7-.2.7-.5v-1.7c-2.7.6-3.3-1.3-3.3-1.3-.4-1.1-1.1-1.4-1.1-1.4-.9-.6.1-.6.1-.6 1 .1 1.5 1 1.5 1 .9 1.5 2.3 1.1 2.9.8.1-.6.3-1.1.6-1.3-2.2-.3-4.5-1.1-4.5-4.9 0-1.1.4-2 1-2.7-.1-.3-.4-1.3.1-2.6 0 0 .8-.3 2.7 1a9.4 9.4 0 0 1 5 0c1.9-1.3 2.7-1 2.7-1 .5 1.3.2 2.3.1 2.6.6.7 1 1.6 1 2.7 0 3.8-2.3 4.6-4.5 4.9.4.3.7.9.7 1.9v2.8c0 .3.2.6.7.5A9.8 9.8 0 0 0 12 2.2z"/></symbol>
   <symbol id="i-book" viewBox="0 0 24 24"><path d="M4 4.6h6a3 3 0 0 1 3 3v11.8a2.4 2.4 0 0 0-2.4-2.4H4z"/><path d="M20 4.6h-6a3 3 0 0 0-3 3v11.8a2.4 2.4 0 0 1 2.4-2.4H20z"/></symbol>
   <symbol id="i-list" viewBox="0 0 24 24"><path d="M8.4 6.4h11M8.4 12h11M8.4 17.6h11M4.4 6.4h.01M4.4 12h.01M4.4 17.6h.01"/></symbol>
+  <symbol id="i-sparkle" viewBox="0 0 24 24"><path d="M11 3.6l1.8 5 5 1.8-5 1.8-1.8 5-1.8-5-5-1.8 5-1.8z"/><path d="M18.4 15.2l.8 2.1 2.1.8-2.1.8-.8 2.1-.8-2.1-2.1-.8 2.1-.8z"/></symbol>
+  <symbol id="i-note" viewBox="0 0 24 24"><path d="M5 4.6h14v10.2L14.6 19.4H5z"/><path d="M14.6 19.4v-4.6H19"/><path d="M8.2 8.4h7.6M8.2 11.8h5.2"/></symbol>
 </svg>
 
 <header class="site-header" data-header>
@@ -80,7 +82,7 @@
 
   <aside class="docs-sidebar" id="docs-sidebar" data-docs-sidebar>
     <nav class="docs-nav" aria-label="Documentation pages">
-      <div class="docs-nav-group"><p class="docs-nav-heading">Guides</p><ul class="docs-nav-list"><li><a href="index.html" aria-current="page">Overview</a></li><li><a href="editor.html">Editor &amp; window</a></li><li><a href="preview.html">PDFs &amp; pictures</a></li><li><a href="archives.html">Archives</a></li><li><a href="office.html">Office documents</a></li><li><a href="files.html">Working with files</a></li><li><a href="history.html">Version history</a></li><li><a href="git.html">Source control</a></li><li><a href="encryption.html">Encrypted files</a></li></ul></div><div class="docs-nav-group"><p class="docs-nav-heading">Reference</p><ul class="docs-nav-list"><li><a href="data.html">Where data lives</a></li><li><a href="development.html">Development</a></li><li><a href="changelog.html">Release notes</a></li><li><a href="license.html">License</a></li></ul></div>
+      <div class="docs-nav-group"><p class="docs-nav-heading">Guides</p><ul class="docs-nav-list"><li><a href="index.html" aria-current="page">Overview</a></li><li><a href="editor.html">Editor &amp; window</a></li><li><a href="ai.html">AI assistant</a></li><li><a href="preview.html">PDFs &amp; pictures</a></li><li><a href="archives.html">Archives</a></li><li><a href="office.html">Office documents</a></li><li><a href="files.html">Working with files</a></li><li><a href="notes.html">Notes and sticky boards</a></li><li><a href="history.html">Version history</a></li><li><a href="git.html">Source control</a></li><li><a href="encryption.html">Encrypted files</a></li></ul></div><div class="docs-nav-group"><p class="docs-nav-heading">Reference</p><ul class="docs-nav-list"><li><a href="data.html">Where data lives</a></li><li><a href="development.html">Development</a></li><li><a href="changelog.html">Release notes</a></li><li><a href="license.html">License</a></li></ul></div>
     </nav>
   </aside>
   <div class="docs-backdrop" data-docs-backdrop hidden></div>
@@ -107,6 +109,9 @@
       <p class="hub-lead">Everything below comes from the project README and release notes, and tracks the release.</p><div class="hub-grid"><a class="hub-card" href="editor.html">
       <span class="hub-card-title">Editor &amp; window<svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg></span>
       <p>Keyboard shortcuts, tab groups, window state and interface language.</p>
+    </a><a class="hub-card" href="ai.html">
+      <span class="hub-card-title">AI assistant<svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg></span>
+      <p>Chat, inline completion and in-place rewrites: several endpoints, keys kept encrypted, and file access approved one step at a time.</p>
     </a><a class="hub-card" href="preview.html">
       <span class="hub-card-title">PDFs &amp; pictures<svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg></span>
       <p>PDF paper, bookmarks and auto-scroll, plus the four views of the folder gallery and text recognition on a picture.</p>
@@ -119,6 +124,9 @@
     </a><a class="hub-card" href="files.html">
       <span class="hub-card-title">Working with files<svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg></span>
       <p>Batch rename, configuration backup snapshots and read-only side-by-side comparison.</p>
+    </a><a class="hub-card" href="notes.html">
+      <span class="hub-card-title">Notes and sticky boards<svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg></span>
+      <p>Ordinary Markdown notes in one folder — pinned, tagged and dated — plus frameless, always-on-top sticky boards of their own.</p>
     </a><a class="hub-card" href="history.html">
       <span class="hub-card-title">Version history<svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg></span>
       <p>Per-file private history: recording, comparing, restoring, and how it differs from git.</p>
@@ -136,12 +144,12 @@
       <p>Requirements, local development, building an installer, release gates and scripts.</p>
     </a><a class="hub-card" href="changelog.html">
       <span class="hub-card-title">Release notes<svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg></span>
-      <p>Features, fixes and internal changes in v0.0.4, v0.0.3, v0.0.2 and v0.0.1.</p>
+      <p>Features, fixes and internal changes in v0.0.5, v0.0.4, v0.0.3, v0.0.2 and v0.0.1.</p>
     </a><a class="hub-card" href="license.html">
       <span class="hub-card-title">License<svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg></span>
       <p>WROLP Editor is released under the MIT license.</p>
     </a></div>
-      <div class="prose"><p>A small local text editor for Windows.</p>
+      <div class="prose"><p>A small local text editor for Windows, with AI chat and inline completion, sticky notes, Markdown preview, PDF and Office reading, and built-in Git.</p>
 <p>Built on Tauri v2 + React + TypeScript, with Monaco Editor as the editing surface.</p>
 <h2 id="feature-overview">Feature overview<a class="anchor-link" href="#feature-overview">#</a></h2>
 <div class="table-wrap"><table>
@@ -185,27 +193,39 @@
 </tr>
 <tr>
 <td>Sidebar</td>
-<td>Explorer file tree (lazy folders, refresh button, folders first and names in natural order — <code>2.txt</code> before <code>10.txt</code>), a History list of recently opened files, a Versions view, and a Source Control view. Drag the divider to resize (180–640 px, double-click resets); the width is persisted. The tree&#39;s text size is a setting, 11–20 px</td>
+<td>Explorer file tree (lazy folders, refresh button, folders first and names in natural order — <code>2.txt</code> before <code>10.txt</code>), a History list of recently opened files, and Versions, Notes and Source Control views. Drag the divider to resize (180–640 px, double-click resets); the width is persisted. The tree&#39;s text size is a setting, 11–20 px</td>
 </tr>
 <tr>
 <td>Markdown preview</td>
-<td>A <code>.md</code> tab renders beside its source: GitHub-flavoured markdown, a table of contents, code coloured by Monaco, <code>mermaid</code> / <code>plantuml</code> / <code>graphviz</code> fences drawn as SVG, and pictures that sit beside the document loaded through the asset protocol. What the document spells in HTML is rendered too, within an allow-list: the tags that mean something in a document, inline <code>style</code> filtered down to presentational properties, and no script, event handler, <code>&lt;style&gt;</code> block or <code>id</code></td>
+<td>A <code>.md</code> tab renders beside its source: GitHub-flavoured markdown, a table of contents, code coloured by Monaco, and 18 fenced languages Monaco does not ship (fish, makefile, cmake, diff, http, TeX, Zig, Nim, Crystal, Elm, CSV, log and more), with tabs kept at their proper width; <code>mermaid</code> / <code>plantuml</code> / <code>graphviz</code> fences are drawn as SVG, Graphviz takes a light or dark palette, and pictures that sit beside the document are loaded through the asset protocol. What the document spells in HTML is rendered too, within an allow-list: the tags that mean something in a document, inline <code>style</code> filtered down to presentational properties, and no script, event handler, <code>&lt;style&gt;</code> block or <code>id</code></td>
+</tr>
+<tr>
+<td>AI assistant</td>
+<td>A docked chat on the right keeps several sessions, can carry a selection or the whole file with a question, and asks approval for every read or edit of the current file. Inline completion is switched on per file from the status bar, can use an endpoint of its own, and finishes either the line or the whole construct. Select text and right-click to explain, polish, expand, shorten, translate or comment; a rewrite is previewed and only written on Enter, and <code>Ctrl+I</code> does the same to the selection or the current line. Staged changes can be turned into a commit message. Several OpenAI-compatible endpoints sit side by side, with keys encrypted into Settings through DPAPI. See <a href="ai.html">AI assistant</a></td>
 </tr>
 <tr>
 <td>PDF reading</td>
-<td>A <code>.pdf</code> is drawn by pdf.js in place of the text editor: pages in one continuous column, fitted to the pane or at a typed size (25–400 %), on white, warm, green or night paper, or a colour of your own. The document&#39;s own bookmarks open in a column from a corner tab, on either edge (Settings → Preview), folding a branch at a time or the whole tree at once and jumping to the page a title names. Automatic scroll runs at a pace you set and stops on a wheel or a double click. The page you leave comes back per file</td>
+<td>A <code>.pdf</code> is drawn by pdf.js in place of the text editor: pages in one continuous column, fitted to the pane or at a typed size (25–400 %), on white, warm, green or night paper, or a colour of your own. <em>Remove background &amp; watermark</em> in the toolbar skips a sheet-wide backdrop drawn before the text and a large watermark drawn after it, while a scan with no text is left alone. The document&#39;s own bookmarks open in a column from a corner tab, on either edge (Settings → Preview), folding a branch at a time or the whole tree at once and jumping to the page a title names. Automatic scroll runs at a pace you set and stops on a wheel or a double click. The page you leave comes back per file. pdf.js cmaps, standard fonts and wasm are served locally, so CJK pages render their text</td>
 </tr>
 <tr>
 <td>Picture gallery</td>
-<td>A whole folder in one tab, in natural order (<code>IMG_2</code> before <code>IMG_10</code>): stacked, one at a time, slideshow, or a grid. Subfolders are opt-in and walked four levels deep; one listing stops at 2,000 pictures and says so. Pictures are drawn through the asset protocol, so the editor&#39;s text-size limit does not apply. HEIC and TIFF are listed and marked as formats this renderer cannot draw. Windows&#39; own OCR makes the text on a picture selectable and copyable, with no download</td>
+<td>A whole folder in one tab, in natural order (<code>IMG_2</code> before <code>IMG_10</code>): stacked, one at a time, slideshow, or a grid. Subfolders are opt-in and walked four levels deep; one listing stops at 2,000 pictures and says so. Pictures are drawn through the asset protocol, so the editor&#39;s text-size limit does not apply. HEIC and TIFF are listed and marked as formats this renderer cannot draw. Windows&#39; own OCR makes the text on a picture selectable and copyable, with no download. A screenshot on the clipboard pastes straight into a Markdown file (saved beside it and linked) or into the Explorer (saved as a PNG)</td>
+</tr>
+<tr>
+<td>Hex view</td>
+<td>Any file can be read as a read-only hex dump: 64 KB ranges are read as you scroll, a hex offset can be jumped to, and only the lines on screen are rendered, which is what lets unopenable pictures, executables and large files be inspected. See <a href="files.html#hex-view">Hex view</a></td>
 </tr>
 <tr>
 <td>Archives</td>
 <td>zip, tar, tar.gz and 7z are browsed in the Explorer, unpacked into a read-only cache every viewer can use; pictures inside open in the gallery without being unpacked. An encrypted archive takes a password from the session, a rule on its name, the default password, or a prompt. See <a href="archives.html">Archives</a></td>
 </tr>
 <tr>
+<td>Notes</td>
+<td>Ordinary Markdown in one folder: pin, tags and a due date in the front matter drive the order and the colour, a <code>done</code> tag finishes a note, and the folder may live on a sync drive. One note or several open in a separate frameless, always-on-top board window, with paper colours taken per note, a fade while the pointer is away, and a whole board that folds into a capsule. See <a href="notes.html">Notes and sticky boards</a></td>
+</tr>
+<tr>
 <td>Office documents</td>
-<td><code>.docx</code>, <code>.xlsx</code> and <code>.pptx</code> files open in the app, read-only. A Word document is paged, zoomed, fitted to the width and tinted from a floating button in the corner. See <a href="office.html">Office documents</a></td>
+<td><code>.docx</code>, <code>.xlsx</code> and <code>.pptx</code> files open in the app, read-only. A Word document is paged, zoomed, fitted to the width and tinted from a floating button in the corner. A sheet can switch to its records view, where every title row becomes a draggable label column and dates print as <code>yyyy-mm-dd</code> (with <code>hh:mm:ss</code> when the value carries a time). See <a href="office.html">Office documents</a></td>
 </tr>
 <tr>
 <td>Batch rename</td>
@@ -217,7 +237,7 @@
 </tr>
 <tr>
 <td>Source control</td>
-<td>Explorer rows carry their git letter — a dimmed <code>!</code> for paths git ignores, with the row and its icon stepped back — and folders the count of changes beneath them. A fourth sidebar view for the real repositories behind the group&#39;s folder — found in subdirectories up to a configurable depth, added by hand, or cloned into it — with staged and unstaged changes, per-file diffs, stage / unstage / discard, commits with history, branches, conflict resolution including a three-pane merge editor. See <a href="git.html">Source control</a></td>
+<td>Explorer rows carry their git letter — a dimmed <code>!</code> for paths git ignores, with the row and its icon stepped back — and folders the count of changes beneath them. A fourth sidebar view for the real repositories behind the group&#39;s folder — found in subdirectories up to a configurable depth, added by hand, or cloned into it — with staged and unstaged changes, per-file diffs, stage / unstage / discard, commits with history, branches, conflict resolution including a three-pane merge editor. A full-width Git page adds the commit graph with per-commit file stats, filters by ref scope and paging, branch and tag creation, deletion and switching, checking out a commit, soft / mixed / hard reset, and the hooks&#39; scripts surfaced and opened. See <a href="git.html">Source control</a></td>
 </tr>
 <tr>
 <td>Remotes</td>
@@ -229,7 +249,7 @@
 </tr>
 <tr>
 <td>Settings</td>
-<td>Context-menu switch, editor font size, minimap, UI language; persisted and applied live. The context-menu page also shows the command the entry currently launches, and warns when it points at a different build or when this is a debug build</td>
+<td>Context-menu switch, editor font size, minimap, UI language, AI endpoints and keys, the notes folder and sticky palette, the DOT drawing theme; persisted and applied live. The context-menu page also shows the command the entry currently launches, and warns when it points at a different build or when this is a debug build</td>
 </tr>
 <tr>
 <td>Language</td>

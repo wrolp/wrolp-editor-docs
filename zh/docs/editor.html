@@ -35,6 +35,8 @@
   <symbol id="i-github" viewBox="0 0 24 24" fill="currentColor" stroke="none"><path d="M12 2.2a9.8 9.8 0 0 0-3.1 19.1c.5.1.7-.2.7-.5v-1.7c-2.7.6-3.3-1.3-3.3-1.3-.4-1.1-1.1-1.4-1.1-1.4-.9-.6.1-.6.1-.6 1 .1 1.5 1 1.5 1 .9 1.5 2.3 1.1 2.9.8.1-.6.3-1.1.6-1.3-2.2-.3-4.5-1.1-4.5-4.9 0-1.1.4-2 1-2.7-.1-.3-.4-1.3.1-2.6 0 0 .8-.3 2.7 1a9.4 9.4 0 0 1 5 0c1.9-1.3 2.7-1 2.7-1 .5 1.3.2 2.3.1 2.6.6.7 1 1.6 1 2.7 0 3.8-2.3 4.6-4.5 4.9.4.3.7.9.7 1.9v2.8c0 .3.2.6.7.5A9.8 9.8 0 0 0 12 2.2z"/></symbol>
   <symbol id="i-book" viewBox="0 0 24 24"><path d="M4 4.6h6a3 3 0 0 1 3 3v11.8a2.4 2.4 0 0 0-2.4-2.4H4z"/><path d="M20 4.6h-6a3 3 0 0 0-3 3v11.8a2.4 2.4 0 0 1 2.4-2.4H20z"/></symbol>
   <symbol id="i-list" viewBox="0 0 24 24"><path d="M8.4 6.4h11M8.4 12h11M8.4 17.6h11M4.4 6.4h.01M4.4 12h.01M4.4 17.6h.01"/></symbol>
+  <symbol id="i-sparkle" viewBox="0 0 24 24"><path d="M11 3.6l1.8 5 5 1.8-5 1.8-1.8 5-1.8-5-5-1.8 5-1.8z"/><path d="M18.4 15.2l.8 2.1 2.1.8-2.1.8-.8 2.1-.8-2.1-2.1-.8 2.1-.8z"/></symbol>
+  <symbol id="i-note" viewBox="0 0 24 24"><path d="M5 4.6h14v10.2L14.6 19.4H5z"/><path d="M14.6 19.4v-4.6H19"/><path d="M8.2 8.4h7.6M8.2 11.8h5.2"/></symbol>
 </svg>
 
 <header class="site-header" data-header>
@@ -80,7 +82,7 @@
 
   <aside class="docs-sidebar" id="docs-sidebar" data-docs-sidebar>
     <nav class="docs-nav" aria-label="文档目录">
-      <div class="docs-nav-group"><p class="docs-nav-heading">使用指南</p><ul class="docs-nav-list"><li><a href="index.html">概览</a></li><li><a href="editor.html" aria-current="page">编辑器与窗口</a></li><li><a href="preview.html">PDF 与图片</a></li><li><a href="archives.html">压缩包</a></li><li><a href="office.html">Office 文档</a></li><li><a href="files.html">文件操作</a></li><li><a href="history.html">版本记录</a></li><li><a href="git.html">源码管理</a></li><li><a href="encryption.html">加密文件</a></li></ul></div><div class="docs-nav-group"><p class="docs-nav-heading">参考</p><ul class="docs-nav-list"><li><a href="data.html">数据存放位置</a></li><li><a href="development.html">开发指南</a></li><li><a href="changelog.html">发行说明</a></li><li><a href="license.html">许可证</a></li></ul></div>
+      <div class="docs-nav-group"><p class="docs-nav-heading">使用指南</p><ul class="docs-nav-list"><li><a href="index.html">概览</a></li><li><a href="editor.html" aria-current="page">编辑器与窗口</a></li><li><a href="ai.html">AI 助手</a></li><li><a href="preview.html">PDF 与图片</a></li><li><a href="archives.html">压缩包</a></li><li><a href="office.html">Office 文档</a></li><li><a href="files.html">文件操作</a></li><li><a href="notes.html">便签与贴板</a></li><li><a href="history.html">版本记录</a></li><li><a href="git.html">源码管理</a></li><li><a href="encryption.html">加密文件</a></li></ul></div><div class="docs-nav-group"><p class="docs-nav-heading">参考</p><ul class="docs-nav-list"><li><a href="data.html">数据存放位置</a></li><li><a href="development.html">开发指南</a></li><li><a href="changelog.html">发行说明</a></li><li><a href="license.html">许可证</a></li></ul></div>
     </nav>
   </aside>
   <div class="docs-backdrop" data-docs-backdrop hidden></div>
@@ -133,8 +135,21 @@
 <td><code>Ctrl+B</code></td>
 <td>切换侧边栏</td>
 </tr>
+<tr>
+<td><code>Ctrl+I</code></td>
+<td>AI 改写选区（没有选区时改写当前行），先预览再应用</td>
+</tr>
+<tr>
+<td><code>Alt+\</code></td>
+<td>手动请求一次行内补全</td>
+</tr>
 </tbody></table></div>
 <p>在标签条上滚动滚轮可横向滚动。</p>
+<h2 id="ai-改写与补全">AI 改写与补全<a class="anchor-link" href="#ai-%E6%94%B9%E5%86%99%E4%B8%8E%E8%A1%A5%E5%85%A8">#</a></h2>
+<p><code>Ctrl+I</code> 对选区（没有选区时对当前行）打开改写面板：写下要改成什么，<code>Enter</code> 生成预览，再按 <code>Enter</code> 应用、<code>Esc</code> 放弃。编辑器右键的 AI 组对选中文字提供解释、润色、扩写、精简、翻译成英文 / 中文与加注释；改写走同一个面板，规则也一样——文档只在预览被接受时才改变。解释不会经过这个面板，它以浮层在文字上方流式作答。</p>
+<p>行内补全按文件开启：状态栏右侧的 AI 指示点点开后可为本文件启用，并选择「行内」或「整块」两种长度；<code>Alt+\</code> 随时手动请求一次。总开关关闭时，工具栏与补全都会收起，但只要端点与密钥可用，右键菜单里的 AI 操作仍然执行。细节见 <a href="ai.html">AI 助手</a>。</p>
+<h2 id="语法检查">语法检查<a class="anchor-link" href="#%E8%AF%AD%E6%B3%95%E6%A3%80%E6%9F%A5">#</a></h2>
+<p>编辑器里的 TypeScript / JavaScript 检查是 设置 → 常规 → 编辑器 的一个开关，默认关闭。检查用的 worker 只看得到当前这一个文件，看不到它导入的模块、安装的包或 <code>tsconfig</code>，所以跨文件的导入和类型会被标成错误；配色与高亮不受影响，开关只决定要不要显示这些错误下划线。</p>
 <h2 id="标签分组">标签分组<a class="anchor-link" href="#%E6%A0%87%E7%AD%BE%E5%88%86%E7%BB%84">#</a></h2>
 <p><img src="../../assets/img/shots/tab-groups.png" alt="主窗口：标签条、带 git 标记的资源管理器树和状态栏"></p>
 <p>一个分组就是<strong>一组有名字的标签</strong>，外加它在前台时<strong>资源管理器显示的那个目录</strong>。标题栏上的小牌显示当前名字，
@@ -201,16 +216,16 @@
     <nav class="doc-pager" aria-label="文档翻页"><a class="pager-link is-prev" href="index.html">
       <span class="pager-dir"><svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg>上一页</span>
       <span class="pager-name">概览</span>
-    </a><a class="pager-link is-next" href="preview.html">
+    </a><a class="pager-link is-next" href="ai.html">
       <span class="pager-dir"><svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg>下一页</span>
-      <span class="pager-name">PDF 与图片</span>
+      <span class="pager-name">AI 助手</span>
     </a></nav>
   </div>
 
   <aside class="docs-toc" aria-label="本页目录">
     <div class="toc-inner">
       <p class="toc-title">本页目录</p>
-      <ul class="toc-list"><li class="toc-h2"><a href="#%E5%BF%AB%E6%8D%B7%E9%94%AE">快捷键</a></li><li class="toc-h2"><a href="#%E6%A0%87%E7%AD%BE%E5%88%86%E7%BB%84">标签分组</a></li><li class="toc-h2"><a href="#%E7%AA%97%E5%8F%A3%E7%8A%B6%E6%80%81">窗口状态</a></li><li class="toc-h2"><a href="#%E7%95%8C%E9%9D%A2%E8%AF%AD%E8%A8%80">界面语言</a></li></ul>
+      <ul class="toc-list"><li class="toc-h2"><a href="#%E5%BF%AB%E6%8D%B7%E9%94%AE">快捷键</a></li><li class="toc-h2"><a href="#ai-%E6%94%B9%E5%86%99%E4%B8%8E%E8%A1%A5%E5%85%A8">AI 改写与补全</a></li><li class="toc-h2"><a href="#%E8%AF%AD%E6%B3%95%E6%A3%80%E6%9F%A5">语法检查</a></li><li class="toc-h2"><a href="#%E6%A0%87%E7%AD%BE%E5%88%86%E7%BB%84">标签分组</a></li><li class="toc-h2"><a href="#%E7%AA%97%E5%8F%A3%E7%8A%B6%E6%80%81">窗口状态</a></li><li class="toc-h2"><a href="#%E7%95%8C%E9%9D%A2%E8%AF%AD%E8%A8%80">界面语言</a></li></ul>
       <a class="toc-top" href="#main">回到顶部</a>
     </div>
   </aside>

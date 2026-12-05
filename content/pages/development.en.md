@@ -16,6 +16,17 @@ points at `target/debug/wrolp-editor.exe`, right-clicking a file only works whil
 server is running — otherwise the window shows a connection-refused page. Point the entry at
 the installed build for normal use (Settings → context menu shows which path is registered).
 
+## Formatting and line endings
+
+TypeScript and JavaScript are formatted with Prettier (`.prettierrc.json`): no semicolons unless
+ASI needs one, single quotes, and no trailing commas. `.editorconfig` holds the indentation,
+encoding and line endings, with an exception for trailing spaces in Markdown — two of them are a
+line break, not noise.
+
+EditorConfig can ask an editor to add a missing final newline but cannot remove extra blank
+lines, so `npm run check:eof` checks every text file `git ls-files` reports: exactly one final
+newline passes, and a missing or extra one is listed and fails the command.
+
 ## Build an installer
 
 ```bash
@@ -67,6 +78,7 @@ about a single build.
 | --- | --- |
 | `npm run dev` | Vite dev server on port 1520 (used by `tauri dev`) |
 | `npm run build` | `tsc --noEmit`-style type check plus production bundle into `dist/` |
+| `npm run check:eof` | Fail unless every tracked text file ends with exactly one newline |
 | `npm run tauri` | Tauri CLI passthrough (`dev`, `build`, `icon`, …) |
 | `npm run release` | Gate (versions agree, clean tree, `v<version>` on HEAD), signed build, then `latest.json` |
 | `npm run upload` | Gate again, then the installer and `latest.json` to the release at that commit |

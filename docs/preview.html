@@ -35,6 +35,8 @@
   <symbol id="i-github" viewBox="0 0 24 24" fill="currentColor" stroke="none"><path d="M12 2.2a9.8 9.8 0 0 0-3.1 19.1c.5.1.7-.2.7-.5v-1.7c-2.7.6-3.3-1.3-3.3-1.3-.4-1.1-1.1-1.4-1.1-1.4-.9-.6.1-.6.1-.6 1 .1 1.5 1 1.5 1 .9 1.5 2.3 1.1 2.9.8.1-.6.3-1.1.6-1.3-2.2-.3-4.5-1.1-4.5-4.9 0-1.1.4-2 1-2.7-.1-.3-.4-1.3.1-2.6 0 0 .8-.3 2.7 1a9.4 9.4 0 0 1 5 0c1.9-1.3 2.7-1 2.7-1 .5 1.3.2 2.3.1 2.6.6.7 1 1.6 1 2.7 0 3.8-2.3 4.6-4.5 4.9.4.3.7.9.7 1.9v2.8c0 .3.2.6.7.5A9.8 9.8 0 0 0 12 2.2z"/></symbol>
   <symbol id="i-book" viewBox="0 0 24 24"><path d="M4 4.6h6a3 3 0 0 1 3 3v11.8a2.4 2.4 0 0 0-2.4-2.4H4z"/><path d="M20 4.6h-6a3 3 0 0 0-3 3v11.8a2.4 2.4 0 0 1 2.4-2.4H20z"/></symbol>
   <symbol id="i-list" viewBox="0 0 24 24"><path d="M8.4 6.4h11M8.4 12h11M8.4 17.6h11M4.4 6.4h.01M4.4 12h.01M4.4 17.6h.01"/></symbol>
+  <symbol id="i-sparkle" viewBox="0 0 24 24"><path d="M11 3.6l1.8 5 5 1.8-5 1.8-1.8 5-1.8-5-5-1.8 5-1.8z"/><path d="M18.4 15.2l.8 2.1 2.1.8-2.1.8-.8 2.1-.8-2.1-2.1-.8 2.1-.8z"/></symbol>
+  <symbol id="i-note" viewBox="0 0 24 24"><path d="M5 4.6h14v10.2L14.6 19.4H5z"/><path d="M14.6 19.4v-4.6H19"/><path d="M8.2 8.4h7.6M8.2 11.8h5.2"/></symbol>
 </svg>
 
 <header class="site-header" data-header>
@@ -80,7 +82,7 @@
 
   <aside class="docs-sidebar" id="docs-sidebar" data-docs-sidebar>
     <nav class="docs-nav" aria-label="Documentation pages">
-      <div class="docs-nav-group"><p class="docs-nav-heading">Guides</p><ul class="docs-nav-list"><li><a href="index.html">Overview</a></li><li><a href="editor.html">Editor &amp; window</a></li><li><a href="preview.html" aria-current="page">PDFs &amp; pictures</a></li><li><a href="archives.html">Archives</a></li><li><a href="office.html">Office documents</a></li><li><a href="files.html">Working with files</a></li><li><a href="history.html">Version history</a></li><li><a href="git.html">Source control</a></li><li><a href="encryption.html">Encrypted files</a></li></ul></div><div class="docs-nav-group"><p class="docs-nav-heading">Reference</p><ul class="docs-nav-list"><li><a href="data.html">Where data lives</a></li><li><a href="development.html">Development</a></li><li><a href="changelog.html">Release notes</a></li><li><a href="license.html">License</a></li></ul></div>
+      <div class="docs-nav-group"><p class="docs-nav-heading">Guides</p><ul class="docs-nav-list"><li><a href="index.html">Overview</a></li><li><a href="editor.html">Editor &amp; window</a></li><li><a href="ai.html">AI assistant</a></li><li><a href="preview.html" aria-current="page">PDFs &amp; pictures</a></li><li><a href="archives.html">Archives</a></li><li><a href="office.html">Office documents</a></li><li><a href="files.html">Working with files</a></li><li><a href="notes.html">Notes and sticky boards</a></li><li><a href="history.html">Version history</a></li><li><a href="git.html">Source control</a></li><li><a href="encryption.html">Encrypted files</a></li></ul></div><div class="docs-nav-group"><p class="docs-nav-heading">Reference</p><ul class="docs-nav-list"><li><a href="data.html">Where data lives</a></li><li><a href="development.html">Development</a></li><li><a href="changelog.html">Release notes</a></li><li><a href="license.html">License</a></li></ul></div>
     </nav>
   </aside>
   <div class="docs-backdrop" data-docs-backdrop hidden></div>
@@ -110,6 +112,8 @@
 <p>A <code>.pdf</code> tab is drawn by pdf.js in place of the editor. The pages form one continuous column, the page box in the status bar jumps to a page by number, and where you stopped is written down per file — page and position in it — so a document reopens where it was left.</p>
 <p><strong>Size.</strong> <em>Fit</em> (the default) keeps a page as wide as the pane and the box reports what that comes to; the arrows step 50, 75, 100, 150, 200 and 300 %, and a percentage can be typed (25–400). Fitting is measured on the page&#39;s own width, so a scan of an unusual size still fills the pane the same way.</p>
 <p><strong>Paper.</strong> White, warm, green, night, or any colour the system picker gives you. Night inverts the sheet and the text but cuts the pictures out of the inversion, so a photograph on the page stays the photograph it was. The choice is remembered.</p>
+<p><strong>Background and watermark.</strong> <em>Remove background &amp; watermark</em> in the toolbar leaves the file alone and only skips two shapes while drawing: a backdrop that covers the sheet before any text, and a watermark that still spans a large slice of the page after the last word. A page with no text is left untouched — a scan is one big picture, and &quot;background&quot; must not erase it.</p>
+<p><strong>Fonts.</strong> pdf.js cmaps, standard fonts and wasm are served with the app rather than fetched, so a CJK page renders its text.</p>
 <p><strong>Bookmarks.</strong> A document with an outline can show it as a column on the edge set in Settings → Preview; it opens with the document only when the same page says so, and otherwise waits behind the corner tab. Branches fold from their <code>−</code>/<code>+</code> box one at a time, or all at once from the column&#39;s header, and the dotted guide under each level keeps a deep outline readable. A title jumps to the page it names; a bookmark pointing outside the document leaves the reader where they are.</p>
 <p><strong>Automatic scroll.</strong> The tool sets the pages moving and the slower / faster buttons change the pace (10–240 px/s). A wheel or a double click stops it — a single click only folds the tools away, so tapping the page to read does not lose the place.</p>
 <h2 id="picture-gallery">Picture gallery<a class="anchor-link" href="#picture-gallery">#</a></h2>
@@ -135,9 +139,9 @@
 </div>
     </article>
 
-    <nav class="doc-pager" aria-label="Documentation pages"><a class="pager-link is-prev" href="editor.html">
+    <nav class="doc-pager" aria-label="Documentation pages"><a class="pager-link is-prev" href="ai.html">
       <span class="pager-dir"><svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg>Previous</span>
-      <span class="pager-name">Editor &amp; window</span>
+      <span class="pager-name">AI assistant</span>
     </a><a class="pager-link is-next" href="archives.html">
       <span class="pager-dir"><svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg>Next</span>
       <span class="pager-name">Archives</span>

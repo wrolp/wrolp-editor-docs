@@ -6,6 +6,8 @@ hand. A compact list at the top switches between them; the panel below is the si
 panel described here. This is the opposite of [Version history](#version-history), which is a
 private store per file and never touches the folders you edit.
 
+## The Source Control panel
+
 ![The working tree of a changed file diffed against its index](branding/shots/source-diff.png)
 
 - **Repositories.** Settings → Git → *Subdirectory depth* bounds the scan (0–5, default 2). The
@@ -29,8 +31,9 @@ private store per file and never touches the folders you edit.
   the repository's own `user.name`/`user.email`; when those are missing, Settings → Git can supply a
   fallback, and with neither the commit is refused rather than signed by an invented person. The
   History section lists commits and the paths each one changed, and a changed path opens the same
-  comparison against its first parent. A merge in progress takes no extra staging and commits with
-  two parents.
+  comparison against its first parent. *Write commit message* beside the commit box hands the
+  staged diff to the AI for a Conventional Commit, and is absent when no AI is configured. A merge
+  in progress takes no extra staging and commits with two parents.
 - **Local-only state.** An untracked path can be *ignored locally*, which appends an anchored
   pattern to `.git/info/exclude`; a tracked one can be *assumed unchanged*, which sets the index's
   assume-unchanged bit so working-tree edits stop being reported. Both are reachable from the
@@ -50,7 +53,8 @@ private store per file and never touches the folders you edit.
   the working tree has changes: a branch switch that half-succeeds is worse than one that asks you
   to commit or discard first.
 - **Remotes.** Fetch, pull and push use libgit2 over the system's WinHTTP stack for HTTPS and
-  libssh2 for SSH. Progress is shown while it runs and can be cancelled. The panel's *Remote
+  libssh2 for SSH; when a `pre-push` hook exists, the push is handed to the system `git` so the
+  hook is not skipped. Progress is shown while it runs and can be cancelled. The panel's *Remote
   addresses* dialog adds, edits and removes remotes — it writes the git config and nothing else;
   an address's user name and token are never shown. Pull fast-forwards when it
   can; otherwise it merges, and a conflict opens a `Conflicts` list where each path can be taken as
@@ -73,11 +77,53 @@ private store per file and never touches the folders you edit.
   owns it. Above 12 repositories only the selected one and the folder's own repository are
   decorated, and the list says so. The status bar follows the selected repository, with its
   folder name in front when more than one is listed.
-- **What it deliberately does not do.** No stash, tags, rebase, cherry-pick, blame or clone wizard;
-  no diff3 auto-merge, character-level or binary merge — the editor works on line-level two-way
-  markers, and a repository configured for diff3 markers is refused with the three quick actions
-  as the fallback; nested repositories and
-  submodules are shown as single paths rather than aggregated; libgit2 does not run hooks, so
-  `pre-commit`/`post-checkout` scripts and git-lfs are not applied. Status stops at 5,000 paths and
-  a diff side over 2 MB is reported rather than rendered. The panel refreshes every five seconds
-  while it is visible, after a save, and when the window regains focus.
+- **What it deliberately does not do.** No stash, rebase, cherry-pick or blame; no diff3
+  auto-merge, character-level or binary merge — the editor works on line-level two-way markers,
+  and a repository configured for diff3 markers is refused with the three quick actions as the
+  fallback; nested repositories and submodules are shown as single paths rather than aggregated.
+  libgit2 does not run hooks itself: when a repository has them, the app leaves commits and pushes
+  to the system `git`, and runs `post-checkout` / `post-merge` after a branch switch or a pull;
+  every other hook is listed but not triggered. Status stops at 5,000 paths and a diff side over
+  2 MB is reported rather than rendered. The panel refreshes every five seconds while it is
+  visible, after a save, and when the window regains focus.
+
+## The Git page
+
+*Open in the Git page* in a repository's menu opens the same repository in a full-width tab. The
+left column switches between History and Branches and also lists the repository's hooks and
+*Local Git Settings*; the list width, the column widths and the scroll position are remembered per
+repository.
+
+**History.** Every column is one fact: the commit graph, the SHA-1, the change counts (added,
+modified, deleted and renamed files, with added and deleted lines per file and for the whole
+commit once a row is open), the message, the author, the date and the email. Scope narrows the
+walk to all refs, HEAD, a local branch or a remote branch; the search box filters by message,
+author or hash. A page holds 50, 100 or 200 commits, with *load more* and *load all*, and the page
+stops at 5,000 rows; a filtered walk has a scan ceiling too and says when it stopped early. A
+single click opens the commit's file list; a double click or *Open commit* opens the read-only
+commit diff tab, and each file can open its own diff. A commit's context menu copies its full
+hash, creates a branch or tag there, or resets the current branch to it — soft, mixed or hard,
+with hard asking again. A branch or tag badge's context menu switches to it, checks it out (a tag
+brings a detached HEAD) or deletes it.
+
+**Branches and tags.** The branch view lists local and remote-tracking branches: create one from
+the current commit with an option to check it out at once, switch, delete (a branch with unmerged
+commits is asked about a second time), and check a remote branch out as a local one of the same
+name. A tag is created from *New tag* or from a commit's menu, optionally as an annotated tag
+with a message; checking one out is a detached HEAD, and deleting one asks for confirmation.
+Branch names and hashes can be copied.
+
+**Hooks.** The scripts that actually exist in the repository are listed on the left —
+`pre-commit`, `commit-msg`, `pre-push`, `post-checkout`, `post-merge` and so on — and clicking a
+name opens it in the editor. The ones this app runs are marked apart from the ones it only lists:
+commits and pushes go through the system `git` when the relevant hooks exist, a branch switch and
+a pull stay on libgit2 and run the post hooks afterwards, and every other hook is not triggered
+here.
+
+**Partial clones.** A clone made with `--filter=blob:none` carries commits and trees only; the
+first look at a missing object hands the download to the system `git` on demand, and every later
+read is local again.
+
+This page owns history, branches, tags, resets and hook visibility; staging, commits, merges and
+remote operations stay in the Source Control panel. It does no stash, rebase, cherry-pick or
+blame.

@@ -35,6 +35,8 @@
   <symbol id="i-github" viewBox="0 0 24 24" fill="currentColor" stroke="none"><path d="M12 2.2a9.8 9.8 0 0 0-3.1 19.1c.5.1.7-.2.7-.5v-1.7c-2.7.6-3.3-1.3-3.3-1.3-.4-1.1-1.1-1.4-1.1-1.4-.9-.6.1-.6.1-.6 1 .1 1.5 1 1.5 1 .9 1.5 2.3 1.1 2.9.8.1-.6.3-1.1.6-1.3-2.2-.3-4.5-1.1-4.5-4.9 0-1.1.4-2 1-2.7-.1-.3-.4-1.3.1-2.6 0 0 .8-.3 2.7 1a9.4 9.4 0 0 1 5 0c1.9-1.3 2.7-1 2.7-1 .5 1.3.2 2.3.1 2.6.6.7 1 1.6 1 2.7 0 3.8-2.3 4.6-4.5 4.9.4.3.7.9.7 1.9v2.8c0 .3.2.6.7.5A9.8 9.8 0 0 0 12 2.2z"/></symbol>
   <symbol id="i-book" viewBox="0 0 24 24"><path d="M4 4.6h6a3 3 0 0 1 3 3v11.8a2.4 2.4 0 0 0-2.4-2.4H4z"/><path d="M20 4.6h-6a3 3 0 0 0-3 3v11.8a2.4 2.4 0 0 1 2.4-2.4H20z"/></symbol>
   <symbol id="i-list" viewBox="0 0 24 24"><path d="M8.4 6.4h11M8.4 12h11M8.4 17.6h11M4.4 6.4h.01M4.4 12h.01M4.4 17.6h.01"/></symbol>
+  <symbol id="i-sparkle" viewBox="0 0 24 24"><path d="M11 3.6l1.8 5 5 1.8-5 1.8-1.8 5-1.8-5-5-1.8 5-1.8z"/><path d="M18.4 15.2l.8 2.1 2.1.8-2.1.8-.8 2.1-.8-2.1-2.1-.8 2.1-.8z"/></symbol>
+  <symbol id="i-note" viewBox="0 0 24 24"><path d="M5 4.6h14v10.2L14.6 19.4H5z"/><path d="M14.6 19.4v-4.6H19"/><path d="M8.2 8.4h7.6M8.2 11.8h5.2"/></symbol>
 </svg>
 
 <header class="site-header" data-header>
@@ -80,7 +82,7 @@
 
   <aside class="docs-sidebar" id="docs-sidebar" data-docs-sidebar>
     <nav class="docs-nav" aria-label="文档目录">
-      <div class="docs-nav-group"><p class="docs-nav-heading">使用指南</p><ul class="docs-nav-list"><li><a href="index.html" aria-current="page">概览</a></li><li><a href="editor.html">编辑器与窗口</a></li><li><a href="preview.html">PDF 与图片</a></li><li><a href="archives.html">压缩包</a></li><li><a href="office.html">Office 文档</a></li><li><a href="files.html">文件操作</a></li><li><a href="history.html">版本记录</a></li><li><a href="git.html">源码管理</a></li><li><a href="encryption.html">加密文件</a></li></ul></div><div class="docs-nav-group"><p class="docs-nav-heading">参考</p><ul class="docs-nav-list"><li><a href="data.html">数据存放位置</a></li><li><a href="development.html">开发指南</a></li><li><a href="changelog.html">发行说明</a></li><li><a href="license.html">许可证</a></li></ul></div>
+      <div class="docs-nav-group"><p class="docs-nav-heading">使用指南</p><ul class="docs-nav-list"><li><a href="index.html" aria-current="page">概览</a></li><li><a href="editor.html">编辑器与窗口</a></li><li><a href="ai.html">AI 助手</a></li><li><a href="preview.html">PDF 与图片</a></li><li><a href="archives.html">压缩包</a></li><li><a href="office.html">Office 文档</a></li><li><a href="files.html">文件操作</a></li><li><a href="notes.html">便签与贴板</a></li><li><a href="history.html">版本记录</a></li><li><a href="git.html">源码管理</a></li><li><a href="encryption.html">加密文件</a></li></ul></div><div class="docs-nav-group"><p class="docs-nav-heading">参考</p><ul class="docs-nav-list"><li><a href="data.html">数据存放位置</a></li><li><a href="development.html">开发指南</a></li><li><a href="changelog.html">发行说明</a></li><li><a href="license.html">许可证</a></li></ul></div>
     </nav>
   </aside>
   <div class="docs-backdrop" data-docs-backdrop hidden></div>
@@ -107,6 +109,9 @@
       <p class="hub-lead">下面的内容来自项目 README 与发行说明，随版本同步。</p><div class="hub-grid"><a class="hub-card" href="editor.html">
       <span class="hub-card-title">编辑器与窗口<svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg></span>
       <p>快捷键、标签分组、窗口状态还原与界面语言。</p>
+    </a><a class="hub-card" href="ai.html">
+      <span class="hub-card-title">AI 助手<svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg></span>
+      <p>对话、行内补全与就地改写：多个端点、加密保存的密钥，以及逐次批准的文件读写。</p>
     </a><a class="hub-card" href="preview.html">
       <span class="hub-card-title">PDF 与图片<svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg></span>
       <p>PDF 阅读器的纸张、书签与自动滚动，目录级图片画廊的四种视图，以及图片文字识别。</p>
@@ -119,6 +124,9 @@
     </a><a class="hub-card" href="files.html">
       <span class="hub-card-title">文件操作<svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg></span>
       <p>批量重命名、配置备份快照与只读并排对比。</p>
+    </a><a class="hub-card" href="notes.html">
+      <span class="hub-card-title">便签与贴板<svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg></span>
+      <p>一个文件夹里的普通 Markdown 便签：置顶、标签、到期日，以及独立、无边框、置顶的便签板窗口。</p>
     </a><a class="hub-card" href="history.html">
       <span class="hub-card-title">版本记录<svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg></span>
       <p>按文件保存的私有历史：记录、比对、取回，以及与 git 的区别。</p>
@@ -136,12 +144,12 @@
       <p>环境要求、本地开发、打安装包、发布闸门与脚本。</p>
     </a><a class="hub-card" href="changelog.html">
       <span class="hub-card-title">发行说明<svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg></span>
-      <p>v0.0.4、v0.0.3、v0.0.2 与 v0.0.1 的新特性、修复与内部变更。</p>
+      <p>v0.0.5、v0.0.4、v0.0.3、v0.0.2 与 v0.0.1 的新特性、修复与内部变更。</p>
     </a><a class="hub-card" href="license.html">
       <span class="hub-card-title">许可证<svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg></span>
       <p>WROLP Editor 以 MIT 许可证发布。</p>
     </a></div>
-      <div class="prose"><p>一款 Windows 本地文本编辑器。</p>
+      <div class="prose"><p>一款 Windows 本地文本编辑器，带 AI 对话与行内补全、便签贴板、Markdown 预览、PDF / Office 阅读与内置 Git。</p>
 <p>技术栈：Tauri v2 + React + TypeScript，编辑区用 Monaco Editor。</p>
 <h2 id="功能一览">功能一览<a class="anchor-link" href="#%E5%8A%9F%E8%83%BD%E4%B8%80%E8%A7%88">#</a></h2>
 <div class="table-wrap"><table>
@@ -185,27 +193,39 @@
 </tr>
 <tr>
 <td>侧边栏</td>
-<td>资源管理器目录树（子目录懒加载 + 刷新按钮，文件夹在前、名字按自然序，<code>2.txt</code> 在 <code>10.txt</code> 前）、最近打开的历史列表，以及版本视图和源码管理视图。拖动分隔条可调宽（180–640 px，双击复位），宽度会持久化。树的文字大小可在设置里调，11–20 px</td>
+<td>资源管理器目录树（子目录懒加载 + 刷新按钮，文件夹在前、名字按自然序，<code>2.txt</code> 在 <code>10.txt</code> 前）、最近打开的历史列表，以及版本、便签和源码管理视图。拖动分隔条可调宽（180–640 px，双击复位），宽度会持久化。树的文字大小可在设置里调，11–20 px</td>
 </tr>
 <tr>
 <td>Markdown 预览</td>
-<td><code>.md</code> 标签在源码右侧渲染：GitHub 风格语法、目录、Monaco 上色的代码块、<code>mermaid</code> / <code>plantuml</code> / <code>graphviz</code> 围栏画成 SVG，文档旁的图片走 asset 协议加载。文档自己写的 HTML 也渲染，但受白名单约束：只放行文档中有语义的标签，行内 <code>style</code> 只留表现类属性，脚本、事件处理器、<code>&lt;style&gt;</code> 块和 <code>id</code> 一律不要</td>
+<td><code>.md</code> 标签在源码右侧渲染：GitHub 风格语法、目录、Monaco 上色的代码块，并补上 Monaco 不带 18 种围栏语言（fish、makefile、cmake、diff、http、TeX、Zig、Nim、Crystal、Elm、CSV、log 等），Tab 按正确宽度展开；<code>mermaid</code> / <code>plantuml</code> / <code>graphviz</code> 围栏画成 SVG，Graphviz 可选亮暗配色，文档旁的图片走 asset 协议加载。文档自己写的 HTML 也渲染，但受白名单约束：只放行文档中有语义的标签，行内 <code>style</code> 只留表现类属性，脚本、事件处理器、<code>&lt;style&gt;</code> 块和 <code>id</code> 一律不要</td>
+</tr>
+<tr>
+<td>AI 助手</td>
+<td>右侧停靠的对话面板支持多会话，可附选区或整个文件发问，读写当前文件逐次批准；行内补全按文件从状态栏开启，可单独指定端点，并在「只补完这一行」与「补完整个语句」之间选择；选中文字后右键可解释、润色、扩写、精简、翻译或加注释，改写先预览、Enter 才写入；<code>Ctrl+I</code> 改写选区或当前行；已暂存的改动可以生成提交信息。多个 OpenAI 兼容端点并排保存，密钥用 DPAPI 加密存在设置里。详见<a href="ai.html">AI 助手</a></td>
 </tr>
 <tr>
 <td>PDF 阅读</td>
-<td><code>.pdf</code> 由 pdf.js 绘制，不走文本编辑器：整篇连续滚动，按窗格宽度适应或输入 25–400 % 的缩放；纸张可选白纸、米黄、护眼绿、夜间（反相）或自选颜色。文档自带书签从角落按钮展开成一列，左右侧在「设置 → 预览」里选，可单支折叠、也可一键展开或收起整棵树，点标题跳到对应页。自动滚动按设定速度推进，滚轮或双击停下。上次读到哪一页会按文件记住</td>
+<td><code>.pdf</code> 由 pdf.js 绘制，不走文本编辑器：整篇连续滚动，按窗格宽度适应或输入 25–400 % 的缩放；纸张可选白纸、米黄、护眼绿、夜间（反相）或自选颜色。工具条上的「去除背景/水印」会跳过铺满纸张的底图与文字之后的大块水印，扫描页不受影响。文档自带书签从角落按钮展开成一列，左右侧在「设置 → 预览」里选，可单支折叠、也可一键展开或收起整棵树，点标题跳到对应页。自动滚动按设定速度推进，滚轮或双击停下。上次读到哪一页会按文件记住。pdf.js 的 cmaps、标准字体与 wasm 随应用本地提供，中文页面正常出字</td>
 </tr>
 <tr>
 <td>图片浏览</td>
-<td>整个目录在一个标签里按自然序查看（<code>IMG_2</code> 排在 <code>IMG_10</code> 前）：上下排列、一张张、轮播、整页网格。子文件夹默认不含，打开后最多走四层；单次列表最多 2000 张并明确提示。图片走 asset 协议显示，不受编辑器文本大小上限约束。HEIC 与 TIFF 会被列出，并标明本渲染器画不出来。Windows 自带的 OCR 能把图片上的文字变成可选中复制的文字层，无需下载</td>
+<td>整个目录在一个标签里按自然序查看（<code>IMG_2</code> 排在 <code>IMG_10</code> 前）：上下排列、一张张、轮播、整页网格。子文件夹默认不含，打开后最多走四层；单次列表最多 2000 张并明确提示。图片走 asset 协议显示，不受编辑器文本大小上限约束。HEIC 与 TIFF 会被列出，并标明本渲染器画不出来。Windows 自带的 OCR 能把图片上的文字变成可选中复制的文字层，无需下载。截图可直接从剪贴板粘贴进 Markdown 文件（存到文档旁并插入链接）或资源管理器（存成 PNG）</td>
+</tr>
+<tr>
+<td>十六进制</td>
+<td>任意文件都能以只读十六进制查看：按 64 KB 分块读取、按偏移跳转，只有屏幕上的行会渲染，适合打不开的图片、可执行文件与大文件。详见<a href="files.html#%E5%8D%81%E5%85%AD%E8%BF%9B%E5%88%B6%E6%9F%A5%E7%9C%8B">十六进制查看</a></td>
 </tr>
 <tr>
 <td>压缩包</td>
 <td>zip、tar、tar.gz 与 7z 在资源管理器里直接浏览，展开到只读缓存后现有查看器全部可用；包里的图片不解压就能进画廊。加密包按「会话 → 名称规则 → 默认口令 → 询问」取口令。详见<a href="archives.html">压缩包</a></td>
 </tr>
 <tr>
+<td>便签</td>
+<td>一个文件夹里的普通 Markdown：前置头里的置顶、标签与到期日驱动排序和颜色，<code>done</code> 标签把便签标为已完成；目录可以指到同步盘。一张或几张便签可在独立、无边框、置顶的便签板窗口里打开，纸面按路径取色、鼠标离开淡出，整块可收成胶囊。详见<a href="notes.html">便签与贴板</a></td>
+</tr>
+<tr>
 <td>Office 文档</td>
-<td><code>.docx</code>、<code>.xlsx</code>、<code>.pptx</code> 在应用内只读打开；Word 可分页、缩放、适应宽度，并在角落的浮动按钮里改纸张颜色。详见<a href="office.html">Office 文档</a></td>
+<td><code>.docx</code>、<code>.xlsx</code>、<code>.pptx</code> 在应用内只读打开；Word 可分页、缩放、适应宽度，并在角落的浮动按钮里改纸张颜色。表格可切到逐条视图：每个标题行变成一条可拖动的标签列，日期按 <code>yyyy-mm-dd</code>（带时间时附 <code>hh:mm:ss</code>）显示。详见<a href="office.html">Office 文档</a></td>
 </tr>
 <tr>
 <td>批量重命名</td>
@@ -217,7 +237,7 @@
 </tr>
 <tr>
 <td>源码管理</td>
-<td>资源管理器行上显示 git 字母——被 git 忽略的路径是一个变暗的 <code>!</code>，整行与图标一起退到背景里——文件夹显示其下改动数；侧栏第四个视图，操作分组目录背后的一组真实仓库——按可配置深度扫描子目录，也可手动添加，或直接把远程仓库克隆进该目录——支持暂存与未暂存改动、逐文件 diff、暂存 / 取消暂存 / 丢弃、提交与历史、分支、冲突解决（含三栏合并编辑器）。详见<a href="git.html">源码管理</a></td>
+<td>资源管理器行上显示 git 字母——被 git 忽略的路径是一个变暗的 <code>!</code>，整行与图标一起退到背景里——文件夹显示其下改动数；侧栏第四个视图，操作分组目录背后的一组真实仓库——按可配置深度扫描子目录，也可手动添加，或直接把远程仓库克隆进该目录——支持暂存与未暂存改动、逐文件 diff、暂存 / 取消暂存 / 丢弃、提交与历史、分支、冲突解决（含三栏合并编辑器）。另有整页的 Git 管理页：提交图与逐提交文件统计、按引用范围筛选与分页、新建 / 切换 / 删除分支、打标签、检出提交、软 / 混合 / 硬重置、查看并打开钩子脚本。详见<a href="git.html">源码管理</a></td>
 </tr>
 <tr>
 <td>远程同步</td>
@@ -229,7 +249,7 @@
 </tr>
 <tr>
 <td>设置</td>
-<td>右键菜单开关、编辑器字号、minimap、界面语言；即时生效并持久化。右键菜单页还会显示当前注册表实际启动的命令，指向别的构建或当前是 debug 构建时给出警告</td>
+<td>右键菜单开关、编辑器字号、minimap、界面语言、AI 端点与密钥、便签目录与贴板配色、DOT 图形主题；即时生效并持久化。右键菜单页还会显示当前注册表实际启动的命令，指向别的构建或当前是 debug 构建时给出警告</td>
 </tr>
 <tr>
 <td>语言</td>

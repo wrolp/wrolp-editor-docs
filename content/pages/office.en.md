@@ -20,6 +20,15 @@ The round button in the bottom-right corner opens the display options:
 
 The options close when you click the button again, click anywhere else, or press `Esc`, and each document opens with its own zoom and paper.
 
+## A sheet's records view
+
+An `.xlsx` sheet can be read as *Table* or *Records*. Records treats every non-empty row as one record and walks them one at a time: previous and next wrap around, a record number can be typed to jump, and the counter below says which record of how many is on screen.
+
+- **Title rows become label columns.** The first row is the title by default; the title may start on a chosen row and span up to four rows. Each level becomes a label column of its own, merged headings span the fields they cover, and *Show titles* turns the labels off.
+- **Label columns drag.** The right edge of every level can be dragged to its own width — a group heading and the field names under it are measured separately — and the data side always keeps a readable slice.
+- **Dates print readably.** Whatever format the workbook stored (`9/8/26`, `2026-09-08` or `08-Sep-26`), a date prints as `yyyy-mm-dd`, with `hh:mm:ss` when the value carries a time, so two dates compare at a glance.
+- **Pictures stay.** An in-cell picture is shown with its record, and a row whose only content is a picture is still a record.
+
 ## What the preview does not do
 
 The layout is the renderer's, not Word's: fonts the document asks for but the system does not have are substituted, and a table taller than a page is kept whole rather than split across two. Page numbers can therefore differ from Word's by a page here and there, and a document that relies on precise pagination is better read in Word itself.

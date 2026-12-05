@@ -7,8 +7,20 @@
 | `Ctrl+N` | New untitled tab |
 | `Ctrl+W` | Close the current tab (its draft is kept) |
 | `Ctrl+B` | Toggle the sidebar |
+| `Ctrl+I` | AI rewrite of the selection (or the current line), previewed before it is applied |
+| `Alt+\` | Ask for an inline completion now |
 
 Scrolling the mouse wheel over the tab strip scrolls it sideways.
+
+## AI rewrites and completion
+
+`Ctrl+I` opens the rewrite panel on the selection — or on the current line when nothing is selected: type what the text should become, `Enter` generates a preview, then `Enter` applies it and `Esc` discards it. The AI group in the editor's right-click menu offers explain, polish, expand, shorten, translate to English or Chinese, and comment on the selection; the rewrites go through the same panel and the same rule — the document changes only when the preview is accepted. An explanation skips the panel and streams into a floating answer over the text.
+
+Inline completion is switched on per file: the AI dot on the right of the status bar opens a menu that enables it for this file and picks between the line and the whole construct; `Alt+\` asks for one at any time. With the master switch off, the dock and completion go away, but the selection actions in the right-click menu still run whenever an endpoint and key resolve. See [AI assistant](#ai-assistant) for the details.
+
+## Syntax checks
+
+TypeScript and JavaScript checks in the editor are a switch under Settings → General → Editor, off by default. The worker sees only the one file that is open — not the modules it imports, the installed packages or a `tsconfig` — so an `import` is reported as unresolved; colouring and highlighting are unaffected, and the switch only decides whether those error underlines are drawn.
 
 ## Tab groups
 

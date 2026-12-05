@@ -1,16 +1,16 @@
 {
   "project": {
     "name": "WROLP Editor",
-    "version": "0.0.4",
-    "releaseDate": "2026-11-20",
-    "installerSize": "9.6 MB",
+    "version": "0.0.5",
+    "releaseDate": "2026-12-05",
+    "installerSize": "11.8 MB",
     "license": "MIT",
     "copyright": "2026 wrolp",
     "github": "https://github.com/wrolp/wrolp-editor",
     "gitee": "https://gitee.com/wrolp/wrolp-editor",
     "releases": "https://github.com/wrolp/wrolp-editor/releases",
     "latest": "https://github.com/wrolp/wrolp-editor/releases/latest",
-    "download": "https://github.com/wrolp/wrolp-editor/releases/download/v0.0.4/WROLP.Editor_0.0.4_x64-setup.exe",
+    "download": "https://github.com/wrolp/wrolp-editor/releases/download/v0.0.5/WROLP.Editor_0.0.5_x64-setup.exe",
     "issues": "https://github.com/wrolp/wrolp-editor/issues",
     "licenseUrl": "https://github.com/wrolp/wrolp-editor/blob/main/LICENSE"
   },
@@ -38,6 +38,16 @@
         "description": {
           "zh": "快捷键、标签分组、窗口状态还原与界面语言。",
           "en": "Keyboard shortcuts, tab groups, window state and interface language."
+        }
+      },
+      {
+        "slug": "ai",
+        "group": "guides",
+        "file": "pages/ai",
+        "title": { "zh": "AI 助手", "en": "AI assistant" },
+        "description": {
+          "zh": "对话、行内补全与就地改写：多个端点、加密保存的密钥，以及逐次批准的文件读写。",
+          "en": "Chat, inline completion and in-place rewrites: several endpoints, keys kept encrypted, and file access approved one step at a time."
         }
       },
       {
@@ -78,6 +88,16 @@
         "description": {
           "zh": "批量重命名、配置备份快照与只读并排对比。",
           "en": "Batch rename, configuration backup snapshots and read-only side-by-side comparison."
+        }
+      },
+      {
+        "slug": "notes",
+        "group": "guides",
+        "file": "pages/notes",
+        "title": { "zh": "便签与贴板", "en": "Notes and sticky boards" },
+        "description": {
+          "zh": "一个文件夹里的普通 Markdown 便签：置顶、标签、到期日，以及独立、无边框、置顶的便签板窗口。",
+          "en": "Ordinary Markdown notes in one folder — pinned, tagged and dated — plus frameless, always-on-top sticky boards of their own."
         }
       },
       {
@@ -136,8 +156,8 @@
         "source": "releaseNotes",
         "title": { "zh": "发行说明", "en": "Release notes" },
         "description": {
-          "zh": "v0.0.4、v0.0.3、v0.0.2 与 v0.0.1 的新特性、修复与内部变更。",
-          "en": "Features, fixes and internal changes in v0.0.4, v0.0.3, v0.0.2 and v0.0.1."
+          "zh": "v0.0.5、v0.0.4、v0.0.3、v0.0.2 与 v0.0.1 的新特性、修复与内部变更。",
+          "en": "Features, fixes and internal changes in v0.0.5, v0.0.4, v0.0.3, v0.0.2 and v0.0.1."
         }
       },
       {
@@ -220,13 +240,13 @@
   "landing": {
     "zh": {
       "pageTitle": "WROLP Editor — 一款 Windows 本地文本编辑器",
-      "pageDescription": "Tauri v2 + React + Monaco 的 Windows 本地文本编辑器。多标签与分组、草稿恢复、未保存行染色、Markdown 预览、PDF 阅读器、图片画廊、版本记录、内置 Git 源码管理与 AES-256-GCM 加密。MIT 许可。",
-      "hero_eyebrow": "v0.0.4 · 2026-11-20 发布",
+      "pageDescription": "Tauri v2 + React + Monaco 的 Windows 本地文本编辑器。多标签与分组、草稿恢复、未保存行染色、Markdown 预览、PDF 阅读器、图片画廊、AI 对话与行内补全、便签贴板、版本记录、内置 Git 源码管理与 AES-256-GCM 加密。MIT 许可。",
+      "hero_eyebrow": "v0.0.5 · 2026-12-05 发布",
       "hero_tagline": "一款 Windows 本地文本编辑器",
-      "hero_lead": "Tauri v2 + React + TypeScript，编辑区用 Monaco Editor。多标签、草稿恢复、Markdown 预览、PDF 阅读、内置 Git 源码管理和 AES-256-GCM 加密，都在本机完成。",
+      "hero_lead": "Tauri v2 + React + TypeScript，编辑区用 Monaco Editor。多标签、草稿恢复、Markdown 预览、PDF 阅读、AI 对话与行内补全、便签贴板、内置 Git 源码管理和 AES-256-GCM 加密。",
       "hero_download": "下载 Windows 安装包",
       "hero_docs": "阅读文档",
-      "hero_meta": "Windows 10/11 · x64 · 9.6 MB · 需要 WebView2 运行时",
+      "hero_meta": "Windows 10/11 · x64 · 11.8 MB · 需要 WebView2 运行时",
       "hero_allReleases": "全部版本",
       "figure_caption": "WROLP Editor 打开 README.md 时的真实窗口截图 —— 左侧资源管理器、中间渲染后的文档、右侧文档目录。点击查看原图。",
       "figure_aria": "WROLP Editor 的真实窗口截图：顶部是视图切换与标签条，左侧为资源管理器目录树和 git 标记，中间显示渲染后的 README.md 文档，右侧为文档目录面板，底部状态栏显示分支、编码与光标位置。",
@@ -235,8 +255,20 @@
       "features_lead": "一个窗口里完成编辑、阅读、对比和提交。",
       "features": [
         {
+          "title": "AI 对话与行内补全",
+          "body": "右侧停靠的对话面板支持多会话，可附上选区或整个文件发问，读写文件逐次批准。行内补全按文件从状态栏开启，可单独指定端点，并在「只补完这一行」与「补完整个语句」之间选择。选中文字后右键即可解释、润色、扩写、精简、翻译或加注释：解释在文字上方的浮层里流式作答，改写先预览、Enter 才写入。",
+          "href": "docs/ai.html",
+          "icon": "sparkle"
+        },
+        {
+          "title": "便签与贴板",
+          "body": "侧栏把某个文件夹里的普通 Markdown 当便签管理：文件头里的置顶、标签与到期日决定排序与颜色，点开就是普通标签。一张或几张便签可以放进独立的无边框置顶窗口，纸面按路径取色，鼠标离开会淡出，整块还能收成胶囊。",
+          "href": "docs/notes.html",
+          "icon": "note"
+        },
+        {
           "title": "内置 Git 源码管理",
-          "body": "侧栏第四个视图操作分组目录背后的真实仓库：暂存与未暂存改动、逐文件 diff、提交与历史、分支、三栏合并编辑器，以及 HTTPS / SSH 上的 fetch、pull、push，带进度与取消。",
+          "body": "侧栏第四个视图操作分组目录背后的真实仓库：暂存与未暂存改动、逐文件 diff、提交与历史、分支、三栏合并编辑器，另有整页的 Git 管理页——可筛选历史、新建与切换分支、打标签、重置并查看钩子；fetch、pull、push 走 HTTPS / SSH，带进度与取消。",
           "href": "docs/git.html",
           "icon": "branch"
         },
@@ -254,13 +286,13 @@
         },
         {
           "title": "Markdown 预览",
-          "body": "源码右侧渲染 GitHub 风格语法、目录与 Monaco 上色的代码块，mermaid / plantuml / graphviz 围栏画成 SVG。文档自带的 HTML 经白名单清洗后渲染，脚本与事件处理器一律不放行。",
+          "body": "源码右侧渲染 GitHub 风格语法、目录与 Monaco 上色的代码块，另补 fish、makefile、cmake、diff、http、TeX、Zig、Nim、Crystal、Elm、CSV、log 等 18 种围栏语言；mermaid / plantuml / graphviz 画成 SVG，Graphviz 可选亮暗配色。文档自带的 HTML 经白名单清洗后渲染，脚本与事件处理器一律不放行。",
           "href": "docs/index.html",
           "icon": "markdown"
         },
         {
           "title": "PDF 阅读器",
-          "body": "pdf.js 绘制，整篇连续滚动，25–400% 缩放。白纸、米黄、护眼绿、夜间反相或自选颜色；层级书签可逐支折叠，自动滚动按设定速度推进，按文件记住上次读到哪一页。",
+          "body": "pdf.js 绘制，整篇连续滚动，25–400% 缩放。白纸、米黄、护眼绿、夜间反相或自选颜色；可一键去除页面背景与水印；层级书签可逐支折叠，自动滚动按设定速度推进，按文件记住上次读到哪一页。pdf.js 的字体、cmaps 与 wasm 随应用本地提供，中文页面正常出字。",
           "href": "docs/preview.html",
           "icon": "pdf"
         },
@@ -278,13 +310,21 @@
         },
         {
           "title": "Office 文档阅读",
-          "body": "Word、表格与幻灯片在应用里打开，不再交给系统默认程序。Word 预览按文档保存的分页和实测页高分页，提供缩放、适应宽度、隐藏页间空隙、纸张颜色，以及角落里浮动按钮上的页码。",
+          "body": "Word、表格与幻灯片在应用里打开，不再交给系统默认程序。Word 预览按文档保存的分页和实测页高分页，提供缩放、适应宽度、隐藏页间空隙、纸张颜色，以及角落里浮动按钮上的页码。表格可切到逐条视图：每个标题行变成一条可拖动的标签列，日期按可打印格式显示。",
           "href": "docs/office.html",
           "icon": "book"
         }
       ],
       "more_title": "还有",
       "more": [
+        { "text": "AI 选区操作：解释、润色、扩写、精简、翻译、加注释", "href": "docs/ai.html" },
+        { "text": "行内补全：按文件开启，也可以指向单独的端点", "href": "docs/ai.html" },
+        { "text": "便签板：无边框、置顶，可收成胶囊", "href": "docs/notes.html" },
+        { "text": "Git 管理页：筛选历史、分支与标签、重置、钩子", "href": "docs/git.html" },
+        { "text": "十六进制查看：按需读取任意文件的字节", "href": "docs/files.html" },
+        { "text": "表格逐条视图：标题行变成可拖动的标签列", "href": "docs/office.html" },
+        { "text": "PDF 去除背景与水印", "href": "docs/preview.html" },
+        { "text": "截图粘贴：Markdown 存到文档旁，资源管理器存成 PNG", "href": "docs/files.html" },
         { "text": "标签分组：标签、光标位置与目录树一起切换", "href": "docs/editor.html" },
         { "text": "图片画廊：整个目录按自然序，四种视图", "href": "docs/preview.html" },
         { "text": "堆叠视图：图片连续滚动，可按数字设定自动推进的速度", "href": "docs/preview.html" },
@@ -298,7 +338,7 @@
       ],
       "local_title": "本地优先",
       "local_lead": "不需要账号，文件读写都在本机。",
-      "local_body": "图片画廊只读本地目录 —— 不接图床、不上传、不生成直链。远程同步只发生在你主动执行 git fetch / pull / push 的时候，凭据放在 state/git.json，不进入设置也不进入配置备份。",
+      "local_body": "图片画廊只读本地目录 —— 不接图床、不上传、不生成直链。远程同步只发生在你主动执行 git fetch / pull / push 的时候，凭据放在 state/git.json，不进入设置也不进入配置备份。AI 只在你发问或触发补全时，把附带的内容发给你自己配置的接口；对话选「不附带」就只发送问题本身。",
       "local_path_label": "应用数据目录",
       "local_path_hint": "设置 → 关于 会列出完整路径，并能直接在资源管理器里打开。",
       "local_facts": [
@@ -312,9 +352,11 @@
         { "keys": ["Ctrl", "O"], "action": "打开文件（可多选）" },
         { "keys": ["Ctrl", "N"], "action": "新建未命名标签" },
         { "keys": ["Ctrl", "W"], "action": "关闭当前标签（其草稿保留）" },
-        { "keys": ["Ctrl", "B"], "action": "切换侧边栏" }
+        { "keys": ["Ctrl", "B"], "action": "切换侧边栏" },
+        { "keys": ["Ctrl", "I"], "action": "AI 改写选区（或当前行）：先预览，Enter 应用" },
+        { "keys": ["Alt", "\\"], "action": "手动请求一次行内补全" }
       ],
-      "shortcuts_note": "在标签条上滚动滚轮可横向滚动。",
+      "shortcuts_note": "在标签条上滚动滚轮可横向滚动。行内补全需先在状态栏为本文件开启。",
       "shortcuts_more": "完整行为见文档",
       "stack_title": "技术栈",
       "stack_lead": "Rust 后端做文件、git 与加密，Web 前端做界面。",
@@ -326,7 +368,8 @@
         { "name": "Vite 8", "note": "构建" },
         { "name": "git2", "note": "vendored libgit2" },
         { "name": "aes-gcm + argon2", "note": "加密与口令派生" },
-        { "name": "pdf.js", "note": "PDF 渲染" }
+        { "name": "pdf.js", "note": "PDF 渲染" },
+        { "name": "OpenAI 兼容接口", "note": "AI 对话与补全" }
       ],
       "download_title": "下载与安装",
       "download_lead": "一个 NSIS 安装包，装完即可从右键菜单或启动器打开文件。",
@@ -335,8 +378,8 @@
         { "n": "2", "title": "运行安装", "body": "需要 Windows 10/11 与 WebView2 运行时，近年的 Windows 已内置。" },
         { "n": "3", "title": "打开文件", "body": "设置里可开启右键菜单集成；再次启动会把路径交给已运行的窗口。" }
       ],
-      "download_button": "下载 v0.0.4",
-      "download_size": "x64 · 9.6 MB",
+      "download_button": "下载 v0.0.5",
+      "download_size": "x64 · 11.8 MB",
       "download_notes": "发行说明",
       "download_all": "全部版本与校验文件",
       "update_title": "更新方式",
@@ -355,13 +398,13 @@
     },
     "en": {
       "pageTitle": "WROLP Editor — a small local text editor for Windows",
-      "pageDescription": "A local Windows text editor built on Tauri v2, React and Monaco. Tabs and groups, draft recovery, unsaved-line colouring, Markdown preview, a PDF reader, a picture gallery, version history, built-in Git source control and AES-256-GCM encryption. MIT licensed.",
-      "hero_eyebrow": "v0.0.4 · released 2026-11-20",
+      "pageDescription": "A local Windows text editor built on Tauri v2, React and Monaco. Tabs and groups, draft recovery, unsaved-line colouring, Markdown preview, a PDF reader, a picture gallery, AI chat and inline completion, sticky notes, version history, built-in Git source control and AES-256-GCM encryption. MIT licensed.",
+      "hero_eyebrow": "v0.0.5 · released 2026-12-05",
       "hero_tagline": "A small local text editor for Windows",
-      "hero_lead": "Tauri v2 + React + TypeScript, with Monaco Editor in the editing surface. Tabs, draft recovery, Markdown preview, PDF reading, built-in Git source control and AES-256-GCM encryption — all of it on your own machine.",
+      "hero_lead": "Tauri v2 + React + TypeScript, with Monaco Editor in the editing surface. Tabs, draft recovery, Markdown preview, PDF reading, AI chat and inline completion, sticky notes, built-in Git source control and AES-256-GCM encryption.",
       "hero_download": "Download for Windows",
       "hero_docs": "Read the docs",
-      "hero_meta": "Windows 10/11 · x64 · 9.6 MB · requires the WebView2 runtime",
+      "hero_meta": "Windows 10/11 · x64 · 11.8 MB · requires the WebView2 runtime",
       "hero_allReleases": "All releases",
       "figure_caption": "The real window with README.md open — explorer on the left, the rendered document in the middle, its outline on the right. Click to enlarge.",
       "figure_aria": "A screenshot of the real WROLP Editor window: view switcher and tab strip at the top, the explorer tree with git markers on the left, the rendered README.md document in the middle, a document outline panel on the right, and a status bar showing branch, encoding and cursor position.",
@@ -370,8 +413,20 @@
       "features_lead": "Edit, read, compare and commit without leaving the window.",
       "features": [
         {
+          "title": "AI chat and inline completion",
+          "body": "A chat dock on the right keeps several sessions, can carry a selection or the whole file with a question, and asks approval for every file read or edit. Inline completion is switched on per file from the status bar, can use an endpoint of its own, and finishes either the line or the whole construct. Select text, right-click, and explain, polish, expand, shorten, translate or comment: an explanation streams into a panel over the text, while a rewrite is previewed and only written on Enter.",
+          "href": "docs/ai.html",
+          "icon": "sparkle"
+        },
+        {
+          "title": "Notes and sticky boards",
+          "body": "The sidebar manages ordinary Markdown files in one folder: pin, tags and a due date in the front matter drive the order and the colour, and opening one is opening a normal tab. One note or several can open in a frameless, always-on-top board window, with paper colours taken per note, a fade while the pointer is away, and a capsule to fold the board into.",
+          "href": "docs/notes.html",
+          "icon": "note"
+        },
+        {
           "title": "Built-in Git source control",
-          "body": "A fourth sidebar view drives the real repositories behind the group folder: staged and unstaged changes, per-file diffs, commits and history, branches, a three-way merge editor, and fetch / pull / push over HTTPS or SSH with progress and cancel.",
+          "body": "A fourth sidebar view drives the real repositories behind the group folder: staged and unstaged changes, per-file diffs, commits and history, branches, a three-way merge editor, and a full-width Git page for filtering history, creating and switching branches, tagging, resetting and inspecting hooks; fetch / pull / push run over HTTPS or SSH with progress and cancel.",
           "href": "docs/git.html",
           "icon": "branch"
         },
@@ -389,13 +444,13 @@
         },
         {
           "title": "Markdown preview",
-          "body": "Renders beside the source with GitHub-style syntax, an outline and Monaco-coloured code blocks; mermaid / plantuml / graphviz fences become SVG. HTML written by the document is rendered after a whitelist clean-up — scripts and event handlers never pass.",
+          "body": "Renders beside the source with GitHub-style syntax, an outline and Monaco-coloured code blocks, plus 18 fenced languages Monaco does not ship — fish, makefile, cmake, diff, http, TeX, Zig, Nim, Crystal, Elm, CSV, log and more; mermaid / plantuml / graphviz fences become SVG, and Graphviz drawings take a light or dark palette. HTML written by the document is rendered after a whitelist clean-up — scripts and event handlers never pass.",
           "href": "docs/index.html",
           "icon": "markdown"
         },
         {
           "title": "PDF reader",
-          "body": "Drawn by pdf.js as one continuous scroll, from 25 to 400 %. White, cream, eye-care green, inverted night paper or a colour of your own; hierarchical bookmarks fold branch by branch, auto-scroll runs at a set speed, and the last page read is remembered per file.",
+          "body": "Drawn by pdf.js as one continuous scroll, from 25 to 400 %. White, cream, eye-care green, inverted night paper or a colour of your own; a page's background and watermark can be dropped with one switch; hierarchical bookmarks fold branch by branch, auto-scroll runs at a set speed, and the last page read is remembered per file. pdf.js fonts, cmaps and wasm are served locally, so CJK pages render their text.",
           "href": "docs/preview.html",
           "icon": "pdf"
         },
@@ -413,13 +468,21 @@
         },
         {
           "title": "Office documents",
-          "body": "Word, spreadsheet and slide files open in the app instead of the default program. The Word preview pages by the breaks the document saved and by measured page height, and offers zoom, fit width, hidden page gaps, a paper colour and a page number on a floating button in the corner.",
+          "body": "Word, spreadsheet and slide files open in the app instead of the default program. The Word preview pages by the breaks the document saved and by measured page height, and offers zoom, fit width, hidden page gaps, a paper colour and a page number on a floating button in the corner. A sheet can switch to its records view, where every title row becomes a draggable label column and dates print in a readable format.",
           "href": "docs/office.html",
           "icon": "book"
         }
       ],
       "more_title": "Also in the box",
       "more": [
+        { "text": "AI selection actions: explain, polish, expand, shorten, translate, comment", "href": "docs/ai.html" },
+        { "text": "Inline completion: on per file, and able to use an endpoint of its own", "href": "docs/ai.html" },
+        { "text": "Sticky boards: frameless, always on top, foldable into a capsule", "href": "docs/notes.html" },
+        { "text": "Git page: filtered history, branches and tags, reset, hooks", "href": "docs/git.html" },
+        { "text": "Hex view: a file's bytes read on demand", "href": "docs/files.html" },
+        { "text": "Sheet records view: title rows become draggable label columns", "href": "docs/office.html" },
+        { "text": "PDF background and watermark removal", "href": "docs/preview.html" },
+        { "text": "Screenshot paste: beside a Markdown file, or as a PNG in the Explorer", "href": "docs/files.html" },
         { "text": "Tab groups: tabs, cursor positions and the directory tree switch together", "href": "docs/editor.html" },
         { "text": "Picture gallery: a whole folder in natural order, four ways to view it", "href": "docs/preview.html" },
         { "text": "Stacked view: pictures scroll as one column, at a speed set as a number", "href": "docs/preview.html" },
@@ -433,7 +496,7 @@
       ],
       "local_title": "Local first",
       "local_lead": "No account, and every file read and write stays on the machine.",
-      "local_body": "The picture gallery reads a local folder only — no image host, no upload, no generated links. Remote sync happens only when you run git fetch / pull / push yourself, and the credentials live in state/git.json, outside both settings and configuration backups.",
+      "local_body": "The picture gallery reads a local folder only — no image host, no upload, no generated links. Remote sync happens only when you run git fetch / pull / push yourself, and the credentials live in state/git.json, outside both settings and configuration backups. The AI sends attached content only when you ask a question or trigger a completion, and only to the endpoint you configured; with nothing attached, a chat message carries the question alone.",
       "local_path_label": "Application data",
       "local_path_hint": "Settings → About lists the full paths and opens them in Explorer.",
       "local_facts": [
@@ -447,9 +510,11 @@
         { "keys": ["Ctrl", "O"], "action": "Open files (multi-select)" },
         { "keys": ["Ctrl", "N"], "action": "New untitled tab" },
         { "keys": ["Ctrl", "W"], "action": "Close the current tab (its draft is kept)" },
-        { "keys": ["Ctrl", "B"], "action": "Toggle the sidebar" }
+        { "keys": ["Ctrl", "B"], "action": "Toggle the sidebar" },
+        { "keys": ["Ctrl", "I"], "action": "AI rewrite of the selection (or current line): preview, then Enter to apply" },
+        { "keys": ["Alt", "\\"], "action": "Ask for an inline completion now" }
       ],
-      "shortcuts_note": "Scrolling the wheel over the tab strip scrolls it sideways.",
+      "shortcuts_note": "Scrolling the wheel over the tab strip scrolls it sideways. Inline completion has to be switched on for the file from the status bar first.",
       "shortcuts_more": "Full behaviour in the docs",
       "stack_title": "Stack",
       "stack_lead": "A Rust backend for files, git and encryption; a web frontend for the interface.",
@@ -461,7 +526,8 @@
         { "name": "Vite 8", "note": "build" },
         { "name": "git2", "note": "vendored libgit2" },
         { "name": "aes-gcm + argon2", "note": "encryption and key derivation" },
-        { "name": "pdf.js", "note": "PDF rendering" }
+        { "name": "pdf.js", "note": "PDF rendering" },
+        { "name": "OpenAI-compatible API", "note": "AI chat and completion" }
       ],
       "download_title": "Download and install",
       "download_lead": "One NSIS installer; afterwards files open from the context menu or the launcher.",
@@ -470,8 +536,8 @@
         { "n": "2", "title": "Run it", "body": "Needs Windows 10/11 and the WebView2 runtime, already built into recent Windows." },
         { "n": "3", "title": "Open a file", "body": "Context-menu integration is a setting; a second launch hands its paths to the running window." }
       ],
-      "download_button": "Download v0.0.4",
-      "download_size": "x64 · 9.6 MB",
+      "download_button": "Download v0.0.5",
+      "download_size": "x64 · 11.8 MB",
       "download_notes": "Release notes",
       "download_all": "All releases and checksums",
       "update_title": "How updating works",

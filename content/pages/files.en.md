@@ -74,3 +74,30 @@ A read-only side-by-side diff of any two contents, in a tab of its own (titled `
 - A comparison tab is temporary: it is not part of the group store and does not come back on the next
   start. Closing a source tab leaves an open comparison alone (it holds its own snapshot) — it just cannot
   be refreshed, and re-running it then says the tab was closed.
+
+## Hex view
+
+*View as hex* sits in the Explorer's file menu, in a tab's context menu, and in the notice shown
+when a file cannot be opened as text. It opens a read-only hex tab: 16 bytes to a line, the offset
+on the left, the bytes in the middle and the printable characters on the right; a hex offset can
+be typed at the top to jump, and the file's details, the default program and the Explorer are one
+click away.
+
+Nothing is loaded whole: scrolling reads 64 KB ranges and only the lines on screen are rendered,
+which is what lets an executable, a disk image or a huge picture be inspected when the editor
+cannot open it. The tab has no text buffer, draft or save, and it follows the file when it is
+renamed. Pictures, PDFs and ordinary text keep their own viewers; hex is the fallback for looking
+at the raw bytes.
+
+## Pasting a screenshot
+
+Pressing `Ctrl+V` in a Markdown file with a picture on the clipboard (and no text beside it) asks
+for a file name, timestamped by default, then writes the picture as a PNG beside the document and
+inserts `![](name)` at the caret. The file has to have been saved already — without a path there
+is nowhere to put the picture — and only Markdown accepts one; an encrypted file and an unpacked
+archive copy are refused.
+
+Pasting a screenshot into a folder in the Explorer asks for the same name and writes a PNG.
+A clipboard carrying both text and a picture still pastes as text, so a file is not created by
+accident. What lands is a real PNG rather than a bitmap dump, and it renames, moves and previews
+like any other picture.

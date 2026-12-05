@@ -35,6 +35,8 @@
   <symbol id="i-github" viewBox="0 0 24 24" fill="currentColor" stroke="none"><path d="M12 2.2a9.8 9.8 0 0 0-3.1 19.1c.5.1.7-.2.7-.5v-1.7c-2.7.6-3.3-1.3-3.3-1.3-.4-1.1-1.1-1.4-1.1-1.4-.9-.6.1-.6.1-.6 1 .1 1.5 1 1.5 1 .9 1.5 2.3 1.1 2.9.8.1-.6.3-1.1.6-1.3-2.2-.3-4.5-1.1-4.5-4.9 0-1.1.4-2 1-2.7-.1-.3-.4-1.3.1-2.6 0 0 .8-.3 2.7 1a9.4 9.4 0 0 1 5 0c1.9-1.3 2.7-1 2.7-1 .5 1.3.2 2.3.1 2.6.6.7 1 1.6 1 2.7 0 3.8-2.3 4.6-4.5 4.9.4.3.7.9.7 1.9v2.8c0 .3.2.6.7.5A9.8 9.8 0 0 0 12 2.2z"/></symbol>
   <symbol id="i-book" viewBox="0 0 24 24"><path d="M4 4.6h6a3 3 0 0 1 3 3v11.8a2.4 2.4 0 0 0-2.4-2.4H4z"/><path d="M20 4.6h-6a3 3 0 0 0-3 3v11.8a2.4 2.4 0 0 1 2.4-2.4H20z"/></symbol>
   <symbol id="i-list" viewBox="0 0 24 24"><path d="M8.4 6.4h11M8.4 12h11M8.4 17.6h11M4.4 6.4h.01M4.4 12h.01M4.4 17.6h.01"/></symbol>
+  <symbol id="i-sparkle" viewBox="0 0 24 24"><path d="M11 3.6l1.8 5 5 1.8-5 1.8-1.8 5-1.8-5-5-1.8 5-1.8z"/><path d="M18.4 15.2l.8 2.1 2.1.8-2.1.8-.8 2.1-.8-2.1-2.1-.8 2.1-.8z"/></symbol>
+  <symbol id="i-note" viewBox="0 0 24 24"><path d="M5 4.6h14v10.2L14.6 19.4H5z"/><path d="M14.6 19.4v-4.6H19"/><path d="M8.2 8.4h7.6M8.2 11.8h5.2"/></symbol>
 </svg>
 
 <header class="site-header" data-header>
@@ -80,7 +82,7 @@
 
   <aside class="docs-sidebar" id="docs-sidebar" data-docs-sidebar>
     <nav class="docs-nav" aria-label="Documentation pages">
-      <div class="docs-nav-group"><p class="docs-nav-heading">Guides</p><ul class="docs-nav-list"><li><a href="index.html">Overview</a></li><li><a href="editor.html" aria-current="page">Editor &amp; window</a></li><li><a href="preview.html">PDFs &amp; pictures</a></li><li><a href="archives.html">Archives</a></li><li><a href="office.html">Office documents</a></li><li><a href="files.html">Working with files</a></li><li><a href="history.html">Version history</a></li><li><a href="git.html">Source control</a></li><li><a href="encryption.html">Encrypted files</a></li></ul></div><div class="docs-nav-group"><p class="docs-nav-heading">Reference</p><ul class="docs-nav-list"><li><a href="data.html">Where data lives</a></li><li><a href="development.html">Development</a></li><li><a href="changelog.html">Release notes</a></li><li><a href="license.html">License</a></li></ul></div>
+      <div class="docs-nav-group"><p class="docs-nav-heading">Guides</p><ul class="docs-nav-list"><li><a href="index.html">Overview</a></li><li><a href="editor.html" aria-current="page">Editor &amp; window</a></li><li><a href="ai.html">AI assistant</a></li><li><a href="preview.html">PDFs &amp; pictures</a></li><li><a href="archives.html">Archives</a></li><li><a href="office.html">Office documents</a></li><li><a href="files.html">Working with files</a></li><li><a href="notes.html">Notes and sticky boards</a></li><li><a href="history.html">Version history</a></li><li><a href="git.html">Source control</a></li><li><a href="encryption.html">Encrypted files</a></li></ul></div><div class="docs-nav-group"><p class="docs-nav-heading">Reference</p><ul class="docs-nav-list"><li><a href="data.html">Where data lives</a></li><li><a href="development.html">Development</a></li><li><a href="changelog.html">Release notes</a></li><li><a href="license.html">License</a></li></ul></div>
     </nav>
   </aside>
   <div class="docs-backdrop" data-docs-backdrop hidden></div>
@@ -133,8 +135,21 @@
 <td><code>Ctrl+B</code></td>
 <td>Toggle the sidebar</td>
 </tr>
+<tr>
+<td><code>Ctrl+I</code></td>
+<td>AI rewrite of the selection (or the current line), previewed before it is applied</td>
+</tr>
+<tr>
+<td><code>Alt+\</code></td>
+<td>Ask for an inline completion now</td>
+</tr>
 </tbody></table></div>
 <p>Scrolling the mouse wheel over the tab strip scrolls it sideways.</p>
+<h2 id="ai-rewrites-and-completion">AI rewrites and completion<a class="anchor-link" href="#ai-rewrites-and-completion">#</a></h2>
+<p><code>Ctrl+I</code> opens the rewrite panel on the selection — or on the current line when nothing is selected: type what the text should become, <code>Enter</code> generates a preview, then <code>Enter</code> applies it and <code>Esc</code> discards it. The AI group in the editor&#39;s right-click menu offers explain, polish, expand, shorten, translate to English or Chinese, and comment on the selection; the rewrites go through the same panel and the same rule — the document changes only when the preview is accepted. An explanation skips the panel and streams into a floating answer over the text.</p>
+<p>Inline completion is switched on per file: the AI dot on the right of the status bar opens a menu that enables it for this file and picks between the line and the whole construct; <code>Alt+\</code> asks for one at any time. With the master switch off, the dock and completion go away, but the selection actions in the right-click menu still run whenever an endpoint and key resolve. See <a href="ai.html">AI assistant</a> for the details.</p>
+<h2 id="syntax-checks">Syntax checks<a class="anchor-link" href="#syntax-checks">#</a></h2>
+<p>TypeScript and JavaScript checks in the editor are a switch under Settings → General → Editor, off by default. The worker sees only the one file that is open — not the modules it imports, the installed packages or a <code>tsconfig</code> — so an <code>import</code> is reported as unresolved; colouring and highlighting are unaffected, and the switch only decides whether those error underlines are drawn.</p>
 <h2 id="tab-groups">Tab groups<a class="anchor-link" href="#tab-groups">#</a></h2>
 <p><img src="../assets/img/shots/tab-groups.png" alt="The main window: tab strip, Explorer tree with git markers and the status bar"></p>
 <p>A group is a <strong>named set of open tabs</strong> plus the <strong>folder the Explorer shows</strong> while it is on
@@ -221,16 +236,16 @@ shared by every language.</li>
     <nav class="doc-pager" aria-label="Documentation pages"><a class="pager-link is-prev" href="index.html">
       <span class="pager-dir"><svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg>Previous</span>
       <span class="pager-name">Overview</span>
-    </a><a class="pager-link is-next" href="preview.html">
+    </a><a class="pager-link is-next" href="ai.html">
       <span class="pager-dir"><svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg>Next</span>
-      <span class="pager-name">PDFs &amp; pictures</span>
+      <span class="pager-name">AI assistant</span>
     </a></nav>
   </div>
 
   <aside class="docs-toc" aria-label="On this page">
     <div class="toc-inner">
       <p class="toc-title">On this page</p>
-      <ul class="toc-list"><li class="toc-h2"><a href="#keyboard-shortcuts">Keyboard shortcuts</a></li><li class="toc-h2"><a href="#tab-groups">Tab groups</a></li><li class="toc-h2"><a href="#window-state">Window state</a></li><li class="toc-h2"><a href="#interface-language">Interface language</a></li></ul>
+      <ul class="toc-list"><li class="toc-h2"><a href="#keyboard-shortcuts">Keyboard shortcuts</a></li><li class="toc-h2"><a href="#ai-rewrites-and-completion">AI rewrites and completion</a></li><li class="toc-h2"><a href="#syntax-checks">Syntax checks</a></li><li class="toc-h2"><a href="#tab-groups">Tab groups</a></li><li class="toc-h2"><a href="#window-state">Window state</a></li><li class="toc-h2"><a href="#interface-language">Interface language</a></li></ul>
       <a class="toc-top" href="#main">Back to top</a>
     </div>
   </aside>

@@ -35,6 +35,8 @@
   <symbol id="i-github" viewBox="0 0 24 24" fill="currentColor" stroke="none"><path d="M12 2.2a9.8 9.8 0 0 0-3.1 19.1c.5.1.7-.2.7-.5v-1.7c-2.7.6-3.3-1.3-3.3-1.3-.4-1.1-1.1-1.4-1.1-1.4-.9-.6.1-.6.1-.6 1 .1 1.5 1 1.5 1 .9 1.5 2.3 1.1 2.9.8.1-.6.3-1.1.6-1.3-2.2-.3-4.5-1.1-4.5-4.9 0-1.1.4-2 1-2.7-.1-.3-.4-1.3.1-2.6 0 0 .8-.3 2.7 1a9.4 9.4 0 0 1 5 0c1.9-1.3 2.7-1 2.7-1 .5 1.3.2 2.3.1 2.6.6.7 1 1.6 1 2.7 0 3.8-2.3 4.6-4.5 4.9.4.3.7.9.7 1.9v2.8c0 .3.2.6.7.5A9.8 9.8 0 0 0 12 2.2z"/></symbol>
   <symbol id="i-book" viewBox="0 0 24 24"><path d="M4 4.6h6a3 3 0 0 1 3 3v11.8a2.4 2.4 0 0 0-2.4-2.4H4z"/><path d="M20 4.6h-6a3 3 0 0 0-3 3v11.8a2.4 2.4 0 0 1 2.4-2.4H20z"/></symbol>
   <symbol id="i-list" viewBox="0 0 24 24"><path d="M8.4 6.4h11M8.4 12h11M8.4 17.6h11M4.4 6.4h.01M4.4 12h.01M4.4 17.6h.01"/></symbol>
+  <symbol id="i-sparkle" viewBox="0 0 24 24"><path d="M11 3.6l1.8 5 5 1.8-5 1.8-1.8 5-1.8-5-5-1.8 5-1.8z"/><path d="M18.4 15.2l.8 2.1 2.1.8-2.1.8-.8 2.1-.8-2.1-2.1-.8 2.1-.8z"/></symbol>
+  <symbol id="i-note" viewBox="0 0 24 24"><path d="M5 4.6h14v10.2L14.6 19.4H5z"/><path d="M14.6 19.4v-4.6H19"/><path d="M8.2 8.4h7.6M8.2 11.8h5.2"/></symbol>
 </svg>
 
 <header class="site-header" data-header>
@@ -80,7 +82,7 @@
 
   <aside class="docs-sidebar" id="docs-sidebar" data-docs-sidebar>
     <nav class="docs-nav" aria-label="文档目录">
-      <div class="docs-nav-group"><p class="docs-nav-heading">使用指南</p><ul class="docs-nav-list"><li><a href="index.html">概览</a></li><li><a href="editor.html">编辑器与窗口</a></li><li><a href="preview.html">PDF 与图片</a></li><li><a href="archives.html">压缩包</a></li><li><a href="office.html">Office 文档</a></li><li><a href="files.html">文件操作</a></li><li><a href="history.html">版本记录</a></li><li><a href="git.html">源码管理</a></li><li><a href="encryption.html">加密文件</a></li></ul></div><div class="docs-nav-group"><p class="docs-nav-heading">参考</p><ul class="docs-nav-list"><li><a href="data.html">数据存放位置</a></li><li><a href="development.html" aria-current="page">开发指南</a></li><li><a href="changelog.html">发行说明</a></li><li><a href="license.html">许可证</a></li></ul></div>
+      <div class="docs-nav-group"><p class="docs-nav-heading">使用指南</p><ul class="docs-nav-list"><li><a href="index.html">概览</a></li><li><a href="editor.html">编辑器与窗口</a></li><li><a href="ai.html">AI 助手</a></li><li><a href="preview.html">PDF 与图片</a></li><li><a href="archives.html">压缩包</a></li><li><a href="office.html">Office 文档</a></li><li><a href="files.html">文件操作</a></li><li><a href="notes.html">便签与贴板</a></li><li><a href="history.html">版本记录</a></li><li><a href="git.html">源码管理</a></li><li><a href="encryption.html">加密文件</a></li></ul></div><div class="docs-nav-group"><p class="docs-nav-heading">参考</p><ul class="docs-nav-list"><li><a href="data.html">数据存放位置</a></li><li><a href="development.html" aria-current="page">开发指南</a></li><li><a href="changelog.html">发行说明</a></li><li><a href="license.html">许可证</a></li></ul></div>
     </nav>
   </aside>
   <div class="docs-backdrop" data-docs-backdrop hidden></div>
@@ -116,6 +118,9 @@
 npm run tauri dev
 </code></pre>
 <p>debug 构建加载的是 Vite 在 <code>localhost:1520</code> 提供的页面。若右键菜单那条注册表指向 <code>target/debug/wrolp-editor.exe</code>，只有在 dev server 运行时右键才能打开文件，否则窗口会显示「拒绝连接」页面。日常使用请把菜单指向安装版（设置页会显示当前注册的实际命令）。</p>
+<h2 id="格式化与换行">格式化与换行<a class="anchor-link" href="#%E6%A0%BC%E5%BC%8F%E5%8C%96%E4%B8%8E%E6%8D%A2%E8%A1%8C">#</a></h2>
+<p>TypeScript / JavaScript 交给 Prettier 统一格式（<code>.prettierrc.json</code>）：非必要不加分号、单引号、无尾逗号。<code>.editorconfig</code> 管住缩进、编码与换行，Markdown 的尾随空格例外——两个空格在 Markdown 里是换行，不能当噪音删掉。</p>
+<p>EditorConfig 能请编辑器补上缺失的末尾换行，却删不掉多余的空行，所以由 <code>npm run check:eof</code> 检查 <code>git ls-files</code> 里的每个文本文件：正好一个末尾换行才算通过，少一个或多几个都会列出来并以非零码退出。</p>
 <h2 id="打安装包">打安装包<a class="anchor-link" href="#%E6%89%93%E5%AE%89%E8%A3%85%E5%8C%85">#</a></h2>
 <pre data-lang="bash"><code class="language-bash">npm run tauri build
 # -&gt; src-tauri/target/release/bundle/nsis/WROLP Editor_&lt;version&gt;_x64-setup.exe
@@ -145,6 +150,10 @@ npm run upload    # 发布 v&lt;version&gt;：同样再查一遍，还要求版�
 <tr>
 <td><code>npm run build</code></td>
 <td>先做类型检查，再产出 <code>dist/</code> 生产包</td>
+</tr>
+<tr>
+<td><code>npm run check:eof</code></td>
+<td>检查每个被 git 跟踪的文本文件是否恰好以一个换行结尾，不合格即失败</td>
 </tr>
 <tr>
 <td><code>npm run tauri</code></td>
@@ -178,7 +187,7 @@ npm run upload    # 发布 v&lt;version&gt;：同样再查一遍，还要求版�
   <aside class="docs-toc" aria-label="本页目录">
     <div class="toc-inner">
       <p class="toc-title">本页目录</p>
-      <ul class="toc-list"><li class="toc-h2"><a href="#%E7%8E%AF%E5%A2%83%E8%A6%81%E6%B1%82">环境要求</a></li><li class="toc-h2"><a href="#%E5%BC%80%E5%8F%91">开发</a></li><li class="toc-h2"><a href="#%E6%89%93%E5%AE%89%E8%A3%85%E5%8C%85">打安装包</a></li><li class="toc-h2"><a href="#%E5%8F%91%E5%B8%83">发布</a></li><li class="toc-h2"><a href="#%E8%84%9A%E6%9C%AC">脚本</a></li></ul>
+      <ul class="toc-list"><li class="toc-h2"><a href="#%E7%8E%AF%E5%A2%83%E8%A6%81%E6%B1%82">环境要求</a></li><li class="toc-h2"><a href="#%E5%BC%80%E5%8F%91">开发</a></li><li class="toc-h2"><a href="#%E6%A0%BC%E5%BC%8F%E5%8C%96%E4%B8%8E%E6%8D%A2%E8%A1%8C">格式化与换行</a></li><li class="toc-h2"><a href="#%E6%89%93%E5%AE%89%E8%A3%85%E5%8C%85">打安装包</a></li><li class="toc-h2"><a href="#%E5%8F%91%E5%B8%83">发布</a></li><li class="toc-h2"><a href="#%E8%84%9A%E6%9C%AC">脚本</a></li></ul>
       <a class="toc-top" href="#main">回到顶部</a>
     </div>
   </aside>

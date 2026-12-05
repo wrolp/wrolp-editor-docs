@@ -1,0 +1,202 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AI 助手 · WROLP Editor</title>
+<meta name="description" content="对话、行内补全与就地改写：多个端点、加密保存的密钥，以及逐次批准的文件读写。">
+<meta name="color-scheme" content="dark light">
+<meta name="theme-color" content="#0d0e13">
+<link rel="icon" href="../../assets/icons/favicon.ico" sizes="any">
+<link rel="icon" type="image/png" href="../../assets/icons/favicon-32.png" sizes="32x32">
+<link rel="apple-touch-icon" href="../../assets/icons/icon-256.png">
+<link rel="stylesheet" href="../../assets/site.css">
+<script>
+(function(){try{var s=localStorage.getItem('wrolp-theme');var t=s||(window.matchMedia('(prefers-color-scheme: light)').matches?'light':'dark');document.documentElement.dataset.theme=t;}catch(e){}})();
+</script>
+</head>
+<body class="is-docs">
+<a class="skip-link" href="#main">跳到正文</a>
+
+<svg class="sprite" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg">
+  <symbol id="i-branch" viewBox="0 0 24 24"><circle cx="6" cy="5" r="2.4"/><circle cx="6" cy="19" r="2.4"/><circle cx="18" cy="9" r="2.4"/><path d="M6 7.4v9.2M18 11.4c0 3.2-3.6 3.4-6 4.2-1.6.5-3.4 1-3.4 2.4"/></symbol>
+  <symbol id="i-lock" viewBox="0 0 24 24"><rect x="4.5" y="10.5" width="15" height="10" rx="2.2"/><path d="M8 10.5V7.8a4 4 0 0 1 8 0v2.7M12 14.6v2.2"/></symbol>
+  <symbol id="i-history" viewBox="0 0 24 24"><path d="M3.6 12a8.4 8.4 0 1 0 2.6-6.1M3.4 4.6v4.2h4.2"/><path d="M12 7.8V12l3 1.9"/></symbol>
+  <symbol id="i-markdown" viewBox="0 0 24 24"><rect x="2.6" y="5.4" width="18.8" height="13.2" rx="2.2"/><path d="M6 15.4V8.6l3 3.6 3-3.6v6.8M16.4 8.6v6.8M16.4 15.4l2-2.2M16.4 15.4l-2-2.2"/></symbol>
+  <symbol id="i-pdf" viewBox="0 0 24 24"><path d="M13.4 2.8H7a2 2 0 0 0-2 2v14.4a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8.4z"/><path d="M13.2 2.9v5.3h5.5M8.4 13h1.2a1.5 1.5 0 0 1 0 3H8.4v-3zM8.4 16v2.4M13.4 13v5.4h1.2a1.6 1.6 0 0 0 1.6-1.6v-2.2a1.6 1.6 0 0 0-1.6-1.6z"/></symbol>
+  <symbol id="i-save" viewBox="0 0 24 24"><path d="M4.6 5.4A1.8 1.8 0 0 1 6.4 3.6h9.4L20.4 8v10.6a1.8 1.8 0 0 1-1.8 1.8H6.4a1.8 1.8 0 0 1-1.8-1.8z"/><path d="M8 3.8v5h7v-5M8 20.2v-6h8v6"/></symbol>
+  <symbol id="i-sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4.2"/><path d="M12 2.6v2.2M12 19.2v2.2M2.6 12h2.2M19.2 12h2.2M5.4 5.4l1.6 1.6M17 17l1.6 1.6M18.6 5.4L17 7M7 17l-1.6 1.6"/></symbol>
+  <symbol id="i-moon" viewBox="0 0 24 24"><path d="M20 14.2A8.4 8.4 0 0 1 9.8 4a8.4 8.4 0 1 0 10.2 10.2z"/></symbol>
+  <symbol id="i-menu" viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h16"/></symbol>
+  <symbol id="i-close" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></symbol>
+  <symbol id="i-chevron" viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></symbol>
+  <symbol id="i-arrow" viewBox="0 0 24 24"><path d="M4 12h15M13 6l6 6-6 6"/></symbol>
+  <symbol id="i-download" viewBox="0 0 24 24"><path d="M12 3.6v11M7.6 10.2L12 14.6l4.4-4.4M4.4 18.4v1.2a.8.8 0 0 0 .8.8h13.6a.8.8 0 0 0 .8-.8v-1.2"/></symbol>
+  <symbol id="i-github" viewBox="0 0 24 24" fill="currentColor" stroke="none"><path d="M12 2.2a9.8 9.8 0 0 0-3.1 19.1c.5.1.7-.2.7-.5v-1.7c-2.7.6-3.3-1.3-3.3-1.3-.4-1.1-1.1-1.4-1.1-1.4-.9-.6.1-.6.1-.6 1 .1 1.5 1 1.5 1 .9 1.5 2.3 1.1 2.9.8.1-.6.3-1.1.6-1.3-2.2-.3-4.5-1.1-4.5-4.9 0-1.1.4-2 1-2.7-.1-.3-.4-1.3.1-2.6 0 0 .8-.3 2.7 1a9.4 9.4 0 0 1 5 0c1.9-1.3 2.7-1 2.7-1 .5 1.3.2 2.3.1 2.6.6.7 1 1.6 1 2.7 0 3.8-2.3 4.6-4.5 4.9.4.3.7.9.7 1.9v2.8c0 .3.2.6.7.5A9.8 9.8 0 0 0 12 2.2z"/></symbol>
+  <symbol id="i-book" viewBox="0 0 24 24"><path d="M4 4.6h6a3 3 0 0 1 3 3v11.8a2.4 2.4 0 0 0-2.4-2.4H4z"/><path d="M20 4.6h-6a3 3 0 0 0-3 3v11.8a2.4 2.4 0 0 1 2.4-2.4H20z"/></symbol>
+  <symbol id="i-list" viewBox="0 0 24 24"><path d="M8.4 6.4h11M8.4 12h11M8.4 17.6h11M4.4 6.4h.01M4.4 12h.01M4.4 17.6h.01"/></symbol>
+  <symbol id="i-sparkle" viewBox="0 0 24 24"><path d="M11 3.6l1.8 5 5 1.8-5 1.8-1.8 5-1.8-5-5-1.8 5-1.8z"/><path d="M18.4 15.2l.8 2.1 2.1.8-2.1.8-.8 2.1-.8-2.1-2.1-.8 2.1-.8z"/></symbol>
+  <symbol id="i-note" viewBox="0 0 24 24"><path d="M5 4.6h14v10.2L14.6 19.4H5z"/><path d="M14.6 19.4v-4.6H19"/><path d="M8.2 8.4h7.6M8.2 11.8h5.2"/></symbol>
+</svg>
+
+<header class="site-header" data-header>
+  <div class="shell header-inner">
+    <a class="brand" href="../index.html" aria-label="WROLP Editor">
+      <img class="brand-mark" src="../../assets/img/logo.svg" alt="" width="32" height="32">
+      <span class="brand-name">WROLP<span class="brand-name-light"> Editor</span></span>
+    </a>
+
+    <nav class="site-nav" id="site-nav" aria-label="主导航">
+      <a class="nav-link" href="../index.html#features">功能特性</a>
+      <a class="nav-link" aria-current=&quot;page&quot; href="index.html">文档</a>
+      <a class="nav-link" href="changelog.html">更新日志</a>
+      <a class="nav-link nav-link-icon" href="https://github.com/wrolp/wrolp-editor" rel="noopener noreferrer" target="_blank">
+        <svg class="icon" aria-hidden="true"><use href="#i-github"/></svg><span>GitHub</span>
+      </a>
+      <a class="nav-link" href="https://gitee.com/wrolp/wrolp-editor" rel="noopener noreferrer" target="_blank">Gitee</a>
+    </nav>
+
+    <div class="header-actions">
+      <a class="lang-switch" href="../../docs/ai.html" hreflang="en" lang="en">English</a>
+      <button class="icon-btn" type="button" data-theme-toggle data-label-dark="切换到深色主题" data-label-light="切换到浅色主题" aria-label="切换到浅色主题" title="切换到浅色主题">
+        <svg class="icon icon-sun" aria-hidden="true"><use href="#i-sun"/></svg>
+        <svg class="icon icon-moon" aria-hidden="true"><use href="#i-moon"/></svg>
+      </button>
+      <a class="btn btn-primary btn-sm header-download" href="https://github.com/wrolp/wrolp-editor/releases/latest" rel="noopener noreferrer" target="_blank">
+        <svg class="icon" aria-hidden="true"><use href="#i-download"/></svg><span>下载</span>
+      </a>
+      <button class="icon-btn nav-toggle" type="button" data-nav-toggle aria-expanded="false" aria-controls="site-nav" aria-label="打开导航">
+        <svg class="icon icon-menu" aria-hidden="true"><use href="#i-menu"/></svg>
+        <svg class="icon icon-close" aria-hidden="true"><use href="#i-close"/></svg>
+      </button>
+    </div>
+  </div>
+</header>
+
+<main id="main">
+<div class="docs-layout">
+  <button class="docs-nav-toggle" type="button" data-docs-toggle aria-expanded="false" aria-controls="docs-sidebar">
+    <svg class="icon" aria-hidden="true"><use href="#i-list"/></svg>文档目录
+    <svg class="icon icon-inline" aria-hidden="true"><use href="#i-chevron"/></svg>
+  </button>
+
+  <aside class="docs-sidebar" id="docs-sidebar" data-docs-sidebar>
+    <nav class="docs-nav" aria-label="文档目录">
+      <div class="docs-nav-group"><p class="docs-nav-heading">使用指南</p><ul class="docs-nav-list"><li><a href="index.html">概览</a></li><li><a href="editor.html">编辑器与窗口</a></li><li><a href="ai.html" aria-current="page">AI 助手</a></li><li><a href="preview.html">PDF 与图片</a></li><li><a href="archives.html">压缩包</a></li><li><a href="office.html">Office 文档</a></li><li><a href="files.html">文件操作</a></li><li><a href="notes.html">便签与贴板</a></li><li><a href="history.html">版本记录</a></li><li><a href="git.html">源码管理</a></li><li><a href="encryption.html">加密文件</a></li></ul></div><div class="docs-nav-group"><p class="docs-nav-heading">参考</p><ul class="docs-nav-list"><li><a href="data.html">数据存放位置</a></li><li><a href="development.html">开发指南</a></li><li><a href="changelog.html">发行说明</a></li><li><a href="license.html">许可证</a></li></ul></div>
+    </nav>
+  </aside>
+  <div class="docs-backdrop" data-docs-backdrop hidden></div>
+
+  <div class="docs-main">
+    <div class="docs-toolbar">
+      <nav class="breadcrumb" aria-label="面包屑">
+        <a href="../index.html">首页</a>
+        <svg class="icon icon-inline" aria-hidden="true"><use href="#i-chevron"/></svg>
+        <a href="index.html">文档</a>
+        <svg class="icon icon-inline" aria-hidden="true"><use href="#i-chevron"/></svg>
+        <span aria-current="page">AI 助手</span>
+      </nav>
+      <a class="source-link" href="https://github.com/wrolp/wrolp-editor.github.io/blob/main/content/pages/ai.zh.md" rel="noopener noreferrer" target="_blank">
+        <svg class="icon" aria-hidden="true"><use href="#i-github"/></svg>在 GitHub 上查看源文件
+      </a>
+    </div>
+
+    <article class="doc-article">
+      <header class="doc-header">
+        <h1>AI 助手</h1>
+        <p class="doc-description">对话、行内补全与就地改写：多个端点、加密保存的密钥，以及逐次批准的文件读写。</p>
+      </header>
+      
+      <div class="prose"><h2 id="端点与密钥">端点与密钥<a class="anchor-link" href="#%E7%AB%AF%E7%82%B9%E4%B8%8E%E5%AF%86%E9%92%A5">#</a></h2>
+<p>所有 AI 功能共用 设置 → AI 里的一组端点。一个端点就是任意 OpenAI 兼容服务：名称、接口地址与模型名。Ollama 用 <code>http://localhost:11434/v1</code>，DeepSeek、通义等云端服务用自己的 <code>https://</code> 地址。互联网服务必须用 <code>https://</code>，只有本机回环地址允许 <code>http://</code>；填了其它明文地址会回落到默认服务，而不是把密钥发过去。</p>
+<ul>
+<li><strong>多个端点并排保存。</strong>「接口」下拉选中的那个用于对话与提交信息；行内补全可以在「补全接口」里单独指定，空着表示与对话相同。指向小而快的模型通常更合适：慢的本地模型经常在你已经打过这一行之后才补完。</li>
+<li><strong>模型列表。</strong>「获取模型」向端点的 <code>/models</code> 取列表，也可以直接输入模型名。超时按毫秒设置，一次请求超过它就放弃。</li>
+<li><strong>密钥。</strong> 本机回环端点可以不填密钥；远程端点必须填。密钥用 Windows DPAPI 加密后写进 <code>settings.json</code>，只有当前 Windows 账户能解回，所以设置页可以重新显示它，也可以在别处清除。配置备份会连密文一起复制，但换一台机器或换一个账户都解不开。</li>
+<li><strong>总开关。</strong> 关掉「启用 AI 功能」后，对话面板、行内补全和提交信息按钮都不出现；但只要端点与密钥可用，编辑器右键菜单里针对选中内容的 AI 操作照常执行。缺端点或缺密钥时，菜单会说明缺的是哪一项。</li>
+<li><strong>文件权限。</strong>「允许 AI 读写当前文件」默认关闭。开启后，对话可以申请读取眼前这个文件，并提出精确替换；每一次读取、每一次修改都要在对话里的卡片上批准。AI 只能看到当前文件，不能列目录、打开别的文件或运行命令。</li>
+</ul>
+<p>对话的「上下文」可以设为选区、整个文件或不附带；发问时按当时的内容捕获。选区发送当前缓冲区里的文字；文件有未保存修改时发送上次保存的版本。选「不附带」就只发送问题本身。</p>
+<h2 id="对话面板">对话面板<a class="anchor-link" href="#%E5%AF%B9%E8%AF%9D%E9%9D%A2%E6%9D%BF">#</a></h2>
+<p>右侧停靠的对话面板可以拖动分隔条调宽，开合状态和宽度都会记住。它会保存多个会话：新建、切换、重命名、删除都在面板顶部。会话写在 <code>state/ai-sessions.json</code>，最多保留 20 个会话、每个 100 条消息；标题取自第一个问题。</p>
+<p><code>Enter</code> 发送，<code>Shift+Enter</code> 换行。回答边生成边显示，可以随时停止；停止、截断或中断的回答会标明「以下是已收到的部分」，之后可以重试。回答按 Markdown 渲染，代码块可以一键插入到当前编辑器光标处（有文本文件打开时），整段回答也可以复制。回答里会拉取外部资源的标签——图片、视频、iframe 之类——在显示前就被去掉，链接保留。</p>
+<p><strong>文件模式。</strong> 打开面板上的「文件」开关后，提问会附带当前文件的能力：AI 可以先申请读取（卡片写明文件名和「只发送这一次」），再提出一处精确替换。编辑卡片并排显示旧文与新文，应用时会校验原文仍在文件中且只出现一次；这是一次普通的可撤销编辑，原文已经变了或出现多次就拒绝。工具调用有次数上限，到了会停下并说明，而不是无限循环。</p>
+<p>编辑器右键的「发送到对话框」把选区直接放进输入框；「解释选中内容」不走对话面板，而是在文字上方的浮层里流式作答，见下一节。</p>
+<h2 id="行内补全">行内补全<a class="anchor-link" href="#%E8%A1%8C%E5%86%85%E8%A1%A5%E5%85%A8">#</a></h2>
+<p>补全按文件开启，不会对所有文件一起亮起来。状态栏右侧的 AI 指示点显示这个文件的状态（就绪、生成中、关）；点它打开菜单，勾选「在本文件中启用补全」，也可以顺手选择补全长度。</p>
+<ul>
+<li><strong>行内</strong>只补完光标所在这一行，通常是行尾剩下的部分。</li>
+<li><strong>整块</strong>允许模型写到下一行之后，补完一个语句、一个代码块或一段文字；token 用量大得多，慢的模型往往等你已经打过之后才返回。</li>
+</ul>
+<p>补全以灰色幽灵文字出现，<code>Tab</code> 接受，继续输入就丢弃。它只在你停顿约 300 ms 后请求；文件大到超过大小上限时不再自动请求，按 <code>Alt+\</code> 可以手动要一次。补全失败是静默的——没配密钥、端点没开、回答格式不对，都只是没有幽灵文字，不会在打字时弹出错误。补全可以使用与对话不同的端点，用它自己的密钥；超时仍用同一个设置。</p>
+<h2 id="就地改写与解释">就地改写与解释<a class="anchor-link" href="#%E5%B0%B1%E5%9C%B0%E6%94%B9%E5%86%99%E4%B8%8E%E8%A7%A3%E9%87%8A">#</a></h2>
+<p>选中一段文字，右键菜单的 AI 组按行排列图标，悬停显示名称：</p>
+<ul>
+<li><strong>解释选中内容</strong> —— 回答在一个浮层里流式显示，不改动文档。浮层可以拖动右下角放大，滚轮只滚回答，不再带着文档一起滚。</li>
+<li><strong>发送到对话框</strong> —— 把选区交给右侧对话的输入框，接着补充问题即可。</li>
+<li><strong>优化、润色、扩写、精简、翻译成英文、翻译成中文、为选中内容加注释</strong> —— 先生成替换文本，在同一个浮层里预览；<code>Enter</code> 应用，<code>Esc</code> 放弃。应用只替换选区，缩进由提示词要求模型保持。</li>
+</ul>
+<p><code>Ctrl+I</code> 是同一个改写面板的入口：有选区时改写选区，没有选区时改写当前行。先在输入框里写清要改成什么（<code>Enter</code> 生成，<code>Shift+Enter</code> 换行），生成后可以继续 <code>Enter</code> 应用、<code>Esc</code> 放弃。面板右下角可以拖动放大，滚轮只滚面板。无论从菜单还是快捷键进入，文档都只在预览被接受时才改变，应用本身是一次可撤销的普通编辑。</p>
+<p>提交信息也走同一个端点：源码管理面板的提交框旁有「生成提交信息」，它把已暂存的 diff 交给 AI，写一条 Conventional Commit——首行 <code>&lt;type&gt;(&lt;scope&gt;): &lt;subject&gt;</code>，空一行，再接一段简短正文。生成结果可以直接改；AI 不可用时这个按钮不出现。</p>
+<h2 id="隐私与限制">隐私与限制<a class="anchor-link" href="#%E9%9A%90%E7%A7%81%E4%B8%8E%E9%99%90%E5%88%B6">#</a></h2>
+<p>请求直接发给你配置的端点，应用不经过任何中转，也不内置密钥。一次对话只发送消息、附带的上下文和会话历史；行内补全发送光标前后的一小段文字（约 1,200 字符之前、400 字符之后）；行内改写发送选区及两侧各约 100 行。对话存在 <code>state/ai-sessions.json</code>，端点、模型和加密后的密钥存在 <code>settings.json</code>，两者都会进入配置备份，但密钥只有当前 Windows 账户能解密。</p>
+<p>对话与补全都是纯文本；图片不会作为输入发送，回答里的图片标签也会在显示前被去掉。</p>
+</div>
+    </article>
+
+    <nav class="doc-pager" aria-label="文档翻页"><a class="pager-link is-prev" href="editor.html">
+      <span class="pager-dir"><svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg>上一页</span>
+      <span class="pager-name">编辑器与窗口</span>
+    </a><a class="pager-link is-next" href="preview.html">
+      <span class="pager-dir"><svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg>下一页</span>
+      <span class="pager-name">PDF 与图片</span>
+    </a></nav>
+  </div>
+
+  <aside class="docs-toc" aria-label="本页目录">
+    <div class="toc-inner">
+      <p class="toc-title">本页目录</p>
+      <ul class="toc-list"><li class="toc-h2"><a href="#%E7%AB%AF%E7%82%B9%E4%B8%8E%E5%AF%86%E9%92%A5">端点与密钥</a></li><li class="toc-h2"><a href="#%E5%AF%B9%E8%AF%9D%E9%9D%A2%E6%9D%BF">对话面板</a></li><li class="toc-h2"><a href="#%E8%A1%8C%E5%86%85%E8%A1%A5%E5%85%A8">行内补全</a></li><li class="toc-h2"><a href="#%E5%B0%B1%E5%9C%B0%E6%94%B9%E5%86%99%E4%B8%8E%E8%A7%A3%E9%87%8A">就地改写与解释</a></li><li class="toc-h2"><a href="#%E9%9A%90%E7%A7%81%E4%B8%8E%E9%99%90%E5%88%B6">隐私与限制</a></li></ul>
+      <a class="toc-top" href="#main">回到顶部</a>
+    </div>
+  </aside>
+</div>
+</main>
+
+<footer class="site-footer">
+  <div class="shell footer-inner">
+    <div class="footer-brand">
+      <a class="brand" href="../index.html" aria-label="WROLP Editor">
+        <img class="brand-mark" src="../../assets/img/logo.svg" alt="" width="28" height="28">
+        <span class="brand-name">WROLP<span class="brand-name-light"> Editor</span></span>
+      </a>
+      <p class="footer-tagline">一款 Windows 本地文本编辑器。</p>
+      <p class="footer-copy">MIT © 2026 wrolp</p>
+    </div>
+    <div class="footer-cols">
+      <div class="footer-col">
+        <h2 class="footer-heading">产品</h2>
+        <a href="../index.html#features">功能特性</a>
+        <a href="../index.html#download">下载</a>
+        <a href="changelog.html">更新日志</a>
+      </div>
+      <div class="footer-col">
+        <h2 class="footer-heading">资源</h2>
+        <a href="index.html">文档</a>
+        <a href="license.html">MIT 许可证</a>
+        <a href="https://github.com/wrolp/wrolp-editor/issues" rel="noopener noreferrer" target="_blank">问题反馈</a>
+      </div>
+      <div class="footer-col">
+        <h2 class="footer-heading">源码</h2>
+        <a href="https://github.com/wrolp/wrolp-editor" rel="noopener noreferrer" target="_blank">GitHub</a>
+        <a href="https://gitee.com/wrolp/wrolp-editor" rel="noopener noreferrer" target="_blank">Gitee</a>
+        <a href="https://github.com/wrolp/wrolp-editor/releases" rel="noopener noreferrer" target="_blank">Releases</a>
+        <a href="https://github.com/wrolp/wrolp-editor.github.io" rel="noopener noreferrer" target="_blank">本站源码</a>
+      </div>
+    </div>
+  </div>
+</footer>
+
+<script src="../../assets/site.js" defer></script>
+</body>
+</html>

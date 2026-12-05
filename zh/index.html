@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>WROLP Editor — 一款 Windows 本地文本编辑器</title>
-<meta name="description" content="Tauri v2 + React + Monaco 的 Windows 本地文本编辑器。多标签与分组、草稿恢复、未保存行染色、Markdown 预览、PDF 阅读器、图片画廊、版本记录、内置 Git 源码管理与 AES-256-GCM 加密。MIT 许可。">
+<meta name="description" content="Tauri v2 + React + Monaco 的 Windows 本地文本编辑器。多标签与分组、草稿恢复、未保存行染色、Markdown 预览、PDF 阅读器、图片画廊、AI 对话与行内补全、便签贴板、版本记录、内置 Git 源码管理与 AES-256-GCM 加密。MIT 许可。">
 <meta name="color-scheme" content="dark light">
 <meta name="theme-color" content="#0d0e13">
 <link rel="icon" href="../assets/icons/favicon.ico" sizes="any">
@@ -35,6 +35,8 @@
   <symbol id="i-github" viewBox="0 0 24 24" fill="currentColor" stroke="none"><path d="M12 2.2a9.8 9.8 0 0 0-3.1 19.1c.5.1.7-.2.7-.5v-1.7c-2.7.6-3.3-1.3-3.3-1.3-.4-1.1-1.1-1.4-1.1-1.4-.9-.6.1-.6.1-.6 1 .1 1.5 1 1.5 1 .9 1.5 2.3 1.1 2.9.8.1-.6.3-1.1.6-1.3-2.2-.3-4.5-1.1-4.5-4.9 0-1.1.4-2 1-2.7-.1-.3-.4-1.3.1-2.6 0 0 .8-.3 2.7 1a9.4 9.4 0 0 1 5 0c1.9-1.3 2.7-1 2.7-1 .5 1.3.2 2.3.1 2.6.6.7 1 1.6 1 2.7 0 3.8-2.3 4.6-4.5 4.9.4.3.7.9.7 1.9v2.8c0 .3.2.6.7.5A9.8 9.8 0 0 0 12 2.2z"/></symbol>
   <symbol id="i-book" viewBox="0 0 24 24"><path d="M4 4.6h6a3 3 0 0 1 3 3v11.8a2.4 2.4 0 0 0-2.4-2.4H4z"/><path d="M20 4.6h-6a3 3 0 0 0-3 3v11.8a2.4 2.4 0 0 1 2.4-2.4H20z"/></symbol>
   <symbol id="i-list" viewBox="0 0 24 24"><path d="M8.4 6.4h11M8.4 12h11M8.4 17.6h11M4.4 6.4h.01M4.4 12h.01M4.4 17.6h.01"/></symbol>
+  <symbol id="i-sparkle" viewBox="0 0 24 24"><path d="M11 3.6l1.8 5 5 1.8-5 1.8-1.8 5-1.8-5-5-1.8 5-1.8z"/><path d="M18.4 15.2l.8 2.1 2.1.8-2.1.8-.8 2.1-.8-2.1-2.1-.8 2.1-.8z"/></symbol>
+  <symbol id="i-note" viewBox="0 0 24 24"><path d="M5 4.6h14v10.2L14.6 19.4H5z"/><path d="M14.6 19.4v-4.6H19"/><path d="M8.2 8.4h7.6M8.2 11.8h5.2"/></symbol>
 </svg>
 
 <header class="site-header" data-header>
@@ -75,19 +77,19 @@
 <section class="hero">
   <div class="shell">
     <div class="hero-copy">
-      <p class="eyebrow"><span class="pulse" aria-hidden="true"></span>v0.0.4 · 2026-11-20 发布</p>
+      <p class="eyebrow"><span class="pulse" aria-hidden="true"></span>v0.0.5 · 2026-12-05 发布</p>
       <h1 class="hero-title">WROLP Editor</h1>
       <p class="hero-tagline">一款 Windows 本地文本编辑器</p>
-      <p class="hero-lead">Tauri v2 + React + TypeScript，编辑区用 Monaco Editor。多标签、草稿恢复、Markdown 预览、PDF 阅读、内置 Git 源码管理和 AES-256-GCM 加密，都在本机完成。</p>
+      <p class="hero-lead">Tauri v2 + React + TypeScript，编辑区用 Monaco Editor。多标签、草稿恢复、Markdown 预览、PDF 阅读、AI 对话与行内补全、便签贴板、内置 Git 源码管理和 AES-256-GCM 加密。</p>
       <div class="hero-actions">
-        <a class="btn btn-primary btn-lg" href="https://github.com/wrolp/wrolp-editor/releases/download/v0.0.4/WROLP.Editor_0.0.4_x64-setup.exe" rel="noopener noreferrer" target="_blank">
+        <a class="btn btn-primary btn-lg" href="https://github.com/wrolp/wrolp-editor/releases/download/v0.0.5/WROLP.Editor_0.0.5_x64-setup.exe" rel="noopener noreferrer" target="_blank">
           <svg class="icon" aria-hidden="true"><use href="#i-download"/></svg>下载 Windows 安装包
         </a>
         <a class="btn btn-ghost btn-lg" href="docs/index.html">
           <svg class="icon" aria-hidden="true"><use href="#i-book"/></svg>阅读文档
         </a>
       </div>
-      <p class="hero-meta">Windows 10/11 · x64 · 9.6 MB · 需要 WebView2 运行时 · <a href="https://github.com/wrolp/wrolp-editor/releases" rel="noopener noreferrer" target="_blank">全部版本</a></p>
+      <p class="hero-meta">Windows 10/11 · x64 · 11.8 MB · 需要 WebView2 运行时 · <a href="https://github.com/wrolp/wrolp-editor/releases" rel="noopener noreferrer" target="_blank">全部版本</a></p>
     </div>
 
     <figure class="hero-figure">
@@ -109,9 +111,19 @@
       <p class="section-lead">一个窗口里完成编辑、阅读、对比和提交。</p>
     </header>
     <div class="feature-grid"><article class="feature-card">
+      <span class="feature-icon"><svg class="icon" aria-hidden="true"><use href="#i-sparkle"/></svg></span>
+      <h3>AI 对话与行内补全</h3>
+      <p>右侧停靠的对话面板支持多会话，可附上选区或整个文件发问，读写文件逐次批准。行内补全按文件从状态栏开启，可单独指定端点，并在「只补完这一行」与「补完整个语句」之间选择。选中文字后右键即可解释、润色、扩写、精简、翻译或加注释：解释在文字上方的浮层里流式作答，改写先预览、Enter 才写入。</p>
+      <a class="feature-link" href="../docs/ai.html" aria-label="文档 — AI 对话与行内补全">文档<svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg></a>
+    </article><article class="feature-card">
+      <span class="feature-icon"><svg class="icon" aria-hidden="true"><use href="#i-note"/></svg></span>
+      <h3>便签与贴板</h3>
+      <p>侧栏把某个文件夹里的普通 Markdown 当便签管理：文件头里的置顶、标签与到期日决定排序与颜色，点开就是普通标签。一张或几张便签可以放进独立的无边框置顶窗口，纸面按路径取色，鼠标离开会淡出，整块还能收成胶囊。</p>
+      <a class="feature-link" href="../docs/notes.html" aria-label="文档 — 便签与贴板">文档<svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg></a>
+    </article><article class="feature-card">
       <span class="feature-icon"><svg class="icon" aria-hidden="true"><use href="#i-branch"/></svg></span>
       <h3>内置 Git 源码管理</h3>
-      <p>侧栏第四个视图操作分组目录背后的真实仓库：暂存与未暂存改动、逐文件 diff、提交与历史、分支、三栏合并编辑器，以及 HTTPS / SSH 上的 fetch、pull、push，带进度与取消。</p>
+      <p>侧栏第四个视图操作分组目录背后的真实仓库：暂存与未暂存改动、逐文件 diff、提交与历史、分支、三栏合并编辑器，另有整页的 Git 管理页——可筛选历史、新建与切换分支、打标签、重置并查看钩子；fetch、pull、push 走 HTTPS / SSH，带进度与取消。</p>
       <a class="feature-link" href="../docs/git.html" aria-label="文档 — 内置 Git 源码管理">文档<svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg></a>
     </article><article class="feature-card">
       <span class="feature-icon"><svg class="icon" aria-hidden="true"><use href="#i-lock"/></svg></span>
@@ -126,12 +138,12 @@
     </article><article class="feature-card">
       <span class="feature-icon"><svg class="icon" aria-hidden="true"><use href="#i-markdown"/></svg></span>
       <h3>Markdown 预览</h3>
-      <p>源码右侧渲染 GitHub 风格语法、目录与 Monaco 上色的代码块，mermaid / plantuml / graphviz 围栏画成 SVG。文档自带的 HTML 经白名单清洗后渲染，脚本与事件处理器一律不放行。</p>
+      <p>源码右侧渲染 GitHub 风格语法、目录与 Monaco 上色的代码块，另补 fish、makefile、cmake、diff、http、TeX、Zig、Nim、Crystal、Elm、CSV、log 等 18 种围栏语言；mermaid / plantuml / graphviz 画成 SVG，Graphviz 可选亮暗配色。文档自带的 HTML 经白名单清洗后渲染，脚本与事件处理器一律不放行。</p>
       <a class="feature-link" href="../docs/index.html" aria-label="文档 — Markdown 预览">文档<svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg></a>
     </article><article class="feature-card">
       <span class="feature-icon"><svg class="icon" aria-hidden="true"><use href="#i-pdf"/></svg></span>
       <h3>PDF 阅读器</h3>
-      <p>pdf.js 绘制，整篇连续滚动，25–400% 缩放。白纸、米黄、护眼绿、夜间反相或自选颜色；层级书签可逐支折叠，自动滚动按设定速度推进，按文件记住上次读到哪一页。</p>
+      <p>pdf.js 绘制，整篇连续滚动，25–400% 缩放。白纸、米黄、护眼绿、夜间反相或自选颜色；可一键去除页面背景与水印；层级书签可逐支折叠，自动滚动按设定速度推进，按文件记住上次读到哪一页。pdf.js 的字体、cmaps 与 wasm 随应用本地提供，中文页面正常出字。</p>
       <a class="feature-link" href="../docs/preview.html" aria-label="文档 — PDF 阅读器">文档<svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg></a>
     </article><article class="feature-card">
       <span class="feature-icon"><svg class="icon" aria-hidden="true"><use href="#i-save"/></svg></span>
@@ -146,13 +158,13 @@
     </article><article class="feature-card">
       <span class="feature-icon"><svg class="icon" aria-hidden="true"><use href="#i-book"/></svg></span>
       <h3>Office 文档阅读</h3>
-      <p>Word、表格与幻灯片在应用里打开，不再交给系统默认程序。Word 预览按文档保存的分页和实测页高分页，提供缩放、适应宽度、隐藏页间空隙、纸张颜色，以及角落里浮动按钮上的页码。</p>
+      <p>Word、表格与幻灯片在应用里打开，不再交给系统默认程序。Word 预览按文档保存的分页和实测页高分页，提供缩放、适应宽度、隐藏页间空隙、纸张颜色，以及角落里浮动按钮上的页码。表格可切到逐条视图：每个标题行变成一条可拖动的标签列，日期按可打印格式显示。</p>
       <a class="feature-link" href="../docs/office.html" aria-label="文档 — Office 文档阅读">文档<svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg></a>
     </article></div>
 
     <div class="more-block">
       <h3 class="more-title">还有</h3>
-      <ul class="more-list"><li><a href="../docs/editor.html">标签分组：标签、光标位置与目录树一起切换</a></li><li><a href="../docs/preview.html">图片画廊：整个目录按自然序，四种视图</a></li><li><a href="../docs/preview.html">堆叠视图：图片连续滚动，可按数字设定自动推进的速度</a></li><li><a href="../docs/archives.html">压缩包缓存：退出即删，或保留指定天数</a></li><li><a href="../docs/files.html">批量重命名：规则 token 或正则，逐行预览</a></li><li><a href="../docs/files.html">配置备份：打开与关闭时自动快照，可任选一份恢复</a></li><li><a href="../docs/index.html">单实例与 Windows 右键菜单集成</a></li><li><a href="../docs/editor.html">中英双语，默认跟随系统</a></li><li><a href="../docs/development.html">签名自动更新，只提示不自动安装</a></li><li><a href="../docs/editor.html">窗口大小、位置与最大化状态还原</a></li></ul>
+      <ul class="more-list"><li><a href="../docs/ai.html">AI 选区操作：解释、润色、扩写、精简、翻译、加注释</a></li><li><a href="../docs/ai.html">行内补全：按文件开启，也可以指向单独的端点</a></li><li><a href="../docs/notes.html">便签板：无边框、置顶，可收成胶囊</a></li><li><a href="../docs/git.html">Git 管理页：筛选历史、分支与标签、重置、钩子</a></li><li><a href="../docs/files.html">十六进制查看：按需读取任意文件的字节</a></li><li><a href="../docs/office.html">表格逐条视图：标题行变成可拖动的标签列</a></li><li><a href="../docs/preview.html">PDF 去除背景与水印</a></li><li><a href="../docs/files.html">截图粘贴：Markdown 存到文档旁，资源管理器存成 PNG</a></li><li><a href="../docs/editor.html">标签分组：标签、光标位置与目录树一起切换</a></li><li><a href="../docs/preview.html">图片画廊：整个目录按自然序，四种视图</a></li><li><a href="../docs/preview.html">堆叠视图：图片连续滚动，可按数字设定自动推进的速度</a></li><li><a href="../docs/archives.html">压缩包缓存：退出即删，或保留指定天数</a></li><li><a href="../docs/files.html">批量重命名：规则 token 或正则，逐行预览</a></li><li><a href="../docs/files.html">配置备份：打开与关闭时自动快照，可任选一份恢复</a></li><li><a href="../docs/index.html">单实例与 Windows 右键菜单集成</a></li><li><a href="../docs/editor.html">中英双语，默认跟随系统</a></li><li><a href="../docs/development.html">签名自动更新，只提示不自动安装</a></li><li><a href="../docs/editor.html">窗口大小、位置与最大化状态还原</a></li></ul>
     </div>
   </div>
 </section>
@@ -162,7 +174,7 @@
     <div class="local-copy">
       <h2 class="section-title">本地优先</h2>
       <p class="section-lead">不需要账号，文件读写都在本机。</p>
-      <p class="prose-local">图片画廊只读本地目录 —— 不接图床、不上传、不生成直链。远程同步只发生在你主动执行 git fetch / pull / push 的时候，凭据放在 state/git.json，不进入设置也不进入配置备份。</p>
+      <p class="prose-local">图片画廊只读本地目录 —— 不接图床、不上传、不生成直链。远程同步只发生在你主动执行 git fetch / pull / push 的时候，凭据放在 state/git.json，不进入设置也不进入配置备份。AI 只在你发问或触发补全时，把附带的内容发给你自己配置的接口；对话选「不附带」就只发送问题本身。</p>
       <div class="path-card">
         <p class="path-label">应用数据目录</p>
         <code class="path-value">%APPDATA%\com.wrolp.editor</code>
@@ -177,13 +189,13 @@
   <div class="shell two-col">
     <div class="panel">
       <h2 class="panel-title">快捷键</h2>
-      <ul class="shortcut-list"><li><span class="shortcut-keys"><kbd>Ctrl</kbd><span class="plus">+</span><kbd>S</kbd></span><span class="shortcut-action">保存（未命名标签走另存为）</span></li><li><span class="shortcut-keys"><kbd>Ctrl</kbd><span class="plus">+</span><kbd>O</kbd></span><span class="shortcut-action">打开文件（可多选）</span></li><li><span class="shortcut-keys"><kbd>Ctrl</kbd><span class="plus">+</span><kbd>N</kbd></span><span class="shortcut-action">新建未命名标签</span></li><li><span class="shortcut-keys"><kbd>Ctrl</kbd><span class="plus">+</span><kbd>W</kbd></span><span class="shortcut-action">关闭当前标签（其草稿保留）</span></li><li><span class="shortcut-keys"><kbd>Ctrl</kbd><span class="plus">+</span><kbd>B</kbd></span><span class="shortcut-action">切换侧边栏</span></li></ul>
-      <p class="panel-note">在标签条上滚动滚轮可横向滚动。 <a href="docs/editor.html">完整行为见文档</a></p>
+      <ul class="shortcut-list"><li><span class="shortcut-keys"><kbd>Ctrl</kbd><span class="plus">+</span><kbd>S</kbd></span><span class="shortcut-action">保存（未命名标签走另存为）</span></li><li><span class="shortcut-keys"><kbd>Ctrl</kbd><span class="plus">+</span><kbd>O</kbd></span><span class="shortcut-action">打开文件（可多选）</span></li><li><span class="shortcut-keys"><kbd>Ctrl</kbd><span class="plus">+</span><kbd>N</kbd></span><span class="shortcut-action">新建未命名标签</span></li><li><span class="shortcut-keys"><kbd>Ctrl</kbd><span class="plus">+</span><kbd>W</kbd></span><span class="shortcut-action">关闭当前标签（其草稿保留）</span></li><li><span class="shortcut-keys"><kbd>Ctrl</kbd><span class="plus">+</span><kbd>B</kbd></span><span class="shortcut-action">切换侧边栏</span></li><li><span class="shortcut-keys"><kbd>Ctrl</kbd><span class="plus">+</span><kbd>I</kbd></span><span class="shortcut-action">AI 改写选区（或当前行）：先预览，Enter 应用</span></li><li><span class="shortcut-keys"><kbd>Alt</kbd><span class="plus">+</span><kbd>\</kbd></span><span class="shortcut-action">手动请求一次行内补全</span></li></ul>
+      <p class="panel-note">在标签条上滚动滚轮可横向滚动。行内补全需先在状态栏为本文件开启。 <a href="docs/editor.html">完整行为见文档</a></p>
     </div>
     <div class="panel">
       <h2 class="panel-title">技术栈</h2>
       <p class="panel-note panel-note-lead">Rust 后端做文件、git 与加密，Web 前端做界面。</p>
-      <ul class="stack-list"><li><span class="stack-name">Tauri v2</span><span class="stack-note">Rust 桌面外壳</span></li><li><span class="stack-name">React 19</span><span class="stack-note">界面</span></li><li><span class="stack-name">TypeScript 6</span><span class="stack-note">前端语言</span></li><li><span class="stack-name">Monaco 0.57</span><span class="stack-note">编辑区</span></li><li><span class="stack-name">Vite 8</span><span class="stack-note">构建</span></li><li><span class="stack-name">git2</span><span class="stack-note">vendored libgit2</span></li><li><span class="stack-name">aes-gcm + argon2</span><span class="stack-note">加密与口令派生</span></li><li><span class="stack-name">pdf.js</span><span class="stack-note">PDF 渲染</span></li></ul>
+      <ul class="stack-list"><li><span class="stack-name">Tauri v2</span><span class="stack-note">Rust 桌面外壳</span></li><li><span class="stack-name">React 19</span><span class="stack-note">界面</span></li><li><span class="stack-name">TypeScript 6</span><span class="stack-note">前端语言</span></li><li><span class="stack-name">Monaco 0.57</span><span class="stack-note">编辑区</span></li><li><span class="stack-name">Vite 8</span><span class="stack-note">构建</span></li><li><span class="stack-name">git2</span><span class="stack-note">vendored libgit2</span></li><li><span class="stack-name">aes-gcm + argon2</span><span class="stack-note">加密与口令派生</span></li><li><span class="stack-name">pdf.js</span><span class="stack-note">PDF 渲染</span></li><li><span class="stack-name">OpenAI 兼容接口</span><span class="stack-note">AI 对话与补全</span></li></ul>
     </div>
   </div>
 </section>
@@ -197,10 +209,10 @@
     <ol class="step-grid"><li class="step"><span class="step-n">1</span><h3>下载安装包</h3><p>从 GitHub Releases 取最新版的 x64 setup.exe。</p></li><li class="step"><span class="step-n">2</span><h3>运行安装</h3><p>需要 Windows 10/11 与 WebView2 运行时，近年的 Windows 已内置。</p></li><li class="step"><span class="step-n">3</span><h3>打开文件</h3><p>设置里可开启右键菜单集成；再次启动会把路径交给已运行的窗口。</p></li></ol>
     <div class="download-bar">
       <div class="download-bar-copy">
-        <a class="btn btn-primary btn-lg" href="https://github.com/wrolp/wrolp-editor/releases/download/v0.0.4/WROLP.Editor_0.0.4_x64-setup.exe" rel="noopener noreferrer" target="_blank">
-          <svg class="icon" aria-hidden="true"><use href="#i-download"/></svg>下载 v0.0.4
+        <a class="btn btn-primary btn-lg" href="https://github.com/wrolp/wrolp-editor/releases/download/v0.0.5/WROLP.Editor_0.0.5_x64-setup.exe" rel="noopener noreferrer" target="_blank">
+          <svg class="icon" aria-hidden="true"><use href="#i-download"/></svg>下载 v0.0.5
         </a>
-        <p class="download-size">x64 · 9.6 MB</p>
+        <p class="download-size">x64 · 11.8 MB</p>
       </div>
       <div class="download-links">
         <a href="docs/changelog.html">发行说明<svg class="icon icon-inline" aria-hidden="true"><use href="#i-arrow"/></svg></a>
