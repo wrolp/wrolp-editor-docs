@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Editor &amp; window · WROLP Editor</title>
-<meta name="description" content="Keyboard shortcuts, tab groups, window state and interface language.">
+<meta name="description" content="Shortcuts, open and save dialogs, tab groups, window state and interface language.">
 <meta name="color-scheme" content="dark light">
 <meta name="theme-color" content="#0d0e13">
 <link rel="icon" href="../assets/icons/favicon.ico" sizes="any">
@@ -104,7 +104,7 @@
     <article class="doc-article">
       <header class="doc-header">
         <h1>Editor &amp; window</h1>
-        <p class="doc-description">Keyboard shortcuts, tab groups, window state and interface language.</p>
+        <p class="doc-description">Shortcuts, open and save dialogs, tab groups, window state and interface language.</p>
       </header>
       
       <div class="prose"><h2 id="keyboard-shortcuts">Keyboard shortcuts<a class="anchor-link" href="#keyboard-shortcuts">#</a></h2>
@@ -145,6 +145,7 @@
 </tr>
 </tbody></table></div>
 <p>Scrolling the mouse wheel over the tab strip scrolls it sideways.</p>
+<p>The Open dialog starts at the current workspace folder rather than at the user&#39;s home, and a save refused for lack of permission offers to reopen the app as administrator instead of only reporting an error.</p>
 <h2 id="ai-rewrites-and-completion">AI rewrites and completion<a class="anchor-link" href="#ai-rewrites-and-completion">#</a></h2>
 <p><code>Ctrl+I</code> opens the rewrite panel on the selection — or on the current line when nothing is selected: type what the text should become, <code>Enter</code> generates a preview, then <code>Enter</code> applies it and <code>Esc</code> discards it. The AI group in the editor&#39;s right-click menu offers explain, polish, expand, shorten, translate to English or Chinese, and comment on the selection; the rewrites go through the same panel and the same rule — the document changes only when the preview is accepted. An explanation skips the panel and streams into a floating answer over the text.</p>
 <p>Inline completion is switched on per file: the AI dot on the right of the status bar opens a menu that enables it for this file and picks between the line and the whole construct; <code>Alt+\</code> asks for one at any time. With the master switch off, the dock and completion go away, but the selection actions in the right-click menu still run whenever an endpoint and key resolve. See <a href="ai.html">AI assistant</a> for the details.</p>

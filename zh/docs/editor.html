@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>编辑器与窗口 · WROLP Editor</title>
-<meta name="description" content="快捷键、标签分组、窗口状态还原与界面语言。">
+<meta name="description" content="快捷键、打开与保存对话框、标签分组、窗口状态还原与界面语言。">
 <meta name="color-scheme" content="dark light">
 <meta name="theme-color" content="#0d0e13">
 <link rel="icon" href="../../assets/icons/favicon.ico" sizes="any">
@@ -104,7 +104,7 @@
     <article class="doc-article">
       <header class="doc-header">
         <h1>编辑器与窗口</h1>
-        <p class="doc-description">快捷键、标签分组、窗口状态还原与界面语言。</p>
+        <p class="doc-description">快捷键、打开与保存对话框、标签分组、窗口状态还原与界面语言。</p>
       </header>
       
       <div class="prose"><h2 id="快捷键">快捷键<a class="anchor-link" href="#%E5%BF%AB%E6%8D%B7%E9%94%AE">#</a></h2>
@@ -145,6 +145,7 @@
 </tr>
 </tbody></table></div>
 <p>在标签条上滚动滚轮可横向滚动。</p>
+<p>「打开」对话框从当前工作区的目录开始，不必每次从用户目录找起；保存因权限不足失败时，会提示以管理员身份重新打开，而不是只报一个错误。</p>
 <h2 id="ai-改写与补全">AI 改写与补全<a class="anchor-link" href="#ai-%E6%94%B9%E5%86%99%E4%B8%8E%E8%A1%A5%E5%85%A8">#</a></h2>
 <p><code>Ctrl+I</code> 对选区（没有选区时对当前行）打开改写面板：写下要改成什么，<code>Enter</code> 生成预览，再按 <code>Enter</code> 应用、<code>Esc</code> 放弃。编辑器右键的 AI 组对选中文字提供解释、润色、扩写、精简、翻译成英文 / 中文与加注释；改写走同一个面板，规则也一样——文档只在预览被接受时才改变。解释不会经过这个面板，它以浮层在文字上方流式作答。</p>
 <p>行内补全按文件开启：状态栏右侧的 AI 指示点点开后可为本文件启用，并选择「行内」或「整块」两种长度；<code>Alt+\</code> 随时手动请求一次。总开关关闭时，工具栏与补全都会收起，但只要端点与密钥可用，右键菜单里的 AI 操作仍然执行。细节见 <a href="ai.html">AI 助手</a>。</p>

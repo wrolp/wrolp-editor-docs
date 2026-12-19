@@ -19,6 +19,8 @@ wrolp/
     │                         versioningEnabled, versioningShowLimit, versioningMaxFileSize, autoSaveVersions,
     │                         askNoteOnSave, backupDir, backupRetain, encryptIdleMinutes,
     │                         typescriptChecks, dotTheme, ocrAuto,
+    │                         mathRenderingDefault, mathFiles, wordTocSide,
+    │                         galleryStackLoop, galleryStackLabel, galleryStackLabelPlace,
     │                         aiEnabled, aiOpen, aiFilesEnabled, aiWidth, aiEndpoints, aiActive,
     │                         aiCompletionEndpoint, aiCompletionLength, aiTimeoutMs, aiContextScope,
     │                         notesDir, stickyIdleOpacity, stickyTextOpaque, stickyFadeDelay, stickyColors
@@ -49,7 +51,12 @@ The `key` of each entry in `aiEndpoints` is not plain text either: it is Windows
 that only the current Windows account can read back, which is what lets the settings page show it
 again. A configuration backup copies the ciphertext, but another machine or account cannot
 decrypt it. `notesDir` names the notes folder, with an empty string meaning the default
-`wrolp/notes`; changing it only moves the pointer, never the files.
+`wrolp/notes`; changing it only moves the pointer, never the files. `mathRenderingDefault` is the
+global formula-rendering switch (on by default), and `mathFiles` records the files changed from
+the preview's context menu by absolute path — a file with no entry follows the global choice.
+The Word contents column's edge is kept in `wordTocSide`, while the stacked gallery's looping,
+label and label position are kept in `galleryStackLoop`, `galleryStackLabel` and
+`galleryStackLabelPlace`.
 
 ## Tauri commands
 
@@ -73,7 +80,8 @@ previews and Office (`read_file_range`, `get_pdf_position`, `save_pdf_position`,
 `forget_password`, `recall_password`, `remembered_password_count`, `clear_remembered_passwords`),
 Git (`git_status`, `git_repo_info`, `git_repo_summary`, `git_init`, `git_scan_repos`, `git_diff`,
 `git_stage`, `git_unstage`, `git_discard`, `git_commit`, `git_log`, `git_log_page`,
-`git_commit_files`, `git_commit_stats`, `git_head_commit`, `git_branches`, `git_create_branch`,
+`git_commit_files`, `git_commit_stats`, `git_head_commit`, `git_file_at`, `git_commit_patch`,
+`git_branches`, `git_create_branch`,
 `git_switch_branch`, `git_delete_branch`, `git_hooks`, `git_reset`, `git_checkout_commit`,
 `git_create_tag`, `git_delete_tag`, `git_remotes`, `git_remote_save`, `git_remote_remove`,
 `git_fetch`, `git_pull`, `git_push`, `git_cancel`, `git_conflict_sides`, `git_resolve_conflict`,

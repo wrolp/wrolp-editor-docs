@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Working with files · WROLP Editor</title>
-<meta name="description" content="Batch rename, configuration backup snapshots and read-only side-by-side comparison.">
+<meta name="description" content="Batch rename, configuration backup snapshots, read-only side-by-side comparison and opening either side in its own tab.">
 <meta name="color-scheme" content="dark light">
 <meta name="theme-color" content="#0d0e13">
 <link rel="icon" href="../assets/icons/favicon.ico" sizes="any">
@@ -104,7 +104,7 @@
     <article class="doc-article">
       <header class="doc-header">
         <h1>Working with files</h1>
-        <p class="doc-description">Batch rename, configuration backup snapshots and read-only side-by-side comparison.</p>
+        <p class="doc-description">Batch rename, configuration backup snapshots, read-only side-by-side comparison and opening either side in its own tab.</p>
       </header>
       
       <div class="prose"><h2 id="batch-rename">Batch rename<a class="anchor-link" href="#batch-rename">#</a></h2>
@@ -117,7 +117,7 @@
 </ul>
 <p>The counter counts rows in the list, not matches: under a regular expression, a row that does not match still takes its number, which keeps a sequence stable when only some of the files are affected.</p>
 <p>Before applying, the list can be ordered — <em>As given</em>, <em>Name</em> (numbers read as numbers, so <code>photo-9</code> comes before <code>photo-10</code>), <em>Extension</em>, <em>Modified</em>, or <em>Manual</em> — and flipped between ascending and descending. Dragging a row, or the arrows that appear on hover, fine-tunes the order, and <code>{n}</code> follows whatever is on screen, so the numbering can be nudged until it reads the way it should. A name already taken by an entry outside the batch is refused by the backend with a message rather than overwriting it; a folder and something inside it cannot move in one batch.</p>
-<p>A renamed file keeps its text, its caret and any unsaved edits in the tab that is showing it. The undo stack of that document starts over, because Monaco has no way to move a buffer to another path. A name in the preview that is too long to fit keeps its full text as a tooltip.</p>
+<p>A renamed file keeps its text, its caret and any unsaved edits in the tab that is showing it. The undo stack of that document starts over, because Monaco has no way to move a buffer to another path. A name in the preview that is too long to fit keeps its full text as a tooltip, and hovering a row in the Explorer also shows the file&#39;s size.</p>
 <h2 id="configuration-backups">Configuration backups<a class="anchor-link" href="#configuration-backups">#</a></h2>
 <p>Settings → Backups keeps timestamped copies of the configuration, because losing the group store
 takes the tab session with it and there is no undo for that. The default folder is
@@ -167,6 +167,7 @@ tab</em> in Settings → General to give every comparison a tab of its own.</li>
 of context around each, hiding the stretches that did not change, and says how many lines it
 dropped. The tab&#39;s snapshot is not touched, so unfolding gives the whole text back — but while
 folded the line numbers are those of the folded text, and find and copy reach only what is shown.</li>
+<li><strong>Either side as a tab.</strong> The comparison tab&#39;s context menu opens its left or right side as a tab of its own, holding exactly the text frozen into this comparison.</li>
 <li><strong>Read-only.</strong> Open either file to edit it.</li>
 <li><strong>Picker badges:</strong> &quot;unsaved&quot; means the tab holds edits that were never saved; &quot;untitled&quot; means there is
 no file behind it. Pictures, the settings panel and other comparisons are never offered as a side, and a

@@ -126,6 +126,8 @@ can point them at any folder, a sync drive included:</p>
     │                         versioningEnabled, versioningShowLimit, versioningMaxFileSize, autoSaveVersions,
     │                         askNoteOnSave, backupDir, backupRetain, encryptIdleMinutes,
     │                         typescriptChecks, dotTheme, ocrAuto,
+    │                         mathRenderingDefault, mathFiles, wordTocSide,
+    │                         galleryStackLoop, galleryStackLabel, galleryStackLabelPlace,
     │                         aiEnabled, aiOpen, aiFilesEnabled, aiWidth, aiEndpoints, aiActive,
     │                         aiCompletionEndpoint, aiCompletionLength, aiTimeoutMs, aiContextScope,
     │                         notesDir, stickyIdleOpacity, stickyTextOpaque, stickyFadeDelay, stickyColors
@@ -151,7 +153,12 @@ an encrypted file is not this shape but an envelope sealed with that file&#39;s 
 that only the current Windows account can read back, which is what lets the settings page show it
 again. A configuration backup copies the ciphertext, but another machine or account cannot
 decrypt it. <code>notesDir</code> names the notes folder, with an empty string meaning the default
-<code>wrolp/notes</code>; changing it only moves the pointer, never the files.</p>
+<code>wrolp/notes</code>; changing it only moves the pointer, never the files. <code>mathRenderingDefault</code> is the
+global formula-rendering switch (on by default), and <code>mathFiles</code> records the files changed from
+the preview&#39;s context menu by absolute path — a file with no entry follows the global choice.
+The Word contents column&#39;s edge is kept in <code>wordTocSide</code>, while the stacked gallery&#39;s looping,
+label and label position are kept in <code>galleryStackLoop</code>, <code>galleryStackLabel</code> and
+<code>galleryStackLabelPlace</code>.</p>
 <h2 id="tauri-commands">Tauri commands<a class="anchor-link" href="#tauri-commands">#</a></h2>
 <p>The whitelist is the <code>invoke_handler</code> list in <code>src-tauri/src/lib.rs</code>, and those are the only
 commands the frontend can call. By purpose: open/save/drafts (<code>open_file</code>, <code>save_file</code>,
@@ -173,7 +180,8 @@ previews and Office (<code>read_file_range</code>, <code>get_pdf_position</code>
 <code>forget_password</code>, <code>recall_password</code>, <code>remembered_password_count</code>, <code>clear_remembered_passwords</code>),
 Git (<code>git_status</code>, <code>git_repo_info</code>, <code>git_repo_summary</code>, <code>git_init</code>, <code>git_scan_repos</code>, <code>git_diff</code>,
 <code>git_stage</code>, <code>git_unstage</code>, <code>git_discard</code>, <code>git_commit</code>, <code>git_log</code>, <code>git_log_page</code>,
-<code>git_commit_files</code>, <code>git_commit_stats</code>, <code>git_head_commit</code>, <code>git_branches</code>, <code>git_create_branch</code>,
+<code>git_commit_files</code>, <code>git_commit_stats</code>, <code>git_head_commit</code>, <code>git_file_at</code>, <code>git_commit_patch</code>,
+<code>git_branches</code>, <code>git_create_branch</code>,
 <code>git_switch_branch</code>, <code>git_delete_branch</code>, <code>git_hooks</code>, <code>git_reset</code>, <code>git_checkout_commit</code>,
 <code>git_create_tag</code>, <code>git_delete_tag</code>, <code>git_remotes</code>, <code>git_remote_save</code>, <code>git_remote_remove</code>,
 <code>git_fetch</code>, <code>git_pull</code>, <code>git_push</code>, <code>git_cancel</code>, <code>git_conflict_sides</code>, <code>git_resolve_conflict</code>,

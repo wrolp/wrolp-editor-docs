@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Office 文档 · WROLP Editor</title>
-<meta name="description" content="Word、表格与幻灯片在应用内只读打开；Word 的分页、缩放、页间空白与纸张。">
+<meta name="description" content="Word、表格与幻灯片在应用内只读打开；Word 的分页、目录列、缩放、页间空白、纸张与阅读位置记忆。">
 <meta name="color-scheme" content="dark light">
 <meta name="theme-color" content="#0d0e13">
 <link rel="icon" href="../../assets/icons/favicon.ico" sizes="any">
@@ -104,15 +104,16 @@
     <article class="doc-article">
       <header class="doc-header">
         <h1>Office 文档</h1>
-        <p class="doc-description">Word、表格与幻灯片在应用内只读打开；Word 的分页、缩放、页间空白与纸张。</p>
+        <p class="doc-description">Word、表格与幻灯片在应用内只读打开；Word 的分页、目录列、缩放、页间空白、纸张与阅读位置记忆。</p>
       </header>
       
       <div class="prose"><h2 id="打开-office-文档">打开 Office 文档<a class="anchor-link" href="#%E6%89%93%E5%BC%80-office-%E6%96%87%E6%A1%A3">#</a></h2>
 <p><code>.docx</code>、<code>.xlsx</code> 与 <code>.pptx</code> 在自己的标签里打开，不再交给系统默认程序。文档是只读绘制的：没有文本光标，也不会写回文件；文字仍可选中复制，标签本身则与其它标签一样，可关闭、分组、重新打开。</p>
 <p>Word 文档的控制项最多，因为它是按「读一页纸」而不是按「编辑文档」来呈现的。</p>
 <h2 id="阅读-word-文档">阅读 Word 文档<a class="anchor-link" href="#%E9%98%85%E8%AF%BB-word-%E6%96%87%E6%A1%A3">#</a></h2>
-<p>预览按页排版。文档里保存过分页标记的，先按标记分页；没有标记的（尤其是 Word 之外的工具生成的）在渲染完成后实测页高再切分，所以即便在别的查看器里会被排成一整条长条，这里仍然是分页的。</p>
-<p>页面排成一列连续滚动，从头读到尾只需一直往下滚。左下角的页号显示当前位置（<code>3 / 12</code>），随滚动更新；页数是这个预览实际排出的页，而不是文件里存的页码字段。</p>
+<p>预览按页排版。分页遵循文档保存的分页符、行距、表格与纸张大小：文档里保存过分页标记的，先按标记分页；没有标记的（尤其是 Word 之外的工具生成的）在渲染完成后实测页高再切分，所以即便在别的查看器里会被排成一整条长条，这里仍然是分页的。标题编号沿用 Word 自己的编号。</p>
+<p>页面排成一列连续滚动，从头读到尾只需一直往下滚。左下角的页号显示当前位置（<code>3 / 12</code>），随滚动更新；页数是这个预览实际排出的页，而不是文件里存的页码字段。读到哪一页、停在页内什么比例都会按文档记住，下次打开接着读。</p>
+<p><strong>目录列。</strong> 有标题的文档可以从角落的标签展开一列目录：标题从分页后的页面里读出，按级别缩进，点击跳到对应页，默认折叠到两级，也能逐级展开。目录可以放在左侧或右侧（设置 → 预览里选），收起只占一个角落标签；展开或收起时会保住当前读到的位置。</p>
 <h2 id="显示设置">显示设置<a class="anchor-link" href="#%E6%98%BE%E7%A4%BA%E8%AE%BE%E7%BD%AE">#</a></h2>
 <p>右下角的圆形按钮展开显示选项：</p>
 <ul>

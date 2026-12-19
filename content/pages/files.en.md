@@ -13,7 +13,7 @@ The counter counts rows in the list, not matches: under a regular expression, a 
 
 Before applying, the list can be ordered — *As given*, *Name* (numbers read as numbers, so `photo-9` comes before `photo-10`), *Extension*, *Modified*, or *Manual* — and flipped between ascending and descending. Dragging a row, or the arrows that appear on hover, fine-tunes the order, and `{n}` follows whatever is on screen, so the numbering can be nudged until it reads the way it should. A name already taken by an entry outside the batch is refused by the backend with a message rather than overwriting it; a folder and something inside it cannot move in one batch.
 
-A renamed file keeps its text, its caret and any unsaved edits in the tab that is showing it. The undo stack of that document starts over, because Monaco has no way to move a buffer to another path. A name in the preview that is too long to fit keeps its full text as a tooltip.
+A renamed file keeps its text, its caret and any unsaved edits in the tab that is showing it. The undo stack of that document starts over, because Monaco has no way to move a buffer to another path. A name in the preview that is too long to fit keeps its full text as a tooltip, and hovering a row in the Explorer also shows the file's size.
 
 ## Configuration backups
 
@@ -66,6 +66,7 @@ A read-only side-by-side diff of any two contents, in a tab of its own (titled `
   of context around each, hiding the stretches that did not change, and says how many lines it
   dropped. The tab's snapshot is not touched, so unfolding gives the whole text back — but while
   folded the line numbers are those of the folded text, and find and copy reach only what is shown.
+- **Either side as a tab.** The comparison tab's context menu opens its left or right side as a tab of its own, holding exactly the text frozen into this comparison.
 - **Read-only.** Open either file to edit it.
 - **Picker badges:** "unsaved" means the tab holds edits that were never saved; "untitled" means there is
   no file behind it. Pictures, the settings panel and other comparisons are never offered as a side, and a

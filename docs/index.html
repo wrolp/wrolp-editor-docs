@@ -108,31 +108,31 @@
       </header>
       <p class="hub-lead">Everything below comes from the project README and release notes, and tracks the release.</p><div class="hub-grid"><a class="hub-card" href="editor.html">
       <span class="hub-card-title">Editor &amp; window<svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg></span>
-      <p>Keyboard shortcuts, tab groups, window state and interface language.</p>
+      <p>Shortcuts, open and save dialogs, tab groups, window state and interface language.</p>
     </a><a class="hub-card" href="ai.html">
       <span class="hub-card-title">AI assistant<svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg></span>
       <p>Chat, inline completion and in-place rewrites: several endpoints, keys kept encrypted, and file access approved one step at a time.</p>
     </a><a class="hub-card" href="preview.html">
       <span class="hub-card-title">PDFs &amp; pictures<svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg></span>
-      <p>PDF paper, bookmarks and auto-scroll, plus the four views of the folder gallery and text recognition on a picture.</p>
+      <p>PDF paper, bookmarks and auto-scroll, gallery labels and looping scroll with page-box jumps, plus text recognition on a picture.</p>
     </a><a class="hub-card" href="archives.html">
       <span class="hub-card-title">Archives<svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg></span>
       <p>Browse zip, tar, tar.gz and 7z without unpacking: the read-only cache, the password order, and when the copy goes away.</p>
     </a><a class="hub-card" href="office.html">
       <span class="hub-card-title">Office documents<svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg></span>
-      <p>Word, spreadsheet and slide files open read-only; Word pagination, zoom, page gaps and paper.</p>
+      <p>Word, spreadsheet and slide files open read-only; Word pagination, contents column, zoom, page gaps, paper and remembered reading place.</p>
     </a><a class="hub-card" href="files.html">
       <span class="hub-card-title">Working with files<svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg></span>
-      <p>Batch rename, configuration backup snapshots and read-only side-by-side comparison.</p>
+      <p>Batch rename, configuration backup snapshots, read-only side-by-side comparison and opening either side in its own tab.</p>
     </a><a class="hub-card" href="notes.html">
       <span class="hub-card-title">Notes and sticky boards<svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg></span>
-      <p>Ordinary Markdown notes in one folder — pinned, tagged and dated — plus frameless, always-on-top sticky boards of their own.</p>
+      <p>Ordinary Markdown notes in one folder — pinned, tagged and dated — plus frameless, always-on-top sticky boards that fold into a capsule.</p>
     </a><a class="hub-card" href="history.html">
       <span class="hub-card-title">Version history<svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg></span>
       <p>Per-file private history: recording, comparing, restoring, and how it differs from git.</p>
     </a><a class="hub-card" href="git.html">
       <span class="hub-card-title">Source control<svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg></span>
-      <p>Staging, commits, branches, three-way merge, and fetch/pull/push over HTTPS or SSH.</p>
+      <p>Staging, commits, multi-commit patches and read-only snapshots, branches, three-way merge, and fetch/pull/push over HTTPS or SSH.</p>
     </a><a class="hub-card" href="encryption.html">
       <span class="hub-card-title">Encrypted files<svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg></span>
       <p>The AES-256-GCM container, the three ways in, unlocking, the idle lock, passwords and drafts.</p>
@@ -144,7 +144,7 @@
       <p>Requirements, local development, building an installer, release gates and scripts.</p>
     </a><a class="hub-card" href="changelog.html">
       <span class="hub-card-title">Release notes<svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg></span>
-      <p>Features, fixes and internal changes in v0.0.5, v0.0.4, v0.0.3, v0.0.2 and v0.0.1.</p>
+      <p>Features, fixes and internal changes in v0.0.6, v0.0.5, v0.0.4, v0.0.3, v0.0.2 and v0.0.1.</p>
     </a><a class="hub-card" href="license.html">
       <span class="hub-card-title">License<svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg></span>
       <p>WROLP Editor is released under the MIT license.</p>
@@ -169,7 +169,7 @@
 </tr>
 <tr>
 <td>Saving</td>
-<td><code>Ctrl+S</code> writes the file and clears its draft; a never-saved <code>Untitled-N</code> tab goes through Save As. Two cleanups are optional and off by default: trimming trailing whitespace, and adding a final line break a file is missing — both are applied to the buffer first, so the screen ends up showing the bytes written</td>
+<td><code>Ctrl+S</code> writes the file and clears its draft; a never-saved <code>Untitled-N</code> tab goes through Save As, and a save refused for lack of permission offers to reopen as administrator. Two cleanups are optional and off by default: trimming trailing whitespace, and adding a final line break a file is missing — both are applied to the buffer first, so the screen ends up showing the bytes written</td>
 </tr>
 <tr>
 <td>Unsaved changes</td>
@@ -193,23 +193,23 @@
 </tr>
 <tr>
 <td>Sidebar</td>
-<td>Explorer file tree (lazy folders, refresh button, folders first and names in natural order — <code>2.txt</code> before <code>10.txt</code>), a History list of recently opened files, and Versions, Notes and Source Control views. Drag the divider to resize (180–640 px, double-click resets); the width is persisted. The tree&#39;s text size is a setting, 11–20 px</td>
+<td>Explorer file tree (lazy folders, refresh button, folders first and names in natural order — <code>2.txt</code> before <code>10.txt</code>, and a hover hint with the file&#39;s size), a History list of recently opened files, and Versions, Notes and Source Control views. Drag the divider to resize (180–640 px, double-click resets); the width is persisted. The tree&#39;s text size is a setting, 11–20 px</td>
 </tr>
 <tr>
 <td>Markdown preview</td>
-<td>A <code>.md</code> tab renders beside its source: GitHub-flavoured markdown, a table of contents, code coloured by Monaco, and 18 fenced languages Monaco does not ship (fish, makefile, cmake, diff, http, TeX, Zig, Nim, Crystal, Elm, CSV, log and more), with tabs kept at their proper width; <code>mermaid</code> / <code>plantuml</code> / <code>graphviz</code> fences are drawn as SVG, Graphviz takes a light or dark palette, and pictures that sit beside the document are loaded through the asset protocol. What the document spells in HTML is rendered too, within an allow-list: the tags that mean something in a document, inline <code>style</code> filtered down to presentational properties, and no script, event handler, <code>&lt;style&gt;</code> block or <code>id</code></td>
+<td>A <code>.md</code> tab renders beside its source: GitHub-flavoured markdown, a table of contents, code coloured by Monaco, and 18 fenced languages Monaco does not ship (fish, makefile, cmake, diff, http, TeX, Zig, Nim, Crystal, Elm, CSV, log and more), with tabs kept at their proper width. LaTeX formulas in <code>$...$</code>, <code>$$...$$</code>, <code>\(...\)</code> and <code>\[...\]</code> render with KaTeX in the preview, print and PDF export, can be overridden per file from the context menu, and become native Word equations through MathML on export; <code>mermaid</code> / <code>plantuml</code> / <code>graphviz</code> fences are drawn as SVG and fenced <code>svg</code> blocks as pictures, Graphviz takes a light or dark palette, and pictures that sit beside the document are loaded through the asset protocol. What the document spells in HTML is rendered too, within an allow-list: the tags that mean something in a document, inline <code>style</code> filtered down to presentational properties, and no script, event handler, <code>&lt;style&gt;</code> block or <code>id</code></td>
 </tr>
 <tr>
 <td>AI assistant</td>
-<td>A docked chat on the right keeps several sessions, can carry a selection or the whole file with a question, and asks approval for every read or edit of the current file. Inline completion is switched on per file from the status bar, can use an endpoint of its own, and finishes either the line or the whole construct. Select text and right-click to explain, polish, expand, shorten, translate or comment; a rewrite is previewed and only written on Enter, and <code>Ctrl+I</code> does the same to the selection or the current line. Staged changes can be turned into a commit message. Several OpenAI-compatible endpoints sit side by side, with keys encrypted into Settings through DPAPI. See <a href="ai.html">AI assistant</a></td>
+<td>A docked chat on the right keeps several sessions, can carry a selection or the whole file with a question, and asks approval for every read or edit of the current file; LaTeX formulas in answers render with KaTeX. Inline completion is switched on per file from the status bar, can use an endpoint of its own, and finishes either the line or the whole construct. Select text and right-click to explain, polish, expand, shorten, translate or comment; a rewrite is previewed and only written on Enter, and <code>Ctrl+I</code> does the same to the selection or the current line. Staged changes can be turned into a commit message. Several OpenAI-compatible endpoints sit side by side, with keys encrypted into Settings through DPAPI. See <a href="ai.html">AI assistant</a></td>
 </tr>
 <tr>
 <td>PDF reading</td>
-<td>A <code>.pdf</code> is drawn by pdf.js in place of the text editor: pages in one continuous column, fitted to the pane or at a typed size (25–400 %), on white, warm, green or night paper, or a colour of your own. <em>Remove background &amp; watermark</em> in the toolbar skips a sheet-wide backdrop drawn before the text and a large watermark drawn after it, while a scan with no text is left alone. The document&#39;s own bookmarks open in a column from a corner tab, on either edge (Settings → Preview), folding a branch at a time or the whole tree at once and jumping to the page a title names. Automatic scroll runs at a pace you set and stops on a wheel or a double click. The page you leave comes back per file. pdf.js cmaps, standard fonts and wasm are served locally, so CJK pages render their text</td>
+<td>A <code>.pdf</code> is drawn by pdf.js in place of the text editor: pages in one continuous column, fitted to the pane or at a typed size (25–400 %), on white, warm, green or night paper, or a colour of your own. <em>Remove background &amp; watermark</em> in the toolbar skips a sheet-wide backdrop drawn before the text and a large watermark drawn after it, while a scan with no text is left alone. The document&#39;s own bookmarks open in a column from a corner tab, on either edge (Settings → Preview), folding a branch at a time or the whole tree at once and jumping to the page a title names. Automatic scroll runs at a pace you set and stops on a wheel or a double click. The page and position in it are remembered per file. pdf.js cmaps, standard fonts and wasm are served locally, so CJK pages render their text</td>
 </tr>
 <tr>
 <td>Picture gallery</td>
-<td>A whole folder in one tab, in natural order (<code>IMG_2</code> before <code>IMG_10</code>): stacked, one at a time, slideshow, or a grid. Subfolders are opt-in and walked four levels deep; one listing stops at 2,000 pictures and says so. Pictures are drawn through the asset protocol, so the editor&#39;s text-size limit does not apply. HEIC and TIFF are listed and marked as formats this renderer cannot draw. Windows&#39; own OCR makes the text on a picture selectable and copyable, with no download. A screenshot on the clipboard pastes straight into a Markdown file (saved beside it and linked) or into the Explorer (saved as a PNG)</td>
+<td>A whole folder in one tab, in natural order (<code>IMG_2</code> before <code>IMG_10</code>): stacked, one at a time, slideshow, or a grid. Subfolders are opt-in and walked four levels deep; one listing stops at 2,000 pictures and says so. In the stacked view the label can be turned off, shown as a tooltip in any corner, or set as a caption above or below the picture aligned to an edge; the status bar shows the place and the page box shared with the PDF reader jumps to a picture, while looping makes the scroll wrap seamlessly. Each tab remembers its preview and gallery view. Pictures are drawn through the asset protocol, so the editor&#39;s text-size limit does not apply. HEIC and TIFF are listed and marked as formats this renderer cannot draw. Windows&#39; own OCR makes the text on a picture selectable and copyable, with no download. A screenshot on the clipboard pastes straight into a Markdown file (saved beside it and linked) or into the Explorer (saved as a PNG)</td>
 </tr>
 <tr>
 <td>Hex view</td>
@@ -221,11 +221,11 @@
 </tr>
 <tr>
 <td>Notes</td>
-<td>Ordinary Markdown in one folder: pin, tags and a due date in the front matter drive the order and the colour, a <code>done</code> tag finishes a note, and the folder may live on a sync drive. One note or several open in a separate frameless, always-on-top board window, with paper colours taken per note, a fade while the pointer is away, and a whole board that folds into a capsule. See <a href="notes.html">Notes and sticky boards</a></td>
+<td>Ordinary Markdown in one folder: pin, tags and a due date in the front matter drive the order and the colour, a <code>done</code> tag finishes a note, the folder may live on a sync drive, and LaTeX formulas in the body render too. One note or several open in a separate frameless, always-on-top board window, with paper colours taken per note, a fade while the pointer is away, and a whole board that folds into a capsule; at the right edge the hover preview grows leftward without moving the capsule. See <a href="notes.html">Notes and sticky boards</a></td>
 </tr>
 <tr>
 <td>Office documents</td>
-<td><code>.docx</code>, <code>.xlsx</code> and <code>.pptx</code> files open in the app, read-only. A Word document is paged, zoomed, fitted to the width and tinted from a floating button in the corner. A sheet can switch to its records view, where every title row becomes a draggable label column and dates print as <code>yyyy-mm-dd</code> (with <code>hh:mm:ss</code> when the value carries a time). See <a href="office.html">Office documents</a></td>
+<td><code>.docx</code>, <code>.xlsx</code> and <code>.pptx</code> files open in the app, read-only. A Word document is paged by its saved breaks, line spacing, tables and paper size, with heading numbers taken from Word&#39;s own numbering; it can be zoomed, fitted to the width and tinted from a floating button in the corner. The contents column opens from either side, indents by level and jumps on click, and the reading place is remembered by page and position. A sheet can switch to its records view, where every title row becomes a draggable label column and dates print as <code>yyyy-mm-dd</code> (with <code>hh:mm:ss</code> when the value carries a time). See <a href="office.html">Office documents</a></td>
 </tr>
 <tr>
 <td>Batch rename</td>
@@ -237,11 +237,11 @@
 </tr>
 <tr>
 <td>Source control</td>
-<td>Explorer rows carry their git letter — a dimmed <code>!</code> for paths git ignores, with the row and its icon stepped back — and folders the count of changes beneath them. A fourth sidebar view for the real repositories behind the group&#39;s folder — found in subdirectories up to a configurable depth, added by hand, or cloned into it — with staged and unstaged changes, per-file diffs, stage / unstage / discard, commits with history, branches, conflict resolution including a three-pane merge editor. A full-width Git page adds the commit graph with per-commit file stats, filters by ref scope and paging, branch and tag creation, deletion and switching, checking out a commit, soft / mixed / hard reset, and the hooks&#39; scripts surfaced and opened. See <a href="git.html">Source control</a></td>
+<td>Explorer rows carry their git letter — a dimmed <code>!</code> for paths git ignores, with the row and its icon stepped back — and folders the count of changes beneath them. A fourth sidebar view for the real repositories behind the group&#39;s folder — found in subdirectories up to a configurable depth, added by hand, or cloned into it — with staged and unstaged changes, per-file diffs, stage / unstage / discard, commits with history, branches, conflict resolution including a three-pane merge editor. A full-width Git page adds the commit graph with per-commit file stats, filters by ref scope and paging, selecting several commits to export as one <code>.patch</code> or copy their full hashes, opening a commit&#39;s files as read-only snapshots, branch and tag creation, deletion and switching, checking out a commit, soft / mixed / hard reset, and the hooks&#39; scripts surfaced and opened. See <a href="git.html">Source control</a></td>
 </tr>
 <tr>
 <td>Remotes</td>
-<td>Fetch, pull (fast-forward or merge) and push over HTTPS or SSH, with progress and a Cancel button. Remote addresses can be added, edited and removed from the panel. Credentials live in <code>state/git.json</code>, never in Settings or its backups</td>
+<td>Fetch, pull (fast-forward or merge) and push over HTTPS or SSH, with progress and a Cancel button; push opens a menu to push the branch alone, with all tags, or forced after a confirmation that offers to force tags too. Remote addresses can be added, edited and removed from the panel. Credentials live in <code>state/git.json</code>, never in Settings or its backups</td>
 </tr>
 <tr>
 <td>Single instance</td>
@@ -273,7 +273,7 @@
 </tr>
 <tr>
 <td>Comparison</td>
-<td>A read-only side-by-side diff of any two contents. Either side may be a file on disk or an unsaved buffer (an untitled tab included); a file against its own unsaved text has an entry of its own, and re-running a comparison refreshes its snapshot. One comparison tab by default, switchable to a new tab per comparison. Unchanged stretches collapse into a numbered row that opens again, and a narrow pane falls back to one column — the header has a switch between split and unified view</td>
+<td>A read-only side-by-side diff of any two contents. Either side may be a file on disk or an unsaved buffer (an untitled tab included), and either side can be opened as its own tab; a file against its own unsaved text has an entry of its own, and re-running a comparison refreshes its snapshot. One comparison tab by default, switchable to a new tab per comparison. Unchanged stretches collapse into a numbered row that opens again, and a narrow pane falls back to one column — the header has a switch between split and unified view</td>
 </tr>
 <tr>
 <td>Encrypted files</td>

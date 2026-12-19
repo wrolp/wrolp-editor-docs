@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>发行说明 · WROLP Editor</title>
-<meta name="description" content="v0.0.5、v0.0.4、v0.0.3、v0.0.2 与 v0.0.1 的新特性、修复与内部变更。">
+<meta name="description" content="v0.0.6、v0.0.5、v0.0.4、v0.0.3、v0.0.2 与 v0.0.1 的新特性、修复与内部变更。">
 <meta name="color-scheme" content="dark light">
 <meta name="theme-color" content="#0d0e13">
 <link rel="icon" href="../../assets/icons/favicon.ico" sizes="any">
@@ -104,12 +104,42 @@
     <article class="doc-article">
       <header class="doc-header">
         <h1>发行说明</h1>
-        <p class="doc-description">v0.0.5、v0.0.4、v0.0.3、v0.0.2 与 v0.0.1 的新特性、修复与内部变更。</p>
+        <p class="doc-description">v0.0.6、v0.0.5、v0.0.4、v0.0.3、v0.0.2 与 v0.0.1 的新特性、修复与内部变更。</p>
       </header>
       
-      <div class="prose"><h2 id="v005-2026-12-05">v0.0.5 — 2026-12-05<a class="anchor-link" href="#v005-2026-12-05">#</a></h2>
-<p>第五个版本：AI 走进编辑器本身，便签有了自己的贴板窗口，源码管理多出一整页历史、分支、标签与钩子。</p>
+      <div class="prose"><h2 id="v006-2026-12-19">v0.0.6 — 2026-12-19<a class="anchor-link" href="#v006-2026-12-19">#</a></h2>
+<p>第六个版本：LaTeX 公式进入每一个 Markdown 视图并能以原生 Word 公式导出，Word 预览多出目录列并记住阅读位置，Git 支持多选提交、导出补丁与只读快照，堆叠画廊的标签、位置与滚动都可配置。</p>
 <h3 id="新特性">新特性<a class="anchor-link" href="#%E6%96%B0%E7%89%B9%E6%80%A7">#</a></h3>
+<ul>
+<li><strong>公式</strong> —— <code>$...$</code>、<code>$$...$$</code>、<code>\(...\)</code> 与 <code>\[...\]</code> 的 LaTeX 公式由 KaTeX 渲染，覆盖 Markdown 预览、打印与 PDF 导出、AI 回答和便签；全局默认之外可从预览的右键菜单按文件覆盖，选择会保存。导出 Word 时经 MathML 转 OMML，成为真正的 Word 公式，不再是一段 TeX 源码。</li>
+<li><strong>Word 预览</strong> —— 目录列按分页后的页面读出标题、按级别缩进、点击跳转，默认折叠到两级，可从左侧或右侧打开；按页与页内比例记住阅读位置；分页遵循文档保存的分页符、行距、表格与纸张大小；标题编号与 Word 自己的编号一致。</li>
+<li><strong>Git</strong> —— 历史行可多选并计数，一起导出为一个 <code>.patch</code> 文件或复制完整哈希；提交信息可选中，也可从行菜单整条复制；展开提交下的文件可从面板或整页只读打开为该提交的快照标签；从文件列表打开提交改动的文件；可从选中的提交新建分支；推送改为菜单：只推分支、连同全部标签，或经确认强制推送（可同时强制标签）；refs 在别处变动时整页刷新历史。</li>
+<li><strong>画廊</strong> —— 堆叠视图的图片标签可以关闭，或放在四角作提示，或作为图片上方 / 下方的说明行并靠左、居中、靠右，说明行延续图片自身的边缘颜色；状态栏显示堆叠视图的位置，并通过与 PDF 阅读器共用的页码框跳到指定图片；循环设置下堆叠滚动无缝衔接；每个标签记住图片预览与画廊视图状态。</li>
+<li><strong>编辑器与比较</strong> —— 比较的任一侧可打开为自己的标签；打开对话框从当前工作区目录开始；保存因权限失败时提示以管理员身份重新打开；Markdown 预览把 <code>svg</code> 围栏块渲染为图片；提交中的文件版本以只读快照打开。</li>
+<li><strong>其它</strong> —— 资源管理器悬浮提示显示文件大小；便签贴板的悬浮预览在右边缘向左扩展且胶囊不移动；暗色预览中 SVG 图片保持白底；Markdown 图表区域使用应用的细滚动条。</li>
+</ul>
+<h3 id="修复">修复<a class="anchor-link" href="#%E4%BF%AE%E5%A4%8D">#</a></h3>
+<ul>
+<li>比较忽略换行符规范化差异。</li>
+<li>脏 diff 范围标出删除接缝；diff 行按所有换行符切分，折叠后的行映射保持对齐。</li>
+<li>统一 diff 的两个行号不再连成一个；代码围栏按其实际显示的主题着色。</li>
+<li>提交信息流失败时作为事件报告。</li>
+<li>隐藏编辑器所在的标签关闭后，编辑器重新指向存活的文件标签。</li>
+<li>Git 确认栏按钮右对齐。</li>
+<li>libssh2 的 Windows 构建重新启用 ECDH。</li>
+<li>更新器的说明只包含当前版本。</li>
+<li>Git、钩子与图表工具在 Windows 上不再弹出控制台窗口。</li>
+</ul>
+<h3 id="内部">内部<a class="anchor-link" href="#%E5%86%85%E9%83%A8">#</a></h3>
+<ul>
+<li>版本号提升到 0.0.6</li>
+<li>新增 KaTeX 与 MathML-to-OMML 依赖</li>
+<li>清理剩余的 Rust 警告</li>
+</ul>
+<hr>
+<h2 id="v005-2026-12-05">v0.0.5 — 2026-12-05<a class="anchor-link" href="#v005-2026-12-05">#</a></h2>
+<p>第五个版本：AI 走进编辑器本身，便签有了自己的贴板窗口，源码管理多出一整页历史、分支、标签与钩子。</p>
+<h3 id="新特性-1">新特性<a class="anchor-link" href="#%E6%96%B0%E7%89%B9%E6%80%A7-1">#</a></h3>
 <ul>
 <li><strong>编辑器内的 AI</strong> —— 右键菜单的选区操作全部就地执行：<em>解释</em>直接在文字上方的浮层里流式作答、不改文档；改写组（优化、润色、扩写、精简、双向翻译、加注释）先给出预览，<code>Enter</code> 才写入、<code>Esc</code> 放弃；<em>发送到对话框</em>把选区交给聊天输入框。浮层可拖角放大，滚轮不再带着文档一起滚；菜单本身改为每组一行、悬停显示文字的图标按钮。</li>
 <li><strong>AI 对话、补全与改写</strong> —— 右侧停靠的对话面板（多会话、可附带选区或文件上下文、读改文件逐次批准）；行内补全按文件从状态栏开启，可单独指向一个端点，预算按慢的本地模型压紧，并可在「只补完这一行」与「补完整个语句」之间选择；<code>Ctrl+I</code> 先预览再写入选区改写；可根据暂存改动生成提交信息；多个端点并排保存，密钥加密存在设置里。总开关收起面板与补全，但只要端点与密钥可用，右键菜单的选区操作照常执行——不可用时提示缺的是哪一项。</li>
@@ -119,7 +149,7 @@
 <li><strong>文档与查看器</strong> —— PDF 阅读器可隐藏页面背景与水印；pdf.js 的 cmaps、标准字体与 wasm 改为本地提供，中文页面能正常出字；表格的记录视图给每个标题行一个可拖动的标签列，日期按可打印格式显示；Graphviz DOT 预览支持亮暗两套配色；十六进制查看器读取文件字节，提交的增删行数可以统计。</li>
 <li><strong>其它</strong> —— 截图可直接粘贴进 Markdown 文件与资源管理器；提示气泡按结果着色、可选中、双击复制；选择列表定位时不再跳动，滚动条与应用一致；状态栏保持单行；标记、配置与构建类的语法高亮范围扩大。</li>
 </ul>
-<h3 id="修复">修复<a class="anchor-link" href="#%E4%BF%AE%E5%A4%8D">#</a></h3>
+<h3 id="修复-1">修复<a class="anchor-link" href="#%E4%BF%AE%E5%A4%8D-1">#</a></h3>
 <ul>
 <li>单个窗格崩溃不再带崩整个窗口。</li>
 <li>git 页工具栏保持一行，哈希列宽度固定，切换仓库不再显示上一个仓库的钩子。</li>
@@ -128,7 +158,7 @@
 <li>比较视图的并排选择归属到它的提交标签，重开后仍然生效。</li>
 <li>比较视图去掉只读提示，统一视图的两条排水槽可以分辨。</li>
 </ul>
-<h3 id="内部">内部<a class="anchor-link" href="#%E5%86%85%E9%83%A8">#</a></h3>
+<h3 id="内部-1">内部<a class="anchor-link" href="#%E5%86%85%E9%83%A8-1">#</a></h3>
 <ul>
 <li>版本号提升到 0.0.5</li>
 <li>TypeScript/JavaScript 交给 Prettier 统一格式：非必要不加分号、单引号、无尾逗号</li>
@@ -138,7 +168,7 @@
 <hr>
 <h2 id="v004-2026-11-20">v0.0.4 — 2026-11-20<a class="anchor-link" href="#v004-2026-11-20">#</a></h2>
 <p>第四个版本：压缩包可以直接在资源管理器里打开，Office 文档有了自己的查看器，文件树支持拖动与剪切粘贴移动，PDF 页面可以选中复制。</p>
-<h3 id="新特性-1">新特性<a class="anchor-link" href="#%E6%96%B0%E7%89%B9%E6%80%A7-1">#</a></h3>
+<h3 id="新特性-2">新特性<a class="anchor-link" href="#%E6%96%B0%E7%89%B9%E6%80%A7-2">#</a></h3>
 <ul>
 <li><strong>压缩包</strong> —— zip、tar、tar.gz 与 7z 不必先解压就能在资源管理器里浏览：先读清单，再安全展开到只读缓存目录，把它当成普通目录，现有查看器全部可用。包内图片直接从压缩包进入画廊；加密包按「本次会话 → 按文件名匹配的规则 → 默认口令 → 询问」依次取口令，中文口令按 UTF-8、GBK 各试一次。缓存可在退出时删除或保留若干天，「关闭并清理」立即删除。</li>
 <li><strong>Office 文档</strong> —— Word、表格与幻灯片在应用内打开，不再交给系统程序。Word 预览按文档自带的分页标记与实测页高分页，缩放、适应宽度、隐藏页间空白、纸张颜色与页号都收在角落的浮动按钮里。</li>
@@ -149,7 +179,7 @@
 <li><strong>AI</strong> —— 根据已暂存的改动撰写提交信息；密钥加密保存在设置里，并从端点获取模型列表；可保存多个端点并选定其一。</li>
 <li><strong>其它</strong> —— 标题栏整条可拖动；可选择编辑器语言；标签名被截断时悬浮显示全名；选择列表使用应用自己的主题。</li>
 </ul>
-<h3 id="修复-1">修复<a class="anchor-link" href="#%E4%BF%AE%E5%A4%8D-1">#</a></h3>
+<h3 id="修复-2">修复<a class="anchor-link" href="#%E4%BF%AE%E5%A4%8D-2">#</a></h3>
 <ul>
 <li>新建、重命名或粘贴时保留名称原本的大小写。</li>
 <li>打开文件面板不再越出窗口，前后箭头在列表首尾循环。</li>
@@ -157,7 +187,7 @@
 <li>比较占用窗格时 PDF 阅读器让位。</li>
 <li>HTML 预览在滚轮滚动时不再自己滚动。</li>
 </ul>
-<h3 id="内部-1">内部<a class="anchor-link" href="#%E5%86%85%E9%83%A8-1">#</a></h3>
+<h3 id="内部-2">内部<a class="anchor-link" href="#%E5%86%85%E9%83%A8-2">#</a></h3>
 <ul>
 <li>版本号提升到 0.0.4</li>
 <li>文件树名称改为批量读取与写入，git 的历史遍历放到阻塞线程池</li>
@@ -165,7 +195,7 @@
 <hr>
 <h2 id="v003-2026-11-07">v0.0.3 — 2026-11-07<a class="anchor-link" href="#v003-2026-11-07">#</a></h2>
 <p>第三个版本：PDF 有了自己的阅读器，标签菜单里多出文件设置的浮层，文件可以从 Windows 粘贴或拖进资源管理器。</p>
-<h3 id="新特性-2">新特性<a class="anchor-link" href="#%E6%96%B0%E7%89%B9%E6%80%A7-2">#</a></h3>
+<h3 id="新特性-3">新特性<a class="anchor-link" href="#%E6%96%B0%E7%89%B9%E6%80%A7-3">#</a></h3>
 <ul>
 <li><strong>PDF 阅读器</strong> —— PDF 在自己的标签里由阅读器绘制：按字节范围读取、按需绘制页面，视图自动滚屏，并记住页码，重新打开时接着上次的位置。状态栏把文件标为 PDF、显示页并可跳转，书签按层级树展开、可全部展开或折叠，阅读器的工具收在角落的标签后面。</li>
 <li><strong>Markdown 大纲</strong> —— 目录列收进角落标签，可设为默认打开。</li>
@@ -176,7 +206,7 @@
 <li><strong>设置</strong> —— 「常规」页按卡片重新分组；状态栏可隐藏；语言与主题默认跟随系统。</li>
 <li><strong>更新</strong> —— 启动后以及每六小时检查一次新版本，更新程序读取全部已发布版本。</li>
 </ul>
-<h3 id="修复-2">修复<a class="anchor-link" href="#%E4%BF%AE%E5%A4%8D-2">#</a></h3>
+<h3 id="修复-3">修复<a class="anchor-link" href="#%E4%BF%AE%E5%A4%8D-3">#</a></h3>
 <ul>
 <li>悬浮提示完整显示路径、不再截断，并保证留在窗口内；源码面板的提示只给出所在目录，不再重复文件名。</li>
 <li>提示气泡避开指针，也避开它描述的那一行文字。</li>
@@ -188,7 +218,7 @@
 <li>翻转页面时图片保持自身颜色。</li>
 <li>保存更可靠，git 凭据不再写进配置文件。</li>
 </ul>
-<h3 id="内部-2">内部<a class="anchor-link" href="#%E5%86%85%E9%83%A8-2">#</a></h3>
+<h3 id="内部-3">内部<a class="anchor-link" href="#%E5%86%85%E9%83%A8-3">#</a></h3>
 <ul>
 <li>版本号提升到 0.0.3</li>
 <li>发布构建开始前会清理 <code>target/</code> 与 <code>dist/</code></li>
@@ -196,7 +226,7 @@
 <hr>
 <h2 id="v002-2026-10-31">v0.0.2 — 2026-10-31<a class="anchor-link" href="#v002-2026-10-31">#</a></h2>
 <p>第二个版本：源码管理到来，对比学会折叠与换行，Markdown 可以导出，编辑器与预览也各自有了右键菜单。</p>
-<h3 id="新特性-3">新特性<a class="anchor-link" href="#%E6%96%B0%E7%89%B9%E6%80%A7-3">#</a></h3>
+<h3 id="新特性-4">新特性<a class="anchor-link" href="#%E6%96%B0%E7%89%B9%E6%80%A7-4">#</a></h3>
 <ul>
 <li><strong>源码管理</strong> —— 侧栏新增第四个视图，操作分组目录背后的真实 git 仓库：暂存与未暂存改动、diff、暂存 / 取消暂存 / 丢弃、提交与 amend、带提交图的历史、分支，以及 HTTPS / SSH 上的 fetch / pull / push，带进度、取消与主机指纹校验。合并冲突在三栏编辑器里逐块解决，一个目录下也可以有多个仓库。</li>
 <li><strong>本机 Git 状态</strong> —— 通过 <code>.git/info/exclude</code> 本地忽略未跟踪路径，或对已跟踪文件设置「假设未修改」；都能在「本地 Git 设置」里撤销。</li>
@@ -208,7 +238,7 @@
 <li><strong>资源管理器</strong> —— 支持批量重命名，每个标签分组各有自己的目录，名称按自然顺序排序，目录里的图片可在图库标签页里浏览；源码管理面板可把资源管理器切到某个仓库的目录，编辑器读不了的文件可用默认应用打开。</li>
 <li><strong>其它</strong> —— 透明图片可选择衬底颜色；最近文件可清空或批量移除；HEAD 或远程引用变化时历史会自动刷新。</li>
 </ul>
-<h3 id="修复-3">修复<a class="anchor-link" href="#%E4%BF%AE%E5%A4%8D-3">#</a></h3>
+<h3 id="修复-4">修复<a class="anchor-link" href="#%E4%BF%AE%E5%A4%8D-4">#</a></h3>
 <ul>
 <li>打印出的 PDF 以文档名命名，不再是应用名。</li>
 <li>鼠标悬停时提示会先等一会儿再关闭。</li>
@@ -228,7 +258,7 @@
 <li>资源路径在作用域检查前按大小写不敏感匹配。</li>
 <li>Markdown 大纲与预览保持同步；大纲出现时预览不再换位。</li>
 </ul>
-<h3 id="内部-3">内部<a class="anchor-link" href="#%E5%86%85%E9%83%A8-3">#</a></h3>
+<h3 id="内部-4">内部<a class="anchor-link" href="#%E5%86%85%E9%83%A8-4">#</a></h3>
 <ul>
 <li>版本号提升到 0.0.2</li>
 <li>git 提交包装函数保留在 <code>cfg(test)</code> 之后；合并测试调用由 rustfmt 折叠</li>
@@ -270,7 +300,7 @@
   <aside class="docs-toc" aria-label="本页目录">
     <div class="toc-inner">
       <p class="toc-title">本页目录</p>
-      <ul class="toc-list"><li class="toc-h2"><a href="#v005-2026-12-05">v0.0.5 — 2026-12-05</a></li><li class="toc-h3"><a href="#%E6%96%B0%E7%89%B9%E6%80%A7">新特性</a></li><li class="toc-h3"><a href="#%E4%BF%AE%E5%A4%8D">修复</a></li><li class="toc-h3"><a href="#%E5%86%85%E9%83%A8">内部</a></li><li class="toc-h2"><a href="#v004-2026-11-20">v0.0.4 — 2026-11-20</a></li><li class="toc-h3"><a href="#%E6%96%B0%E7%89%B9%E6%80%A7-1">新特性</a></li><li class="toc-h3"><a href="#%E4%BF%AE%E5%A4%8D-1">修复</a></li><li class="toc-h3"><a href="#%E5%86%85%E9%83%A8-1">内部</a></li><li class="toc-h2"><a href="#v003-2026-11-07">v0.0.3 — 2026-11-07</a></li><li class="toc-h3"><a href="#%E6%96%B0%E7%89%B9%E6%80%A7-2">新特性</a></li><li class="toc-h3"><a href="#%E4%BF%AE%E5%A4%8D-2">修复</a></li><li class="toc-h3"><a href="#%E5%86%85%E9%83%A8-2">内部</a></li><li class="toc-h2"><a href="#v002-2026-10-31">v0.0.2 — 2026-10-31</a></li><li class="toc-h3"><a href="#%E6%96%B0%E7%89%B9%E6%80%A7-3">新特性</a></li><li class="toc-h3"><a href="#%E4%BF%AE%E5%A4%8D-3">修复</a></li><li class="toc-h3"><a href="#%E5%86%85%E9%83%A8-3">内部</a></li><li class="toc-h2"><a href="#v001-2026-10-21">v0.0.1 — 2026-10-21</a></li><li class="toc-h3"><a href="#%E8%BF%99%E6%98%AF%E4%BB%80%E4%B9%88">这是什么</a></li><li class="toc-h3"><a href="#%E8%83%BD%E5%81%9A%E4%BB%80%E4%B9%88">能做什么</a></li></ul>
+      <ul class="toc-list"><li class="toc-h2"><a href="#v006-2026-12-19">v0.0.6 — 2026-12-19</a></li><li class="toc-h3"><a href="#%E6%96%B0%E7%89%B9%E6%80%A7">新特性</a></li><li class="toc-h3"><a href="#%E4%BF%AE%E5%A4%8D">修复</a></li><li class="toc-h3"><a href="#%E5%86%85%E9%83%A8">内部</a></li><li class="toc-h2"><a href="#v005-2026-12-05">v0.0.5 — 2026-12-05</a></li><li class="toc-h3"><a href="#%E6%96%B0%E7%89%B9%E6%80%A7-1">新特性</a></li><li class="toc-h3"><a href="#%E4%BF%AE%E5%A4%8D-1">修复</a></li><li class="toc-h3"><a href="#%E5%86%85%E9%83%A8-1">内部</a></li><li class="toc-h2"><a href="#v004-2026-11-20">v0.0.4 — 2026-11-20</a></li><li class="toc-h3"><a href="#%E6%96%B0%E7%89%B9%E6%80%A7-2">新特性</a></li><li class="toc-h3"><a href="#%E4%BF%AE%E5%A4%8D-2">修复</a></li><li class="toc-h3"><a href="#%E5%86%85%E9%83%A8-2">内部</a></li><li class="toc-h2"><a href="#v003-2026-11-07">v0.0.3 — 2026-11-07</a></li><li class="toc-h3"><a href="#%E6%96%B0%E7%89%B9%E6%80%A7-3">新特性</a></li><li class="toc-h3"><a href="#%E4%BF%AE%E5%A4%8D-3">修复</a></li><li class="toc-h3"><a href="#%E5%86%85%E9%83%A8-3">内部</a></li><li class="toc-h2"><a href="#v002-2026-10-31">v0.0.2 — 2026-10-31</a></li><li class="toc-h3"><a href="#%E6%96%B0%E7%89%B9%E6%80%A7-4">新特性</a></li><li class="toc-h3"><a href="#%E4%BF%AE%E5%A4%8D-4">修复</a></li><li class="toc-h3"><a href="#%E5%86%85%E9%83%A8-4">内部</a></li><li class="toc-h2"><a href="#v001-2026-10-21">v0.0.1 — 2026-10-21</a></li><li class="toc-h3"><a href="#%E8%BF%99%E6%98%AF%E4%BB%80%E4%B9%88">这是什么</a></li><li class="toc-h3"><a href="#%E8%83%BD%E5%81%9A%E4%BB%80%E4%B9%88">能做什么</a></li></ul>
       <a class="toc-top" href="#main">回到顶部</a>
     </div>
   </aside>

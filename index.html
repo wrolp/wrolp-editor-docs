@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>WROLP Editor — a small local text editor for Windows</title>
-<meta name="description" content="A local Windows text editor built on Tauri v2, React and Monaco. Tabs and groups, draft recovery, unsaved-line colouring, Markdown preview, a PDF reader, a picture gallery, AI chat and inline completion, sticky notes, version history, built-in Git source control and AES-256-GCM encryption. MIT licensed.">
+<meta name="description" content="A local Windows text editor built on Tauri v2, React and Monaco. Tabs and groups, draft recovery, unsaved-line colouring, Markdown formulas and native Word equation export, a PDF reader, a picture gallery, AI chat and inline completion, sticky notes, version history, built-in Git source control and AES-256-GCM encryption. MIT licensed.">
 <meta name="color-scheme" content="dark light">
 <meta name="theme-color" content="#0d0e13">
 <link rel="icon" href="assets/icons/favicon.ico" sizes="any">
@@ -77,19 +77,19 @@
 <section class="hero">
   <div class="shell">
     <div class="hero-copy">
-      <p class="eyebrow"><span class="pulse" aria-hidden="true"></span>v0.0.5 · released 2026-12-05</p>
+      <p class="eyebrow"><span class="pulse" aria-hidden="true"></span>v0.0.6 · released 2026-12-19</p>
       <h1 class="hero-title">WROLP Editor</h1>
       <p class="hero-tagline">A small local text editor for Windows</p>
-      <p class="hero-lead">Tauri v2 + React + TypeScript, with Monaco Editor in the editing surface. Tabs, draft recovery, Markdown preview, PDF reading, AI chat and inline completion, sticky notes, built-in Git source control and AES-256-GCM encryption.</p>
+      <p class="hero-lead">Tauri v2 + React + TypeScript, with Monaco Editor in the editing surface. Tabs, draft recovery, Markdown preview with LaTeX formulas, a Word contents column, PDF reading, AI chat and inline completion, sticky notes, built-in Git source control and AES-256-GCM encryption.</p>
       <div class="hero-actions">
-        <a class="btn btn-primary btn-lg" href="https://github.com/wrolp/wrolp-editor/releases/download/v0.0.5/WROLP.Editor_0.0.5_x64-setup.exe" rel="noopener noreferrer" target="_blank">
+        <a class="btn btn-primary btn-lg" href="https://github.com/wrolp/wrolp-editor/releases/download/v0.0.6/WROLP.Editor_0.0.6_x64-setup.exe" rel="noopener noreferrer" target="_blank">
           <svg class="icon" aria-hidden="true"><use href="#i-download"/></svg>Download for Windows
         </a>
         <a class="btn btn-ghost btn-lg" href="docs/index.html">
           <svg class="icon" aria-hidden="true"><use href="#i-book"/></svg>Read the docs
         </a>
       </div>
-      <p class="hero-meta">Windows 10/11 · x64 · 11.8 MB · requires the WebView2 runtime · <a href="https://github.com/wrolp/wrolp-editor/releases" rel="noopener noreferrer" target="_blank">All releases</a></p>
+      <p class="hero-meta">Windows 10/11 · x64 · 12.7 MB · requires the WebView2 runtime · <a href="https://github.com/wrolp/wrolp-editor/releases" rel="noopener noreferrer" target="_blank">All releases</a></p>
     </div>
 
     <figure class="hero-figure">
@@ -113,17 +113,17 @@
     <div class="feature-grid"><article class="feature-card">
       <span class="feature-icon"><svg class="icon" aria-hidden="true"><use href="#i-sparkle"/></svg></span>
       <h3>AI chat and inline completion</h3>
-      <p>A chat dock on the right keeps several sessions, can carry a selection or the whole file with a question, and asks approval for every file read or edit. Inline completion is switched on per file from the status bar, can use an endpoint of its own, and finishes either the line or the whole construct. Select text, right-click, and explain, polish, expand, shorten, translate or comment: an explanation streams into a panel over the text, while a rewrite is previewed and only written on Enter.</p>
+      <p>A chat dock on the right keeps several sessions, can carry a selection or the whole file with a question, and asks approval for every file read or edit; LaTeX formulas in answers render with KaTeX. Inline completion is switched on per file from the status bar, can use an endpoint of its own, and finishes either the line or the whole construct. Select text, right-click, and explain, polish, expand, shorten, translate or comment: an explanation streams into a panel over the text, while a rewrite is previewed and only written on Enter.</p>
       <a class="feature-link" href="docs/ai.html" aria-label="Docs — AI chat and inline completion">Docs<svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg></a>
     </article><article class="feature-card">
       <span class="feature-icon"><svg class="icon" aria-hidden="true"><use href="#i-note"/></svg></span>
       <h3>Notes and sticky boards</h3>
-      <p>The sidebar manages ordinary Markdown files in one folder: pin, tags and a due date in the front matter drive the order and the colour, and opening one is opening a normal tab. One note or several can open in a frameless, always-on-top board window, with paper colours taken per note, a fade while the pointer is away, and a capsule to fold the board into.</p>
+      <p>The sidebar manages ordinary Markdown files in one folder: pin, tags and a due date in the front matter drive the order and the colour, and opening one is opening a normal tab. One note or several can open in a frameless, always-on-top board window, with paper colours taken per note, a fade while the pointer is away, and a capsule to fold the board into; at the right edge of the screen the hover preview grows leftward without moving the capsule.</p>
       <a class="feature-link" href="docs/notes.html" aria-label="Docs — Notes and sticky boards">Docs<svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg></a>
     </article><article class="feature-card">
       <span class="feature-icon"><svg class="icon" aria-hidden="true"><use href="#i-branch"/></svg></span>
       <h3>Built-in Git source control</h3>
-      <p>A fourth sidebar view drives the real repositories behind the group folder: staged and unstaged changes, per-file diffs, commits and history, branches, a three-way merge editor, and a full-width Git page for filtering history, creating and switching branches, tagging, resetting and inspecting hooks; fetch / pull / push run over HTTPS or SSH with progress and cancel.</p>
+      <p>A fourth sidebar view drives the real repositories behind the group folder: staged and unstaged changes, per-file diffs, commits and history, branches, a three-way merge editor, and a full-width Git page for filtering history, selecting several commits to export as one patch or copy their full hashes, opening a commit&#39;s files as read-only snapshots, creating and switching branches, tagging, resetting and inspecting hooks; fetch / pull / push run over HTTPS or SSH with progress and cancel.</p>
       <a class="feature-link" href="docs/git.html" aria-label="Docs — Built-in Git source control">Docs<svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg></a>
     </article><article class="feature-card">
       <span class="feature-icon"><svg class="icon" aria-hidden="true"><use href="#i-lock"/></svg></span>
@@ -138,12 +138,12 @@
     </article><article class="feature-card">
       <span class="feature-icon"><svg class="icon" aria-hidden="true"><use href="#i-markdown"/></svg></span>
       <h3>Markdown preview</h3>
-      <p>Renders beside the source with GitHub-style syntax, an outline and Monaco-coloured code blocks, plus 18 fenced languages Monaco does not ship — fish, makefile, cmake, diff, http, TeX, Zig, Nim, Crystal, Elm, CSV, log and more; mermaid / plantuml / graphviz fences become SVG, and Graphviz drawings take a light or dark palette. HTML written by the document is rendered after a whitelist clean-up — scripts and event handlers never pass.</p>
+      <p>Renders beside the source with GitHub-style syntax, an outline and Monaco-coloured code blocks, plus 18 fenced languages Monaco does not ship — fish, makefile, cmake, diff, http, TeX, Zig, Nim, Crystal, Elm, CSV, log and more. LaTeX formulas in `$...$`, `$$...$$`, `\(...\)` and `\[...\]` render with KaTeX, including in print and PDF export; Word export turns them into native equations. mermaid / plantuml / graphviz and svg fences become pictures, and Graphviz drawings take a light or dark palette. HTML written by the document is rendered after a whitelist clean-up — scripts and event handlers never pass.</p>
       <a class="feature-link" href="docs/index.html" aria-label="Docs — Markdown preview">Docs<svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg></a>
     </article><article class="feature-card">
       <span class="feature-icon"><svg class="icon" aria-hidden="true"><use href="#i-pdf"/></svg></span>
       <h3>PDF reader</h3>
-      <p>Drawn by pdf.js as one continuous scroll, from 25 to 400 %. White, cream, eye-care green, inverted night paper or a colour of your own; a page&#39;s background and watermark can be dropped with one switch; hierarchical bookmarks fold branch by branch, auto-scroll runs at a set speed, and the last page read is remembered per file. pdf.js fonts, cmaps and wasm are served locally, so CJK pages render their text.</p>
+      <p>Drawn by pdf.js as one continuous scroll, from 25 to 400 %. White, cream, eye-care green, inverted night paper or a colour of your own; a page&#39;s background and watermark can be dropped with one switch; hierarchical bookmarks fold branch by branch, auto-scroll runs at a set speed, and the page and position in it are remembered per file. The status bar&#39;s page box is shared with the stacked gallery to jump to a picture, and looping makes the stack wrap seamlessly. pdf.js fonts, cmaps and wasm are served locally, so CJK pages render their text.</p>
       <a class="feature-link" href="docs/preview.html" aria-label="Docs — PDF reader">Docs<svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg></a>
     </article><article class="feature-card">
       <span class="feature-icon"><svg class="icon" aria-hidden="true"><use href="#i-save"/></svg></span>
@@ -158,13 +158,13 @@
     </article><article class="feature-card">
       <span class="feature-icon"><svg class="icon" aria-hidden="true"><use href="#i-book"/></svg></span>
       <h3>Office documents</h3>
-      <p>Word, spreadsheet and slide files open in the app instead of the default program. The Word preview pages by the breaks the document saved and by measured page height, and offers zoom, fit width, hidden page gaps, a paper colour and a page number on a floating button in the corner. A sheet can switch to its records view, where every title row becomes a draggable label column and dates print in a readable format.</p>
+      <p>Word, spreadsheet and slide files open in the app instead of the default program. The Word preview follows the document&#39;s saved page breaks, line spacing, tables and paper size, with heading numbers taken from Word&#39;s own numbering; it offers zoom, fit width, hidden page gaps, a paper colour, a page number on a floating button in the corner, and a contents column that can open from either side — indented by level, clickable to jump, folded to two levels by default. The page and position within it are remembered. A sheet can switch to its records view, where every title row becomes a draggable label column and dates print in a readable format.</p>
       <a class="feature-link" href="docs/office.html" aria-label="Docs — Office documents">Docs<svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg></a>
     </article></div>
 
     <div class="more-block">
       <h3 class="more-title">Also in the box</h3>
-      <ul class="more-list"><li><a href="docs/ai.html">AI selection actions: explain, polish, expand, shorten, translate, comment</a></li><li><a href="docs/ai.html">Inline completion: on per file, and able to use an endpoint of its own</a></li><li><a href="docs/notes.html">Sticky boards: frameless, always on top, foldable into a capsule</a></li><li><a href="docs/git.html">Git page: filtered history, branches and tags, reset, hooks</a></li><li><a href="docs/files.html">Hex view: a file&#39;s bytes read on demand</a></li><li><a href="docs/office.html">Sheet records view: title rows become draggable label columns</a></li><li><a href="docs/preview.html">PDF background and watermark removal</a></li><li><a href="docs/files.html">Screenshot paste: beside a Markdown file, or as a PNG in the Explorer</a></li><li><a href="docs/editor.html">Tab groups: tabs, cursor positions and the directory tree switch together</a></li><li><a href="docs/preview.html">Picture gallery: a whole folder in natural order, four ways to view it</a></li><li><a href="docs/preview.html">Stacked view: pictures scroll as one column, at a speed set as a number</a></li><li><a href="docs/archives.html">Archive cache: removed on exit, or kept for a set number of days</a></li><li><a href="docs/files.html">Batch rename: pattern tokens or a regular expression, previewed line by line</a></li><li><a href="docs/files.html">Configuration backups: snapshots on open and close, restore any one of them</a></li><li><a href="docs/index.html">Single instance and Windows context-menu integration</a></li><li><a href="docs/editor.html">English and 简体中文, following the system by default</a></li><li><a href="docs/development.html">Signed auto-update that prompts and never installs on its own</a></li><li><a href="docs/editor.html">Window size, position and maximised state restored</a></li></ul>
+      <ul class="more-list"><li><a href="docs/ai.html">AI selection actions: explain, polish, expand, shorten, translate, comment</a></li><li><a href="docs/ai.html">Inline completion: on per file, and able to use an endpoint of its own</a></li><li><a href="docs/notes.html">Sticky boards: frameless, always on top, foldable into a capsule</a></li><li><a href="docs/git.html">Git page: filtered history, multi-commit patches, branches and tags, reset, hooks</a></li><li><a href="docs/files.html">Hex view: a file&#39;s bytes read on demand</a></li><li><a href="docs/office.html">Sheet records view: title rows become draggable label columns</a></li><li><a href="docs/preview.html">PDF background and watermark removal</a></li><li><a href="docs/files.html">Screenshot paste: beside a Markdown file, or as a PNG in the Explorer</a></li><li><a href="docs/editor.html">Tab groups: tabs, cursor positions and the directory tree switch together</a></li><li><a href="docs/preview.html">Picture gallery: a whole folder in natural order, four ways to view it</a></li><li><a href="docs/preview.html">Stacked view: configurable labels, seamless looping scroll and page-box jumps</a></li><li><a href="docs/archives.html">Archive cache: removed on exit, or kept for a set number of days</a></li><li><a href="docs/files.html">Batch rename: pattern tokens or a regular expression, previewed line by line</a></li><li><a href="docs/files.html">Configuration backups: snapshots on open and close, restore any one of them</a></li><li><a href="docs/index.html">Single instance and Windows context-menu integration</a></li><li><a href="docs/editor.html">English and 简体中文, following the system by default</a></li><li><a href="docs/development.html">Signed auto-update that prompts and never installs on its own</a></li><li><a href="docs/editor.html">Window size, position and maximised state restored</a></li></ul>
     </div>
   </div>
 </section>
@@ -209,10 +209,10 @@
     <ol class="step-grid"><li class="step"><span class="step-n">1</span><h3>Get the installer</h3><p>Take the latest x64 setup.exe from GitHub Releases.</p></li><li class="step"><span class="step-n">2</span><h3>Run it</h3><p>Needs Windows 10/11 and the WebView2 runtime, already built into recent Windows.</p></li><li class="step"><span class="step-n">3</span><h3>Open a file</h3><p>Context-menu integration is a setting; a second launch hands its paths to the running window.</p></li></ol>
     <div class="download-bar">
       <div class="download-bar-copy">
-        <a class="btn btn-primary btn-lg" href="https://github.com/wrolp/wrolp-editor/releases/download/v0.0.5/WROLP.Editor_0.0.5_x64-setup.exe" rel="noopener noreferrer" target="_blank">
-          <svg class="icon" aria-hidden="true"><use href="#i-download"/></svg>Download v0.0.5
+        <a class="btn btn-primary btn-lg" href="https://github.com/wrolp/wrolp-editor/releases/download/v0.0.6/WROLP.Editor_0.0.6_x64-setup.exe" rel="noopener noreferrer" target="_blank">
+          <svg class="icon" aria-hidden="true"><use href="#i-download"/></svg>Download v0.0.6
         </a>
-        <p class="download-size">x64 · 11.8 MB</p>
+        <p class="download-size">x64 · 12.7 MB</p>
       </div>
       <div class="download-links">
         <a href="docs/changelog.html">Release notes<svg class="icon icon-inline" aria-hidden="true"><use href="#i-arrow"/></svg></a>

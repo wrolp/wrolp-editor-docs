@@ -16,6 +16,8 @@ wrolp/
     │                         versioningEnabled、versioningShowLimit、versioningMaxFileSize、autoSaveVersions、
     │                         askNoteOnSave、backupDir、backupRetain、encryptIdleMinutes、
     │                         typescriptChecks、dotTheme、ocrAuto、
+    │                         mathRenderingDefault、mathFiles、wordTocSide、
+    │                         galleryStackLoop、galleryStackLabel、galleryStackLabelPlace、
     │                         aiEnabled、aiOpen、aiFilesEnabled、aiWidth、aiEndpoints、aiActive、
     │                         aiCompletionEndpoint、aiCompletionLength、aiTimeoutMs、aiContextScope、
     │                         notesDir、stickyIdleOpacity、stickyTextOpaque、stickyFadeDelay、stickyColors
@@ -42,7 +44,9 @@ wrolp/
 
 `aiEndpoints` 里每个端点的 `key` 也不是明文，而是 Windows DPAPI 密文：只有当前 Windows 账户能解回，所以设置页
 可以重新显示它。配置备份会连这份密文一起复制，但换一台机器或换一个账户都解不开。便签目录由 `notesDir` 指定，
-空字符串表示默认的 `wrolp/notes`；换目录只改指针，不搬文件。
+空字符串表示默认的 `wrolp/notes`；换目录只改指针，不搬文件。`mathRenderingDefault` 是公式渲染的全局默认（默认开启），
+`mathFiles` 按绝对路径记下从预览右键菜单改过的文件，没有条目就跟随全局；Word 目录列所在的边由 `wordTocSide` 记，
+堆叠画廊的循环与标签显示、位置分别记在 `galleryStackLoop`、`galleryStackLabel` 与 `galleryStackLabelPlace`。
 
 ## Tauri 命令
 
@@ -64,7 +68,7 @@ wrolp/
 `remember_password`、`forget_password`、`recall_password`、`remembered_password_count`、
 `clear_remembered_passwords`），Git（`git_status`、`git_repo_info`、`git_repo_summary`、`git_init`、
 `git_scan_repos`、`git_diff`、`git_stage`、`git_unstage`、`git_discard`、`git_commit`、`git_log`、
-`git_log_page`、`git_commit_files`、`git_commit_stats`、`git_head_commit`、`git_branches`、
+`git_log_page`、`git_commit_files`、`git_commit_stats`、`git_head_commit`、`git_file_at`、`git_commit_patch`、`git_branches`、
 `git_create_branch`、`git_switch_branch`、`git_delete_branch`、`git_hooks`、`git_reset`、
 `git_checkout_commit`、`git_create_tag`、`git_delete_tag`、`git_remotes`、`git_remote_save`、
 `git_remote_remove`、`git_fetch`、`git_pull`、`git_push`、`git_cancel`、`git_conflict_sides`、

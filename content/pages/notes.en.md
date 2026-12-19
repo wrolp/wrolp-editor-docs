@@ -1,6 +1,6 @@
 ## One folder of ordinary Markdown
 
-A note is not a new kind of document: it is an ordinary `.md` file in one folder. The sidebar's *Notes* view reads the top level of that folder only and lists each note's title, pin, tags, due date and modified time. Opening one opens a normal file tab, so editing, saving, drafts, version history and encryption all behave as they do everywhere else.
+A note is not a new kind of document: it is an ordinary `.md` file in one folder. The sidebar's *Notes* view reads the top level of that folder only and lists each note's title, pin, tags, due date and modified time. Opening one opens a normal file tab, so editing, saving, drafts, version history and encryption all behave as they do everywhere else. LaTeX formulas in the body render with KaTeX like any other Markdown document, with a per-file switch that works in a sticky board too.
 
 The folder is `wrolp/notes` under the application data directory by default, and Settings → Notes can point it somewhere else — a sync drive included. Changing the folder only changes the pointer; nothing is moved, and the old folder keeps its notes until you copy them yourself. The folder row at the bottom of the view opens the current folder and can switch it as well.
 
@@ -34,7 +34,7 @@ The row menu pins, marks done, edits, reveals in the Explorer, copies the path o
 
 *Open in sticky board* on a note's row opens that note in a board of its own; *Open several in a sticky board…* opens a picker for a set. A board is a separate OS window: frameless, transparent, always on top by default, narrow for one note and arranged in two or three columns for two or three. Drag the window by its paper, resize it from the edges and corners, and use the pin in its titlebar to change whether it stays on top.
 
-- **Folded into a capsule.** A whole board can be collapsed into one capsule that takes almost no room on the desktop; hovering it brings up a preview of its contents, and clicking it expands the board again.
+- **Folded into a capsule.** A whole board can be collapsed into one capsule that takes almost no room on the desktop; hovering it brings up a preview of its contents, and clicking it expands the board again. At the right edge of the screen the preview grows leftward while the capsule stays put, so it never runs off the display.
 - **Editing in place.** Clicking a note's text turns it into an editor, and clicking elsewhere or pressing `Esc` writes it back; unchanged text is not written. If the file was changed elsewhere in the meantime, the save is refused rather than overwriting the other edit. A clean tab showing the same file in the main window follows along.
 - **Fading.** Settings → Notes sets the *idle opacity* and the *fade delay*: after the pointer has been away for that many seconds the paper fades to the chosen opacity, and hovering restores 100% at once. With *Text stays opaque* on, the paper can fade until only the writing is left. Zero seconds fades at once; 100% never fades.
 - **Colours.** Each note takes one colour from the palette by its path, so the same note is the same colour on every board. The palette is edited or reset in Settings → Notes, and a board with several notes shows the group together.

@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Notes and sticky boards · WROLP Editor</title>
-<meta name="description" content="Ordinary Markdown notes in one folder — pinned, tagged and dated — plus frameless, always-on-top sticky boards of their own.">
+<meta name="description" content="Ordinary Markdown notes in one folder — pinned, tagged and dated — plus frameless, always-on-top sticky boards that fold into a capsule.">
 <meta name="color-scheme" content="dark light">
 <meta name="theme-color" content="#0d0e13">
 <link rel="icon" href="../assets/icons/favicon.ico" sizes="any">
@@ -104,11 +104,11 @@
     <article class="doc-article">
       <header class="doc-header">
         <h1>Notes and sticky boards</h1>
-        <p class="doc-description">Ordinary Markdown notes in one folder — pinned, tagged and dated — plus frameless, always-on-top sticky boards of their own.</p>
+        <p class="doc-description">Ordinary Markdown notes in one folder — pinned, tagged and dated — plus frameless, always-on-top sticky boards that fold into a capsule.</p>
       </header>
       
       <div class="prose"><h2 id="one-folder-of-ordinary-markdown">One folder of ordinary Markdown<a class="anchor-link" href="#one-folder-of-ordinary-markdown">#</a></h2>
-<p>A note is not a new kind of document: it is an ordinary <code>.md</code> file in one folder. The sidebar&#39;s <em>Notes</em> view reads the top level of that folder only and lists each note&#39;s title, pin, tags, due date and modified time. Opening one opens a normal file tab, so editing, saving, drafts, version history and encryption all behave as they do everywhere else.</p>
+<p>A note is not a new kind of document: it is an ordinary <code>.md</code> file in one folder. The sidebar&#39;s <em>Notes</em> view reads the top level of that folder only and lists each note&#39;s title, pin, tags, due date and modified time. Opening one opens a normal file tab, so editing, saving, drafts, version history and encryption all behave as they do everywhere else. LaTeX formulas in the body render with KaTeX like any other Markdown document, with a per-file switch that works in a sticky board too.</p>
 <p>The folder is <code>wrolp/notes</code> under the application data directory by default, and Settings → Notes can point it somewhere else — a sync drive included. Changing the folder only changes the pointer; nothing is moved, and the old folder keeps its notes until you copy them yourself. The folder row at the bottom of the view opens the current folder and can switch it as well.</p>
 <p><strong>Creating one.</strong> Type a title at the top of the view and press <code>Enter</code>. The file name is made from the title plus a timestamp (<code>&lt;title&gt;-&lt;yyyyMMdd-HHmmss&gt;.md</code>), the body starts as <code># &lt;title&gt;</code>, and everything after that is ordinary editing. A title is required. The view also offers <em>Save N scratch tabs as notes</em>: every untitled tab with text is saved into the notes folder under its first line (with any <code>#</code> removed), then closed; a tab with no first-level heading gets one added.</p>
 <p><strong>Where the title comes from.</strong> Only the first 4 KB of the file is read: a first-level heading (<code># Title</code>) on its own line is the title in the list, and without one the file name is used. Renaming the heading therefore renames the row without any index to maintain.</p>
@@ -133,7 +133,7 @@ due: 2026-12-12
 <h2 id="sticky-boards">Sticky boards<a class="anchor-link" href="#sticky-boards">#</a></h2>
 <p><em>Open in sticky board</em> on a note&#39;s row opens that note in a board of its own; <em>Open several in a sticky board…</em> opens a picker for a set. A board is a separate OS window: frameless, transparent, always on top by default, narrow for one note and arranged in two or three columns for two or three. Drag the window by its paper, resize it from the edges and corners, and use the pin in its titlebar to change whether it stays on top.</p>
 <ul>
-<li><strong>Folded into a capsule.</strong> A whole board can be collapsed into one capsule that takes almost no room on the desktop; hovering it brings up a preview of its contents, and clicking it expands the board again.</li>
+<li><strong>Folded into a capsule.</strong> A whole board can be collapsed into one capsule that takes almost no room on the desktop; hovering it brings up a preview of its contents, and clicking it expands the board again. At the right edge of the screen the preview grows leftward while the capsule stays put, so it never runs off the display.</li>
 <li><strong>Editing in place.</strong> Clicking a note&#39;s text turns it into an editor, and clicking elsewhere or pressing <code>Esc</code> writes it back; unchanged text is not written. If the file was changed elsewhere in the meantime, the save is refused rather than overwriting the other edit. A clean tab showing the same file in the main window follows along.</li>
 <li><strong>Fading.</strong> Settings → Notes sets the <em>idle opacity</em> and the <em>fade delay</em>: after the pointer has been away for that many seconds the paper fades to the chosen opacity, and hovering restores 100% at once. With <em>Text stays opaque</em> on, the paper can fade until only the writing is left. Zero seconds fades at once; 100% never fades.</li>
 <li><strong>Colours.</strong> Each note takes one colour from the palette by its path, so the same note is the same colour on every board. The palette is edited or reset in Settings → Notes, and a board with several notes shows the group together.</li>

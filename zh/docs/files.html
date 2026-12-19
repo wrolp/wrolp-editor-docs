@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>文件操作 · WROLP Editor</title>
-<meta name="description" content="批量重命名、配置备份快照与只读并排对比。">
+<meta name="description" content="批量重命名、配置备份快照、只读并排对比，以及把比较任一侧打开为独立标签。">
 <meta name="color-scheme" content="dark light">
 <meta name="theme-color" content="#0d0e13">
 <link rel="icon" href="../../assets/icons/favicon.ico" sizes="any">
@@ -104,7 +104,7 @@
     <article class="doc-article">
       <header class="doc-header">
         <h1>文件操作</h1>
-        <p class="doc-description">批量重命名、配置备份快照与只读并排对比。</p>
+        <p class="doc-description">批量重命名、配置备份快照、只读并排对比，以及把比较任一侧打开为独立标签。</p>
       </header>
       
       <div class="prose"><h2 id="批量重命名">批量重命名<a class="anchor-link" href="#%E6%89%B9%E9%87%8F%E9%87%8D%E5%91%BD%E5%90%8D">#</a></h2>
@@ -117,7 +117,7 @@
 </ul>
 <p>序号按<strong>列表里的行</strong>计数，不按匹配到的行：正则模式下没匹配上的行也占一个号，这样只改一部分文件时编号不会乱跳。</p>
 <p>应用之前可以先排序——原顺序、名称（数字按数值比较，<code>photo-9</code> 在 <code>photo-10</code> 前）、扩展名、修改时间、手动——并在升序、降序之间切换。拖动整行，或用悬停时出现的箭头微调顺序，<code>{n}</code> 跟着屏幕上的顺序走，可以一直调到编号读起来正确为止。与批外已有条目撞名的，后端会拒绝并提示，而不是覆盖；一个文件夹和它里面的条目不能在同一批里一起改。</p>
-<p>改名后，正在显示该文件的标签会保留文本、光标和未保存的编辑。该文档的撤销栈会从头开始，因为 Monaco 没有把缓冲区换到另一个路径的接口。预览里太长而被截断的名字，鼠标悬停会显示完整名称。</p>
+<p>改名后，正在显示该文件的标签会保留文本、光标和未保存的编辑。该文档的撤销栈会从头开始，因为 Monaco 没有把缓冲区换到另一个路径的接口。预览里太长而被截断的名字，鼠标悬停会显示完整名称；资源管理器里悬停文件行还会显示它的大小。</p>
 <h2 id="配置备份">配置备份<a class="anchor-link" href="#%E9%85%8D%E7%BD%AE%E5%A4%87%E4%BB%BD">#</a></h2>
 <p>设置 → 备份 会保存配置的时间戳副本——分组记录丢了就等于标签会话丢了，而这件事没有撤销。默认目录是
 <code>%APPDATA%\com.wrolp.editor\wrolp\backups</code>；「更改…」可选别的目录，「改用默认目录」回到默认。目录与
@@ -154,6 +154,7 @@
 <li><strong>只看变更。</strong> 头部的折叠按钮只保留改动行及其前后各几行上下文，隐藏未改动的段落，旁边写明隐藏了
 多少行。标签里的快照不受影响，展开即恢复全文；但折叠状态下行号属于折叠后的文本，编辑器内的查找与
 复制也只能覆盖可见片段。</li>
+<li><strong>任一侧独立成标签。</strong> 比对标签的右键菜单可以把左侧或右侧作为自己的标签打开，看到的就是冻结进这次比对的那一侧内容。</li>
 <li><strong>只读。</strong> 比对视图不能编辑；要改哪个文件就打开哪个文件。</li>
 <li><strong>选择器徽标：</strong>「未保存」= 该标签有没落盘的编辑；「未命名」= 背后没有文件。图片、设置页和比对标签页
 不作为任何一侧出现；同一个来源不会同时出现在左右（磁盘 vs 磁盘、buffer vs buffer 会被拒，

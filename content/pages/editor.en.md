@@ -12,6 +12,8 @@
 
 Scrolling the mouse wheel over the tab strip scrolls it sideways.
 
+The Open dialog starts at the current workspace folder rather than at the user's home, and a save refused for lack of permission offers to reopen the app as administrator instead of only reporting an error.
+
 ## AI rewrites and completion
 
 `Ctrl+I` opens the rewrite panel on the selection — or on the current line when nothing is selected: type what the text should become, `Enter` generates a preview, then `Enter` applies it and `Esc` discards it. The AI group in the editor's right-click menu offers explain, polish, expand, shorten, translate to English or Chinese, and comment on the selection; the rewrites go through the same panel and the same rule — the document changes only when the preview is accepted. An explanation skips the panel and streams into a floating answer over the text.

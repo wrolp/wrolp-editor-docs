@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Office documents · WROLP Editor</title>
-<meta name="description" content="Word, spreadsheet and slide files open read-only; Word pagination, zoom, page gaps and paper.">
+<meta name="description" content="Word, spreadsheet and slide files open read-only; Word pagination, contents column, zoom, page gaps, paper and remembered reading place.">
 <meta name="color-scheme" content="dark light">
 <meta name="theme-color" content="#0d0e13">
 <link rel="icon" href="../assets/icons/favicon.ico" sizes="any">
@@ -104,15 +104,16 @@
     <article class="doc-article">
       <header class="doc-header">
         <h1>Office documents</h1>
-        <p class="doc-description">Word, spreadsheet and slide files open read-only; Word pagination, zoom, page gaps and paper.</p>
+        <p class="doc-description">Word, spreadsheet and slide files open read-only; Word pagination, contents column, zoom, page gaps, paper and remembered reading place.</p>
       </header>
       
       <div class="prose"><h2 id="opening-an-office-document">Opening an Office document<a class="anchor-link" href="#opening-an-office-document">#</a></h2>
 <p>A <code>.docx</code>, <code>.xlsx</code> or <code>.pptx</code> file opens in its own tab instead of being handed to the default program. The document is drawn read-only: there is no text cursor and nothing is saved back into the file. Text can still be selected and copied, and the tab behaves like any other — it can be closed, grouped and reopened.</p>
 <p>Word documents are the ones with the most controls, because they are read the way a page is read rather than the way a document is edited.</p>
 <h2 id="reading-a-word-document">Reading a Word document<a class="anchor-link" href="#reading-a-word-document">#</a></h2>
-<p>The preview lays the document out on pages. A page break the document saved is honoured first; where the file has none — anything written outside Word, above all — the pages are measured out after rendering, so a document that would be one long strip in a naive viewer still comes out as pages.</p>
-<p>The pages are drawn as one continuous column, so reading is one scroll from top to bottom. A page indicator in the bottom-left corner shows where you are (<code>3 / 12</code>), updated as you scroll, and the page count is the pages this preview laid out rather than a field stored in the file.</p>
+<p>The preview lays the document out on pages, following the breaks, line spacing, tables and paper size the document saved. A break it saved is honoured first; where the file has none — anything written outside Word, above all — the pages are measured out after rendering, so a document that would be one long strip in a naive viewer still comes out as pages. Heading numbers follow Word&#39;s own numbering.</p>
+<p>The pages are drawn as one continuous column, so reading is one scroll from top to bottom. A page indicator in the bottom-left corner shows where you are (<code>3 / 12</code>), updated as you scroll, and the page count is the pages this preview laid out rather than a field stored in the file. The page you stop on and the position within it are remembered for the document, so a reopen continues where you left off.</p>
+<p><strong>Contents column.</strong> A document with headings can open a contents column from a corner tab: the headings are read from the paginated pages, indented by level and clickable to jump to a page. It folds to two levels by default and can be expanded further, and it opens from either edge (chosen in Settings → Preview). Closing the column leaves only the corner tab and keeps the current reading place.</p>
 <h2 id="the-view-controls">The view controls<a class="anchor-link" href="#the-view-controls">#</a></h2>
 <p>The round button in the bottom-right corner opens the display options:</p>
 <ul>

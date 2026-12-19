@@ -14,7 +14,7 @@ The chat's *Context* can be the selection, the whole file, or nothing; it is cap
 
 The chat dock on the right can be widened by dragging its divider, and its open state and width are remembered. It keeps several sessions: new, switch, rename and delete all live at the top. Sessions are written to `state/ai-sessions.json`, up to 20 sessions of 100 messages each, and a session is titled after its first question.
 
-`Enter` sends and `Shift+Enter` starts a new line. The answer streams in and can be stopped; one that was stopped, cut off or interrupted says that what follows is what arrived, and can be retried. Answers are rendered as Markdown, a code block can be inserted at the editor's caret (when a text file is open), and the whole answer can be copied. Tags that would fetch something from outside — images, video, frames — are removed before display; links stay.
+`Enter` sends and `Shift+Enter` starts a new line. The answer streams in and can be stopped; one that was stopped, cut off or interrupted says that what follows is what arrived, and can be retried. Answers are rendered as Markdown, with LaTeX formulas drawn by KaTeX; a code block can be inserted at the editor's caret (when a text file is open), and the whole answer can be copied. Tags that would fetch something from outside — images, video, frames — are removed before display; links stay.
 
 **File mode.** With the panel's *Files* switch on, a question carries the ability to work on the current file: the AI may first ask to read it (the card names the file and says it is shared only this once), then propose one exact replacement. The edit card shows the old and new text side by side; applying it checks that the passage is still in the file and still unique, then performs an ordinary undoable edit. If the text has moved on or appears twice, the edit is refused. Tool calls have a step limit; reaching it stops the turn with a word about it rather than looping.
 
@@ -33,7 +33,7 @@ The completion arrives as ghost text: `Tab` accepts it, and typing on discards i
 
 Select some text and the AI group in the right-click menu appears as rows of icon buttons with hover labels:
 
-- **Explain selection** streams its answer into a panel over the text without touching the document. The panel can be dragged bigger from its corner, and the wheel over it scrolls the answer rather than the document.
+- **Explain selection** streams its answer into a panel over the text without touching the document, with LaTeX formulas rendered by KaTeX there as well. The panel can be dragged bigger from its corner, and the wheel over it scrolls the answer rather than the document.
 - **Send to chat** hands the selection to the chat composer on the right.
 - **Improve, polish, expand, shorten, translate to English, translate to Chinese, comment selection** streams a replacement into the same panel first. `Enter` applies it, `Esc` discards it. Only the selection is replaced, and the prompt asks the model to keep its indentation.
 

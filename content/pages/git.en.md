@@ -31,9 +31,10 @@ private store per file and never touches the folders you edit.
   the repository's own `user.name`/`user.email`; when those are missing, Settings → Git can supply a
   fallback, and with neither the commit is refused rather than signed by an invented person. The
   History section lists commits and the paths each one changed, and a changed path opens the same
-  comparison against its first parent. *Write commit message* beside the commit box hands the
-  staged diff to the AI for a Conventional Commit, and is absent when no AI is configured. A merge
-  in progress takes no extra staging and commits with two parents.
+  comparison against its first parent. Commit messages can be selected and copied whole from the
+  row's menu. *Write commit message* beside the commit box hands the staged diff to the AI for a
+  Conventional Commit, and is absent when no AI is configured. A merge in progress takes no extra
+  staging and commits with two parents.
 - **Local-only state.** An untracked path can be *ignored locally*, which appends an anchored
   pattern to `.git/info/exclude`; a tracked one can be *assumed unchanged*, which sets the index's
   assume-unchanged bit so working-tree edits stop being reported. Both are reachable from the
@@ -42,10 +43,12 @@ private store per file and never touches the folders you edit.
   unchanged is a promise: a checkout can overwrite those files.
 - **Commit diff tabs.** Hover a history row for the full commit message; right-click it and choose
   *Open commit diff tab* to see every file the commit changed stacked vertically, each showing its
-  diff against the first parent, and each foldable down to the changed lines. Binary, submodule,
-  encrypted and oversized files say why instead of showing an empty diff; opening the same commit
-  in the same repository again reuses its tab, while the same oid in another repository gets its
-  own.
+  diff against the first parent, and each foldable down to the changed lines. A file under an
+  expanded commit can also be opened — from the panel or the Git page's file list — as a read-only
+  snapshot tab of that commit, showing the file as it was there rather than the working copy.
+  Binary, submodule, encrypted and oversized files say why instead of showing an empty diff;
+  opening the same commit in the same repository again reuses its tab, while the same oid in
+  another repository gets its own.
 - **Branches.** The branch button lists local and remote-tracking branches, creates one from the
   current commit, switches and deletes with confirmation — a branch whose commits are not merged
   anywhere asks a second, explicit question before it is deleted. Picking a remote-tracking branch
@@ -64,7 +67,8 @@ private store per file and never touches the folders you edit.
   resolved. Committing the result records
   the merge, and *Abort merge* puts the files back as they were before it started. Push sets the
   upstream on the first push and reports a rejected non-fast-forward in words rather than as a
-  transport error.
+  transport error. Push itself opens a menu: the branch alone, the branch with all tags, or a
+  forced push after confirmation with an option to force tags too.
 - **Credentials.** HTTPS takes a username and a personal access token; SSH takes a private key and
   an optional passphrase. They are kept in `state/git.json` in plain text, like the rest of this
   app's state, and are **not** included in configuration backups, so a token is not copied into
@@ -85,7 +89,8 @@ private store per file and never touches the folders you edit.
   to the system `git`, and runs `post-checkout` / `post-merge` after a branch switch or a pull;
   every other hook is listed but not triggered. Status stops at 5,000 paths and a diff side over
   2 MB is reported rather than rendered. The panel refreshes every five seconds while it is
-  visible, after a save, and when the window regains focus.
+  visible, after a save, and when the window regains focus; the Git page reloads its history when
+  refs move elsewhere, without a manual refresh.
 
 ## The Git page
 
@@ -101,10 +106,12 @@ walk to all refs, HEAD, a local branch or a remote branch; the search box filter
 author or hash. A page holds 50, 100 or 200 commits, with *load more* and *load all*, and the page
 stops at 5,000 rows; a filtered walk has a scan ceiling too and says when it stopped early. A
 single click opens the commit's file list; a double click or *Open commit* opens the read-only
-commit diff tab, and each file can open its own diff. A commit's context menu copies its full
-hash, creates a branch or tag there, or resets the current branch to it — soft, mixed or hard,
-with hard asking again. A branch or tag badge's context menu switches to it, checks it out (a tag
-brings a detached HEAD) or deletes it.
+commit diff tab, each file can open its own diff, and a file can also open as a read-only snapshot
+tab of that commit. Several history rows can be selected and counted, then exported together as
+one `.patch` file or copied as their full hashes; a branch can be created from the selected commit.
+A commit's context menu copies its full hash, creates a branch or tag there, or resets the current
+branch to it — soft, mixed or hard, with hard asking again. A branch or tag badge's context menu
+switches to it, checks it out (a tag brings a detached HEAD) or deletes it.
 
 **Branches and tags.** The branch view lists local and remote-tracking branches: create one from
 the current commit with an option to check it out at once, switch, delete (a branch with unmerged

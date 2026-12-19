@@ -6,9 +6,11 @@ Word documents are the ones with the most controls, because they are read the wa
 
 ## Reading a Word document
 
-The preview lays the document out on pages. A page break the document saved is honoured first; where the file has none — anything written outside Word, above all — the pages are measured out after rendering, so a document that would be one long strip in a naive viewer still comes out as pages.
+The preview lays the document out on pages, following the breaks, line spacing, tables and paper size the document saved. A break it saved is honoured first; where the file has none — anything written outside Word, above all — the pages are measured out after rendering, so a document that would be one long strip in a naive viewer still comes out as pages. Heading numbers follow Word's own numbering.
 
-The pages are drawn as one continuous column, so reading is one scroll from top to bottom. A page indicator in the bottom-left corner shows where you are (`3 / 12`), updated as you scroll, and the page count is the pages this preview laid out rather than a field stored in the file.
+The pages are drawn as one continuous column, so reading is one scroll from top to bottom. A page indicator in the bottom-left corner shows where you are (`3 / 12`), updated as you scroll, and the page count is the pages this preview laid out rather than a field stored in the file. The page you stop on and the position within it are remembered for the document, so a reopen continues where you left off.
+
+**Contents column.** A document with headings can open a contents column from a corner tab: the headings are read from the paginated pages, indented by level and clickable to jump to a page. It folds to two levels by default and can be expanded further, and it opens from either edge (chosen in Settings → Preview). Closing the column leaves only the corner tab and keeps the current reading place.
 
 ## The view controls
 

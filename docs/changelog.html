@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Release notes · WROLP Editor</title>
-<meta name="description" content="Features, fixes and internal changes in v0.0.5, v0.0.4, v0.0.3, v0.0.2 and v0.0.1.">
+<meta name="description" content="Features, fixes and internal changes in v0.0.6, v0.0.5, v0.0.4, v0.0.3, v0.0.2 and v0.0.1.">
 <meta name="color-scheme" content="dark light">
 <meta name="theme-color" content="#0d0e13">
 <link rel="icon" href="../assets/icons/favicon.ico" sizes="any">
@@ -104,12 +104,42 @@
     <article class="doc-article">
       <header class="doc-header">
         <h1>Release notes</h1>
-        <p class="doc-description">Features, fixes and internal changes in v0.0.5, v0.0.4, v0.0.3, v0.0.2 and v0.0.1.</p>
+        <p class="doc-description">Features, fixes and internal changes in v0.0.6, v0.0.5, v0.0.4, v0.0.3, v0.0.2 and v0.0.1.</p>
       </header>
       
-      <div class="prose"><h2 id="v005-2026-12-05">v0.0.5 — 2026-12-05<a class="anchor-link" href="#v005-2026-12-05">#</a></h2>
-<p>The fifth release: AI moves into the editor itself, notes get sticky boards of their own, and Source Control grows a full page for history, branches, tags and hooks.</p>
+      <div class="prose"><h2 id="v006-2026-12-19">v0.0.6 — 2026-12-19<a class="anchor-link" href="#v006-2026-12-19">#</a></h2>
+<p>The sixth release: LaTeX formulas render across every Markdown view and export to Word as native equations, the Word preview gains a contents column and remembers where it was left, Git grows multi-commit selection, patches and read-only version snapshots, and the stacked gallery&#39;s label, place and scrolling become configurable.</p>
 <h3 id="features">Features<a class="anchor-link" href="#features">#</a></h3>
+<ul>
+<li><strong>Formulas</strong> — LaTeX formulas (<code>$...$</code>, <code>$$...$$</code>, <code>\(...\)</code> and <code>\[...\]</code>) render with KaTeX in the Markdown preview, print and PDF export, AI answers and sticky notes; a global default can be overridden per file from the preview&#39;s context menu and the choice is saved. Exporting to Word turns them into native equations through MathML and OMML instead of TeX source.</li>
+<li><strong>Word preview</strong> — a contents column lists the document&#39;s headings read from the paginated pages, indented by level and clickable to jump, folding to two levels by default and opening from either side; the reading place is remembered by page and ratio; pagination follows Word&#39;s saved page breaks, line spacing, tables and paper size; heading numbers follow Word&#39;s own numbering.</li>
+<li><strong>Git</strong> — several history rows can be selected and counted, then exported together as one <code>.patch</code> file or copied as full hashes; commit messages are selectable and can be copied whole from the row menu; a file under an expanded commit opens read-only as its own snapshot tab from either git surface; a commit&#39;s changed files can be opened from the file lists; branches can be created from the chosen commit; push opens a menu for the branch alone, with all tags, or forced through a confirmation that offers to force tags too; the Git page refreshes its history when refs move elsewhere.</li>
+<li><strong>Gallery</strong> — the stacked view&#39;s picture label can be switched off or placed as a tooltip in any corner, or as a caption above or below the picture aligned to an edge, with the caption&#39;s colour continued from the picture&#39;s own edge; the status bar shows the stacked view&#39;s place and jumps to a chosen picture through the page box shared with the PDF reader; stacked scrolling wraps seamlessly under a loop setting; image preview and gallery view state are remembered per tab.</li>
+<li><strong>Editor and compare</strong> — either side of a comparison opens as its own tab; open dialogs start at the current workspace folder; a save without permission offers reopening as administrator; fenced <code>svg</code> blocks render as images in the Markdown preview; a file&#39;s version from a commit opens read-only.</li>
+<li><strong>Smaller additions</strong> — the Explorer hover hint shows a file&#39;s size; the sticky board&#39;s hover preview grows leftward at the right edge without moving the pill; SVG pictures stay on white paper in the dark preview; the Markdown diagram stages use the app&#39;s thin scrollbar.</li>
+</ul>
+<h3 id="fixes">Fixes<a class="anchor-link" href="#fixes">#</a></h3>
+<ul>
+<li>Comparisons ignore line-ending normalization.</li>
+<li>Dirty diff ranges mark their deletion seams, and diff lines split on all line endings so folded line maps stay aligned.</li>
+<li>The unified diff&#39;s two row numbers no longer read as one, and code fences paint for the theme they are shown in.</li>
+<li>A failed commit-message stream is reported as an event.</li>
+<li>The hidden editor is repointed to a surviving file tab when its tab closes.</li>
+<li>Git confirm bar buttons are right-aligned.</li>
+<li>ECDH is re-enabled in libssh2&#39;s Windows build.</li>
+<li>The updater&#39;s notes carry only the current release.</li>
+<li>Git, hook and diagram tools no longer open console windows on Windows.</li>
+</ul>
+<h3 id="internal">Internal<a class="anchor-link" href="#internal">#</a></h3>
+<ul>
+<li>Version bumped to 0.0.6</li>
+<li>KaTeX and MathML-to-OMML are new dependencies</li>
+<li>Remaining Rust warnings cleared</li>
+</ul>
+<hr>
+<h2 id="v005-2026-12-05">v0.0.5 — 2026-12-05<a class="anchor-link" href="#v005-2026-12-05">#</a></h2>
+<p>The fifth release: AI moves into the editor itself, notes get sticky boards of their own, and Source Control grows a full page for history, branches, tags and hooks.</p>
+<h3 id="features-1">Features<a class="anchor-link" href="#features-1">#</a></h3>
 <ul>
 <li><strong>AI in the editor</strong> — the right-click menu&#39;s selection actions now run in place: <em>Explain</em> streams its answer into a panel over the text without touching the document, the rewrite group (optimize, polish, expand, shorten, translate either way, comment) previews a replacement that <code>Enter</code> applies and <code>Esc</code> discards, and <em>Send to chat</em> hands the selection to the chat composer. The panel can be dragged bigger from its corner, the wheel over it no longer scrolls the document, and the menu itself is drawn as rows of icon buttons with hover labels.</li>
 <li><strong>AI chat, completion and edits</strong> — a docked chat with sessions, attachable selection or file context and approval-gated file access; inline completion switched on per file from the status bar, with an endpoint of its own, a budget tuned for slow local models, and a choice between finishing the line and finishing the whole construct; <code>Ctrl+I</code> rewrites the selection with a preview before anything is written; a commit message can be written from the staged changes; several endpoints are kept side by side with their keys encrypted in settings. The master switch hides the dock and the completion, while the selection menu&#39;s actions run whenever an endpoint and key resolve — and say what is missing when they do not.</li>
@@ -119,7 +149,7 @@
 <li><strong>Documents and viewers</strong> — the PDF reader can hide a page&#39;s background and watermark; pdf.js now has its cmaps, standard fonts and wasm served locally, so CJK pages render their text; the spreadsheet&#39;s records view gets a draggable label column per title row and print-friendly dates; Graphviz DOT previews draw in a light or dark palette; a hex viewer reads a file&#39;s bytes, and a commit&#39;s added and deleted lines are counted.</li>
 <li><strong>Smaller additions</strong> — screenshots paste into Markdown files and the Explorer; toasts are themed by outcome, selectable and copyable by double-click; the select menu keeps its place while being positioned and its scrollbar matches the app&#39;s; the status bar stays on one row; syntax highlighting widened across markup, config and build files.</li>
 </ul>
-<h3 id="fixes">Fixes<a class="anchor-link" href="#fixes">#</a></h3>
+<h3 id="fixes-1">Fixes<a class="anchor-link" href="#fixes-1">#</a></h3>
 <ul>
 <li>A pane that fails no longer takes the window down with it.</li>
 <li>The git page&#39;s toolbar stays on one line, its hash column keeps its width, and switching repositories never shows the previous repository&#39;s hooks.</li>
@@ -128,7 +158,7 @@
 <li>A comparison&#39;s split choice belongs to its commit tab and survives reopening.</li>
 <li>The read-only tooltip is gone from comparisons, and the unified view&#39;s two gutters are told apart.</li>
 </ul>
-<h3 id="internal">Internal<a class="anchor-link" href="#internal">#</a></h3>
+<h3 id="internal-1">Internal<a class="anchor-link" href="#internal-1">#</a></h3>
 <ul>
 <li>Version bumped to 0.0.5</li>
 <li>TypeScript and JavaScript are formatted with Prettier: no semicolons unless ASI needs one, single quotes, no trailing commas</li>
@@ -138,7 +168,7 @@
 <hr>
 <h2 id="v004-2026-11-20">v0.0.4 — 2026-11-20<a class="anchor-link" href="#v004-2026-11-20">#</a></h2>
 <p>The fourth release: archives open inside the Explorer, Office documents get readers of their own, entries move through the tree by drag or cut and paste, and the PDF reader&#39;s pages can be selected and copied.</p>
-<h3 id="features-1">Features<a class="anchor-link" href="#features-1">#</a></h3>
+<h3 id="features-2">Features<a class="anchor-link" href="#features-2">#</a></h3>
 <ul>
 <li><strong>Archives</strong> — zip, tar, tar.gz and 7z archives are browsed in the Explorer without unpacking first: the listing is read, then the archive is safely unpacked into a read-only cache root that behaves like any other folder, so every existing viewer works on the files inside. Pictures inside an archive open in the gallery straight from the archive; an encrypted archive is asked for a password in turn from the session, the rules matched on its name, the default password, and a prompt, with Chinese passwords tried as UTF-8 and then GBK. The cache is deleted on exit or kept for a set number of days, and <em>Close and clean</em> removes it at once.</li>
 <li><strong>Office documents</strong> — Word, spreadsheet and slide files open in the app instead of the default program. The Word preview pages by the breaks the document saved and by measured page height, and offers zoom, fit width, hidden page gaps, a paper colour and a page indicator from a floating button in the corner.</li>
@@ -149,7 +179,7 @@
 <li><strong>AI</strong> — a commit message is written from the staged changes, the key is kept encrypted in settings with the model list fetched from the endpoint, and several endpoints can be kept with one in use.</li>
 <li><strong>Smaller additions</strong> — the titlebar drags from the whole bar, the editor language can be chosen, a cut tab names itself on hover, and the select list is drawn in the app&#39;s own theme.</li>
 </ul>
-<h3 id="fixes-1">Fixes<a class="anchor-link" href="#fixes-1">#</a></h3>
+<h3 id="fixes-2">Fixes<a class="anchor-link" href="#fixes-2">#</a></h3>
 <ul>
 <li>A file keeps the case its name was given when it is created, renamed or pasted.</li>
 <li>The open-files panel stays inside the window, and its next and previous arrows wrap around the list.</li>
@@ -157,7 +187,7 @@
 <li>The PDF reader hides while a comparison owns the pane.</li>
 <li>The HTML preview no longer scrolls itself while the wheel turns.</li>
 </ul>
-<h3 id="internal-1">Internal<a class="anchor-link" href="#internal-1">#</a></h3>
+<h3 id="internal-2">Internal<a class="anchor-link" href="#internal-2">#</a></h3>
 <ul>
 <li>Version bumped to 0.0.4</li>
 <li>Explorer labels are read and written in one batch, and the git walks run on the blocking pool</li>
@@ -165,7 +195,7 @@
 <hr>
 <h2 id="v003-2026-11-07">v0.0.3 — 2026-11-07<a class="anchor-link" href="#v003-2026-11-07">#</a></h2>
 <p>The third release: PDFs get a reader of their own, the tab menu grows a flyout for the per-file settings, and files can be pasted or dropped into the Explorer from Windows.</p>
-<h3 id="features-2">Features<a class="anchor-link" href="#features-2">#</a></h3>
+<h3 id="features-3">Features<a class="anchor-link" href="#features-3">#</a></h3>
 <ul>
 <li><strong>PDF reader</strong> — a PDF opens in its own tab drawn by a reader: pages are read by byte range and drawn on demand, the view scrolls on its own, and the page is remembered so a reopened document continues where it was left. The status bar names the file as a PDF, shows the page and seeks to it, bookmarks fold out as a scale tree with expand and collapse all, and the reader&#39;s tools sit behind a corner tab.</li>
 <li><strong>Markdown outline</strong> — the contents column lives behind a corner tab and can open by default.</li>
@@ -176,7 +206,7 @@
 <li><strong>Settings</strong> — the General page is grouped into cards, the status bar can be hidden, and the language and theme follow the system by default.</li>
 <li><strong>Updates</strong> — a new release is looked for after startup and every six hours, and the updater reads every published release.</li>
 </ul>
-<h3 id="fixes-2">Fixes<a class="anchor-link" href="#fixes-2">#</a></h3>
+<h3 id="fixes-3">Fixes<a class="anchor-link" href="#fixes-3">#</a></h3>
 <ul>
 <li>A hover bubble shows its path whole rather than cutting it, and stays inside the window; the Source panel&#39;s bubble names the folder instead of repeating the file name.</li>
 <li>Tooltips stay clear of the pointer and of the row name they describe.</li>
@@ -188,7 +218,7 @@
 <li>A picture keeps its own colours on a turned page.</li>
 <li>Saves stay durable and git secrets stay out of the configuration file.</li>
 </ul>
-<h3 id="internal-2">Internal<a class="anchor-link" href="#internal-2">#</a></h3>
+<h3 id="internal-3">Internal<a class="anchor-link" href="#internal-3">#</a></h3>
 <ul>
 <li>Version bumped to 0.0.3</li>
 <li>The release build cleans <code>target/</code> and <code>dist/</code> before it starts</li>
@@ -196,7 +226,7 @@
 <hr>
 <h2 id="v002-2026-10-31">v0.0.2 — 2026-10-31<a class="anchor-link" href="#v002-2026-10-31">#</a></h2>
 <p>The second release: source control arrives, comparison learns to fold and wrap, Markdown gains export, and the editor and preview get their own right-click menus.</p>
-<h3 id="features-3">Features<a class="anchor-link" href="#features-3">#</a></h3>
+<h3 id="features-4">Features<a class="anchor-link" href="#features-4">#</a></h3>
 <ul>
 <li><strong>Source control</strong> — a fourth sidebar view for the real git repositories behind the group&#39;s folder: staged and unstaged changes, diffs, stage / unstage / discard, commits and amend, history with the commit graph, branches, and fetch / pull / push over HTTPS or SSH with progress, cancellation and a trusted-host check. A merge resolves conflict blocks one by one in a three-pane editor, and a folder can hold more than one repository.</li>
 <li><strong>Local-only git state</strong> — ignore an untracked path through <code>.git/info/exclude</code>, or assume a tracked file unchanged in the index; both are reversible from <em>Local Git Settings</em>.</li>
@@ -208,7 +238,7 @@
 <li><strong>Explorer</strong> — batch rename, each tab group keeps its own folder, names sort naturally, and a folder&#39;s pictures open in a gallery tab. The Source Control panel can point the Explorer at a repository&#39;s folder, and a file the editor cannot read opens with the default app.</li>
 <li><strong>Smaller additions</strong> — a colour behind transparent pictures, recent files can be cleared or removed in bulk, and the history is refreshed when HEAD or a remote ref moves.</li>
 </ul>
-<h3 id="fixes-3">Fixes<a class="anchor-link" href="#fixes-3">#</a></h3>
+<h3 id="fixes-4">Fixes<a class="anchor-link" href="#fixes-4">#</a></h3>
 <ul>
 <li>The printed PDF is named after the document instead of the app.</li>
 <li>A hovered toast waits a moment before it closes.</li>
@@ -228,7 +258,7 @@
 <li>Asset paths are matched case-insensitively before the scope check.</li>
 <li>The Markdown outline stays in step with the preview, and the preview keeps its slot when the outline appears.</li>
 </ul>
-<h3 id="internal-3">Internal<a class="anchor-link" href="#internal-3">#</a></h3>
+<h3 id="internal-4">Internal<a class="anchor-link" href="#internal-4">#</a></h3>
 <ul>
 <li>Version bumped to 0.0.2</li>
 <li>Git commit wrappers kept behind <code>cfg(test)</code>; the merge test call collapsed by rustfmt</li>
@@ -270,7 +300,7 @@
   <aside class="docs-toc" aria-label="On this page">
     <div class="toc-inner">
       <p class="toc-title">On this page</p>
-      <ul class="toc-list"><li class="toc-h2"><a href="#v005-2026-12-05">v0.0.5 — 2026-12-05</a></li><li class="toc-h3"><a href="#features">Features</a></li><li class="toc-h3"><a href="#fixes">Fixes</a></li><li class="toc-h3"><a href="#internal">Internal</a></li><li class="toc-h2"><a href="#v004-2026-11-20">v0.0.4 — 2026-11-20</a></li><li class="toc-h3"><a href="#features-1">Features</a></li><li class="toc-h3"><a href="#fixes-1">Fixes</a></li><li class="toc-h3"><a href="#internal-1">Internal</a></li><li class="toc-h2"><a href="#v003-2026-11-07">v0.0.3 — 2026-11-07</a></li><li class="toc-h3"><a href="#features-2">Features</a></li><li class="toc-h3"><a href="#fixes-2">Fixes</a></li><li class="toc-h3"><a href="#internal-2">Internal</a></li><li class="toc-h2"><a href="#v002-2026-10-31">v0.0.2 — 2026-10-31</a></li><li class="toc-h3"><a href="#features-3">Features</a></li><li class="toc-h3"><a href="#fixes-3">Fixes</a></li><li class="toc-h3"><a href="#internal-3">Internal</a></li><li class="toc-h2"><a href="#v001-2026-10-21">v0.0.1 — 2026-10-21</a></li><li class="toc-h3"><a href="#what-it-is">What it is</a></li><li class="toc-h3"><a href="#what-it-does">What it does</a></li></ul>
+      <ul class="toc-list"><li class="toc-h2"><a href="#v006-2026-12-19">v0.0.6 — 2026-12-19</a></li><li class="toc-h3"><a href="#features">Features</a></li><li class="toc-h3"><a href="#fixes">Fixes</a></li><li class="toc-h3"><a href="#internal">Internal</a></li><li class="toc-h2"><a href="#v005-2026-12-05">v0.0.5 — 2026-12-05</a></li><li class="toc-h3"><a href="#features-1">Features</a></li><li class="toc-h3"><a href="#fixes-1">Fixes</a></li><li class="toc-h3"><a href="#internal-1">Internal</a></li><li class="toc-h2"><a href="#v004-2026-11-20">v0.0.4 — 2026-11-20</a></li><li class="toc-h3"><a href="#features-2">Features</a></li><li class="toc-h3"><a href="#fixes-2">Fixes</a></li><li class="toc-h3"><a href="#internal-2">Internal</a></li><li class="toc-h2"><a href="#v003-2026-11-07">v0.0.3 — 2026-11-07</a></li><li class="toc-h3"><a href="#features-3">Features</a></li><li class="toc-h3"><a href="#fixes-3">Fixes</a></li><li class="toc-h3"><a href="#internal-3">Internal</a></li><li class="toc-h2"><a href="#v002-2026-10-31">v0.0.2 — 2026-10-31</a></li><li class="toc-h3"><a href="#features-4">Features</a></li><li class="toc-h3"><a href="#fixes-4">Fixes</a></li><li class="toc-h3"><a href="#internal-4">Internal</a></li><li class="toc-h2"><a href="#v001-2026-10-21">v0.0.1 — 2026-10-21</a></li><li class="toc-h3"><a href="#what-it-is">What it is</a></li><li class="toc-h3"><a href="#what-it-does">What it does</a></li></ul>
       <a class="toc-top" href="#main">Back to top</a>
     </div>
   </aside>
